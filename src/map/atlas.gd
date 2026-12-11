@@ -5,6 +5,7 @@ const LIVE_SCENE := "res://scenes/atlas.tscn"
 const SANDBOX_SCENE := "res://scenes/atlas_sandbox.tscn"
 const SNAPSHOTS_SCENE := "res://scenes/atlas_demo.tscn"
 const INPUT_LOCK_MS := 300
+const AUTOSAVE_MS := 60_000
 
 enum Mode { LIVE, SANDBOX, SNAPSHOTS }
 
@@ -27,6 +28,10 @@ var _use_logistics := false
 var _input_locked := false
 var _unlock_at := 0
 var _confirming_new := false
+var _confirm_new_token := ""
+var _next_autosave := 0
+var _quitting := false
+var _save_menu_thread: Thread
 var selected_city: Dictionary = {}
 var selected_cell: Dictionary = {}
 var loaded := false
@@ -79,6 +84,9 @@ func _ready() -> void:
 		_activate_session()
 	else:
 		_refresh_campaign()
+		if balance_enabled:
+			get_tree().auto_accept_quit = false
+			hud.save_panel.intent.connect(_on_save_action)
 		_open_menu()
 
 
@@ -108,10 +116,10 @@ func _open_construction() -> void:
 
 
 func _purchase_building(offer: Dictionary) -> void:
-	if _input_locked or hud.menu_overlay.visible or not offer.get("ok", false):
+	if _input_locked or _quitting or session.save_in_progress() or hud.menu_overlay.visible or not offer.get("ok", false):
 		return
 	_input_locked = true
-	var result := session.execute({"id": CampaignSession.new_id(), "at": CampaignSession.now(),
+	var result := await _commit({"id": CampaignSession.new_id(), "at": CampaignSession.now(),
 		"kind": "construction", "reason": "Развитие крепости", "city": offer["city"],
 		"building": offer["building"], "target_level": offer["level"] + 1, "revision": offer["revision"]})
 	if result["ok"]:
@@ -135,7 +143,7 @@ func _expand() -> void:
 
 
 func _on_economy_intent(action: String, payload: Dictionary) -> void:
-	if _input_locked or not session.state.has("economy") or hud.menu_overlay.visible:
+	if _input_locked or _quitting or session.save_in_progress() or not session.state.has("economy") or hud.menu_overlay.visible:
 		return
 	if action == "logistics":
 		_use_logistics = payload["enabled"]
@@ -165,7 +173,7 @@ func _on_economy_intent(action: String, payload: Dictionary) -> void:
 
 func _economic_command(command: Dictionary) -> void:
 	_input_locked = true
-	var result := session.execute(command)
+	var result := await _commit(command)
 	if result["ok"]:
 		_unlock_at = Time.get_ticks_msec() + INPUT_LOCK_MS
 		hud.economy_panel.status.text = "Операция отражена в журнале."
@@ -198,10 +206,10 @@ func _test_event(kind: String, reason: String) -> void:
 
 
 func _execute(command: Dictionary) -> void:
-	if _input_locked or hud.menu_overlay.visible:
+	if _input_locked or _quitting or session.save_in_progress() or hud.menu_overlay.visible:
 		return
 	_input_locked = true
-	var result := session.execute(command)
+	var result := await _commit(command)
 	if not result["ok"]:
 		_input_locked = false
 		_refresh_campaign()
@@ -214,8 +222,95 @@ func _execute(command: Dictionary) -> void:
 	hud.show_live_events(result["events"])
 
 
+func _commit(command: Dictionary) -> Dictionary:
+	if mode != Mode.LIVE or not balance_enabled:
+		return session.execute(command)
+	_refresh_campaign()
+	var result := await session.execute_background(command, _save_view(), get_tree())
+	if result["ok"]:
+		_next_autosave = Time.get_ticks_msec() + AUTOSAVE_MS
+		hud.announce_save(result.get("warning", "") if not result.get("warning", "").is_empty() else "Автосохранение выполнено")
+	elif result.get("code") == "storage" or result.get("code") == "session":
+		hud.announce_save(result["message"], true)
+	return result
+
+
+func _save_view() -> Dictionary:
+	var flags := {}
+	for key in SaveDocument.LAYERS:
+		if hud.layer_buttons.has(StringName(key)):
+			flags[key] = hud.layer_buttons[StringName(key)].button_pressed
+	return {"camera": camera.save_view(), "layers": flags, "reduced_motion": camera.reduced_motion,
+		"logistics": _use_logistics, "quantity": _quantity,
+		"city": selected_city.get("id", ""), "cell": selected_cell.get("id", "")}
+
+
+func _restore_view(view: Dictionary) -> void:
+	camera.fit_region()
+	select_city(world.cities_by_id[CAPITAL])
+	for key in SaveDocument.LAYERS:
+		var layer := StringName(key)
+		if hud.layer_buttons.has(layer):
+			var enabled: bool = view.get("layers", {}).get(key, key not in ["grid", "order"])
+			hud.layer_buttons[layer].set_pressed_no_signal(enabled)
+			_on_layer_changed(layer, enabled)
+	var reduced: bool = view.get("reduced_motion", false)
+	camera.reduced_motion = reduced
+	campaign.set_reduced_motion(reduced)
+	hud.layer_buttons[&"motion"].set_pressed_no_signal(reduced)
+	if view.is_empty():
+		return
+	camera.restore_view(view["camera"])
+	var city: Dictionary = world.cities_by_id.get(view["city"], {})
+	var cell: Dictionary = world.cells_by_id.get(view["cell"], {})
+	_apply_selection(city, cell)
+	_use_logistics = view["logistics"]
+	_quantity = view["quantity"]
+	hud.quantity_picker.select(_quantity - 1)
+
+
+func _write_view(view: Dictionary, notice: String) -> Dictionary:
+	var result := await session.save_progress(view, get_tree())
+	if not result["ok"]:
+		hud.announce_save(result["message"], true)
+	elif not notice.is_empty() or not result.get("warning", "").is_empty():
+		hud.announce_save(result["warning"] if not result.get("warning", "").is_empty() else notice)
+	return result
+
+
+func _autosave(now: int) -> void:
+	_next_autosave = now + AUTOSAVE_MS
+	var view := _save_view()
+	if view != session.presentation:
+		await _write_view(view, "Автосохранение выполнено")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and loaded and mode == Mode.LIVE and balance_enabled:
+		_shutdown.call_deferred()
+
+
+func _exit_tree() -> void:
+	if mode == Mode.LIVE and balance_enabled:
+		get_tree().auto_accept_quit = true
+
+
+func _shutdown() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	while session.save_in_progress() or _save_menu_thread != null:
+		await get_tree().process_frame
+	if not session.state.is_empty():
+		var result := await _write_view(_save_view(), "")
+		if not result["ok"]:
+			_quitting = false
+			return
+	get_tree().quit()
+
+
 func _open_menu() -> void:
-	if _input_locked:
+	if _input_locked or _quitting or (session != null and session.save_in_progress()):
 		return
 	_confirming_new = false
 	if mode != Mode.LIVE:
@@ -223,20 +318,40 @@ func _open_menu() -> void:
 			"Песочница работает в памяти." if mode == Mode.SANDBOX else "Снимки используются для проверки карты.",
 			false, false)
 		return
-	var slot := session.store.inspect()
+	var slot: Dictionary
+	if balance_enabled:
+		hud.show_campaign_menu(false, false, not session.state.is_empty(), "Проверяем сохранение…", true, false, true)
+		hud.new_button.disabled = true
+		_save_menu_thread = Thread.new()
+		if _save_menu_thread.start(session.store.inspect) != OK:
+			_save_menu_thread = null
+			hud.new_button.disabled = false
+			hud.menu_status.text = "Не удалось запустить проверку сохранения."
+			return
+		while _save_menu_thread.is_alive():
+			await get_tree().process_frame
+		slot = _save_menu_thread.wait_to_finish()
+		_save_menu_thread = null
+		hud.new_button.disabled = false
+	else:
+		slot = session.store.inspect()
 	var available: bool = slot["primary"]["ok"]
 	var recoverable: bool = not available and slot["backup"]["ok"]
 	var message := "Выберите, как открыть кампанию."
 	if not available and (slot["primary"]["exists"] or slot["backup"]["exists"]):
 		message = "Рабочее сохранение повреждено, отсутствует или несовместимо."
+		if slot["primary"].get("code") == "future":
+			message = "Сохранение создано новой версией игры. Обновите приложение."
 		message += " Доступна проверенная копия." if recoverable else " Подходящей резервной копии нет."
 	elif not available:
 		message = "Дарованная столице земля ожидает основания ханства."
-	hud.show_campaign_menu(available, recoverable, not session.state.is_empty(), message, true, false)
+	if balance_enabled and (available or recoverable):
+		message += "\n" + SavePanel.summary(slot["primary"] if available else slot["backup"], true)
+	hud.show_campaign_menu(available, recoverable, not session.state.is_empty(), message, true, false, balance_enabled)
 
 
 func _on_menu_action(action: StringName) -> void:
-	if _input_locked:
+	if _input_locked or _quitting or _save_menu_thread != null or (session != null and session.save_in_progress()):
 		return
 	match action:
 		&"close":
@@ -247,7 +362,18 @@ func _on_menu_action(action: StringName) -> void:
 		&"snapshots", &"sandbox", &"live":
 			var paths := {&"snapshots": SNAPSHOTS_SCENE, &"sandbox": SANDBOX_SCENE, &"live": LIVE_SCENE}
 			get_tree().change_scene_to_file(paths[action])
-		&"resume", &"recover", &"new":
+		&"saves":
+			await _open_saves()
+		&"quit":
+			await _shutdown()
+		&"recover":
+			if balance_enabled and mode == Mode.LIVE:
+				await _open_saves()
+				if not hud.save_panel.records.is_empty():
+					_on_save_action(&"choose_backup", hud.save_panel.records[0]["path"])
+			elif mode == Mode.LIVE:
+				_open_saved_campaign(action)
+		&"resume", &"new":
 			if mode == Mode.LIVE:
 				_open_saved_campaign(action)
 
@@ -260,15 +386,124 @@ func _open_saved_campaign(action: StringName) -> void:
 		&"recover":
 			result = session.restore_backup()
 		_:
+			if _confirming_new and session.store.primary()["token"] != _confirm_new_token:
+				_confirming_new = false
+				hud.menu_status.text = "Сохранение изменилось. Проверьте прогресс и подтвердите заново."
+				return
 			result = session.begin(starting_capture_cost, _confirming_new)
 	if result["ok"]:
 		_activate_session()
+		if not result.get("warning", "").is_empty():
+			hud.announce_save(result["warning"])
 	elif result.get("code") == "confirm":
 		_confirming_new = true
+		_confirm_new_token = session.store.primary()["token"]
 		hud.show_campaign_menu(false, false, not session.state.is_empty(),
-			"Новая кампания заменит рабочее сохранение. Подтвердите замену или нажмите «Отмена».", true, true)
+			"Новая кампания заменит рабочее сохранение. Подтвердите замену или нажмите «Отмена».", true, true, balance_enabled)
 	else:
 		hud.menu_status.text = result["message"]
+
+
+func _open_saves(message := "") -> void:
+	hud.menu_shell.hide()
+	var panel: SavePanel = hud.save_panel
+	panel.clear_confirmation()
+	panel.display(session.store.primary(), [], not session.state.is_empty(), "Проверяем резервные копии…")
+	panel.show()
+	# Archive replay can be expensive after years of activity. Keep the menu drawing.
+	_save_menu_thread = Thread.new()
+	if _save_menu_thread.start(session.store.backups) != OK:
+		_save_menu_thread = null
+		panel.status.text = "Не удалось проверить резервные копии."
+		return
+	while _save_menu_thread.is_alive():
+		await get_tree().process_frame
+	var records: Array[Dictionary] = _save_menu_thread.wait_to_finish()
+	_save_menu_thread = null
+	panel.display(session.store.primary(), records, not session.state.is_empty(), message)
+
+
+func _on_save_action(action: StringName, value: String) -> void:
+	if _quitting or session.save_in_progress() or _save_menu_thread != null:
+		return
+	var panel: SavePanel = hud.save_panel
+	var result: Dictionary
+	match action:
+		&"back":
+			_open_menu()
+			return
+		&"cancel":
+			panel.clear_confirmation()
+			panel.status.text = "Действие отменено."
+			return
+		&"folder":
+			var folder := ProjectSettings.globalize_path(session.store.path.get_base_dir())
+			if DirAccess.make_dir_recursive_absolute(folder) != OK or OS.shell_open(folder) != OK:
+				panel.status.text = "Не удалось открыть папку сохранений."
+			return
+		&"import":
+			panel.choose_file(false)
+			return
+		&"export":
+			panel.choose_file(true)
+			return
+		&"import_path":
+			var source := session.preview_import(value)
+			if source["ok"]:
+				panel.show_confirmation(&"import", source, source["expected_primary"], "Импорт заменит текущую кампанию. Перед заменой будет создана копия.")
+			else:
+				panel.status.text = source["message"]
+			return
+		&"choose_backup", &"load":
+			var primary := session.store.primary()
+			var source := session.store.read_backup(value) if action == &"choose_backup" else primary
+			if not source["ok"]:
+				panel.status.text = "Выбранное сохранение недоступно."
+				return
+			panel.show_confirmation(action, source, primary["token"], "Восстановить выбранную копию?" if action == &"choose_backup" else "Загрузить последнее сохранённое состояние?")
+			return
+		&"confirm":
+			if panel.pending.is_empty():
+				return
+			var chosen: Dictionary = panel.pending
+			var notice := ""
+			match chosen["action"]:
+				&"import":
+					result = session.import_save(chosen["path"], chosen["token"], chosen["primary"], true)
+					notice = "Импорт завершён"
+				&"choose_backup":
+					result = session.restore_backup(chosen["path"], chosen["token"], true, chosen["primary"])
+					notice = "Сохранение восстановлено"
+				&"load":
+					result = session.resume() if session.store.primary()["token"] == chosen["token"] else {
+						"ok": false, "message": "Сохранение изменилось. Проверьте его заново."}
+					notice = "Игра загружена"
+			if result["ok"]:
+				_activate_session()
+				hud.announce_save(result.get("warning") if not result.get("warning", "").is_empty() else notice)
+			else:
+				panel.status.text = result["message"]
+			return
+		&"save", &"backup", &"export_path":
+			if not session.state.is_empty():
+				result = await _write_view(_save_view(), "Игра сохранена" if action == &"save" else "")
+				if not result["ok"]:
+					panel.status.text = result["message"]
+					return
+				_next_autosave = Time.get_ticks_msec() + AUTOSAVE_MS
+			var notice := "Игра сохранена"
+			if action == &"backup":
+				result = session.backup_current()
+				notice = "Резервная копия создана"
+			elif action == &"export_path":
+				result = session.export_current(value)
+				notice = "Сохранение экспортировано"
+			if result["ok"]:
+				if action != &"save":
+					hud.announce_save(notice)
+				await _open_saves(notice)
+			else:
+				panel.status.text = result["message"]
 
 
 func _activate_session() -> void:
@@ -281,6 +516,9 @@ func _activate_session() -> void:
 	_quantity = 1
 	hud.quantity_picker.select(0)
 	campaign.reset(session.state["holdings"])
+	if mode == Mode.LIVE and balance_enabled:
+		_restore_view(session.presentation)
+		_next_autosave = Time.get_ticks_msec() + AUTOSAVE_MS
 	_refresh_campaign()
 
 
@@ -339,9 +577,14 @@ func _process(delta: float) -> void:
 	if not loaded:
 		return
 	layers.update_water_motion(camera.zoom.x / camera.fit_zoom, camera.reduced_motion)
-	if _input_locked and not campaign.animating() and Time.get_ticks_msec() >= _unlock_at:
+	var now := Time.get_ticks_msec()
+	var writing := session != null and session.save_in_progress()
+	if _input_locked and not writing and not campaign.animating() and now >= _unlock_at:
 		_input_locked = false
 		_refresh_campaign()
+	if mode == Mode.LIVE and balance_enabled and not _quitting and not _input_locked and not writing \
+			and _save_menu_thread == null and not session.state.is_empty() and now >= _next_autosave:
+		_autosave(now)
 	if hud.menu_overlay.visible or not get_window().has_focus():
 		drag_button = MOUSE_BUTTON_NONE
 		return

@@ -38,6 +38,23 @@ func focus_on(world_position: Vector2, ratio: float = 2.75) -> void:
 	_frame(world_position, minf(fit_zoom * ratio, 4.1))
 
 
+func save_view() -> Dictionary:
+	var center := global_position + (map_area().get_center() - get_viewport_rect().size * 0.5) / zoom.x
+	return {"x": snappedf(center.x, 0.01), "y": snappedf(center.y, 0.01),
+		"zoom_ratio": snappedf(zoom.x / fit_zoom, 0.0001), "overview": following_extent}
+
+
+func restore_view(view: Dictionary) -> void:
+	if view["overview"]:
+		fit_region()
+		return
+	following_extent = false
+	var scale := clampf(fit_zoom * float(view["zoom_ratio"]), fit_zoom * 0.75, maxf(fit_zoom * 5.8, 3.0))
+	_frame(Vector2(view["x"], view["y"]), scale)
+	_clamp_position()
+	force_update_scroll()
+
+
 func _frame(world_position: Vector2, scale: float) -> void:
 	zoom = Vector2.ONE * scale
 	desired_zoom = scale

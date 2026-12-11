@@ -7,7 +7,7 @@
 В PowerShell из каталога, где будут храниться проекты:
 
 ```powershell
-git clone --branch codex/stage-06-balance https://github.com/zon1c1598/Rise-of-Khanate.git
+git clone --branch codex/stage-07-saves https://github.com/zon1c1598/Rise-of-Khanate.git
 Set-Location Rise-of-Khanate
 git status --short --branch
 git rev-parse --short HEAD
@@ -39,6 +39,13 @@ $GodotExe = 'C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe'
 & $GodotExe --headless --path . --script res://tests/test_economy.gd
 & $GodotExe --headless --path . --script res://tests/test_construction.gd
 & $GodotExe --headless --path . --script res://tests/test_balance.gd
+& $GodotExe --headless --path . --script res://tests/test_save_reliability.gd
+& $GodotExe --path . --resolution 1366x768 --script res://tests/test_save_ui.gd
+& $GodotExe --path . --resolution 1920x1080 --script res://tests/test_save_ui.gd
 ```
 
 Python 3.12 с `tools/geo/requirements.txt` нужен для переподготовки геоданных и их тестов. Для повторной подготовки художественных слоёв дополнительно установите `numpy` и `Pillow`, затем выполните `python tools/art/prepare_polish.py` и `python tools/art/bake_polish_map.py`. Готовые игровые файлы и снимок карты уже входят в клон. Если позднее понадобится экспорт, включите `data/world/*.json`, `data/territory/*.json` `data/visual/*.json` и `data/economy/*.json`, `data/construction/*.json` в фильтр файлов ресурсов профиля экспорта. [Источники и генерация](../data/geo/source/README.md)
+
+## Перенос сохранения
+
+Через «Меню» → «Сохранения» экспортируйте кампанию в файл `.rok-save`. На втором ПК откройте то же меню, выберите «Импортировать», сравните дату и прогресс и подтвердите перенос. Старое исправное сохранение автоматически получает ручную копию. «Открыть папку» открывает каталог игры, обычно `%APPDATA%\Godot\app_userdata\Rise of Khanate\campaign`. Для ручной проверки используйте отдельный профиль Windows или предварительно скопируйте эту папку. [Шаги приёмки](STAGE_07_RESULTS.md)

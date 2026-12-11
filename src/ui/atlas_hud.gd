@@ -58,6 +58,13 @@ var _journal_events: Array = []
 var _journal_cache_size := -1
 var menu_overlay: ColorRect
 var menu_status: Label
+var menu_shell: PanelContainer
+var saves_button: Button
+var quit_button: Button
+var save_panel: SavePanel
+var save_notice: PanelContainer
+var save_message: Label
+var save_timer: Timer
 var resume_button: Button
 var new_button: Button
 var recover_button: Button
@@ -817,7 +824,8 @@ func _build_campaign_menu() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	menu_overlay.add_child(center)
 	var shell := PanelContainer.new()
-	shell.custom_minimum_size.x = 430
+	menu_shell = shell
+	shell.custom_minimum_size.x = 470
 	shell.add_theme_stylebox_override("panel", STYLES.frame(STYLES.PANEL, 22))
 	center.add_child(shell)
 	var box := _column(shell, 8)
@@ -831,6 +839,7 @@ func _build_campaign_menu() -> void:
 	resume_button = _menu_action_button(box, "Продолжить кампанию", &"resume")
 	new_button = _menu_action_button(box, "Новая кампания", &"new")
 	recover_button = _menu_action_button(box, "Восстановить резервную копию", &"recover")
+	saves_button = _menu_action_button(box, "Сохранения", &"saves")
 	box.add_child(HSeparator.new())
 	if not campaign is CampaignPreview:
 		_menu_action_button(box, "Снимки владений  ·  проверка графики", &"snapshots")
@@ -839,7 +848,21 @@ func _build_campaign_menu() -> void:
 	if campaign is CampaignPreview or supply_button != null:
 		_menu_action_button(box, "Вернуться к игровой кампании", &"live")
 	menu_close_button = _menu_action_button(box, "Закрыть меню", &"close")
+	quit_button = _menu_action_button(box, "Выйти из игры", &"quit")
+	save_panel = SavePanel.new()
+	center.add_child(save_panel)
 	menu_overlay.hide()
+	save_notice = _shell(Rect2(0.5, 1, 0, 0), Rect2(-248, -110, 496, 47), STYLES.PANEL, 9)
+	save_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	save_message = _label("", 15, STYLES.CREAM)
+	save_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	save_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	save_notice.add_child(save_message)
+	save_notice.hide()
+	save_timer = Timer.new()
+	save_timer.one_shot = true
+	save_timer.timeout.connect(save_notice.hide)
+	add_child(save_timer)
 
 
 func _menu_action_button(box: VBoxContainer, title: String, action: StringName) -> Button:
@@ -850,20 +873,32 @@ func _menu_action_button(box: VBoxContainer, title: String, action: StringName) 
 
 
 func show_campaign_menu(can_resume: bool, can_recover: bool, active: bool, message: String,
-		in_live: bool, confirming: bool) -> void:
+		in_live: bool, confirming: bool, managed := false) -> void:
 	if journal_panel != null:
 		journal_panel.hide()
 	if economy_panel != null:
 		economy_panel.hide()
 		construction_panel.hide()
 	menu_status.text = message
-	resume_button.visible = in_live and can_resume and not confirming
+	menu_shell.show()
+	save_panel.hide()
+	resume_button.visible = in_live and (can_resume or managed) and not confirming
+	resume_button.disabled = not can_resume
+	saves_button.visible = in_live and managed and not confirming
+	quit_button.visible = in_live and managed and not confirming
 	new_button.visible = in_live
 	new_button.text = "Подтвердить новую кампанию" if confirming else "Новая кампания"
 	recover_button.visible = in_live and can_recover and not confirming
 	menu_close_button.visible = active or confirming
 	menu_close_button.text = "Отмена" if confirming else "Закрыть меню"
 	menu_overlay.show()
+
+func announce_save(text: String, error := false) -> void:
+	save_message.text = text
+	save_message.add_theme_color_override("font_color", Color("#ffbc9c") if error else STYLES.CREAM)
+	save_notice.show()
+	save_timer.start(6.0 if error else 2.8)
+
 
 func _build_economy(sandbox: bool) -> void:
 	economy_panel = EconomyPanel.new()
