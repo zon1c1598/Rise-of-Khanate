@@ -1,0 +1,12 @@
+id,display_name,name_kk,latitude,longitude,source_url,source_date,cell_id
+kz_pvl_pavlodar,Павлодар,Павлодар,52.28576,76.9455,https://www.openstreetmap.org/node/240872918,2026-12-09,kz_pvl_h+00_+00
+kz_pvl_atameken,Атамекен (Ленинский),Атамекен,52.26037,76.78717,https://www.openstreetmap.org/node/534085666,2026-12-09,kz_pvl_h+00_+00_atameken
+kz_pvl_aksu,Аксу,Ақсу,52.03542,76.93411,https://www.openstreetmap.org/node/293607451,2026-12-09,kz_pvl_h+00_-01
+kz_pvl_ekibastuz,Экибастуз,Екібастұз,51.72758,75.32885,https://www.openstreetmap.org/node/537561303,2026-12-09,kz_pvl_h-04_-02
+kz_pvl_bayanaul,Баянаул,Баянауыл,50.79285,75.70276,https://www.openstreetmap.org/node/547818309,2026-12-09,kz_pvl_h-03_-06
+kz_pvl_aktogay,Актогай,Ақтоғай,53.0098,75.98075,https://www.openstreetmap.org/node/3738885099,2026-12-09,kz_pvl_h-02_+02
+kz_pvl_irtyshsk,Иртышск,Ертіс,53.3326,75.45842,https://www.openstreetmap.org/node/481045720,2026-12-09,kz_pvl_h-03_+03
+kz_pvl_zhelezinka,Железинка,Железинка,53.53799,75.31297,https://www.openstreetmap.org/node/451519656,2026-12-09,kz_pvl_h-03_+04
+kz_pvl_terenkol,Теренколь (Качиры),Тереңкөл,53.06662,76.09926,https://www.openstreetmap.org/node/2564683044,2026-12-09,kz_pvl_h-02_+03
+kz_pvl_sharbakty,Шарбакты (Щербакты),Шарбақты,52.48941,78.15937,https://www.openstreetmap.org/node/534086367,2026-12-09,kz_pvl_h+03_+00
+kz_pvl_akku,Акку (Лебяжье),Аққулы,51.46646,77.78551,https://www.openstreetmap.org/node/534085540,2026-12-09,kz_pvl_h+02_-03

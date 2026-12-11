@@ -1,0 +1,8 @@
+.godot/
+__pycache__/
+.venv/
+/build/
+/review/
+
+/references/*.import
+/docs/review/*.import

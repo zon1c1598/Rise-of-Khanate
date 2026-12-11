@@ -1,0 +1,121 @@
+Rise of Khanate — Stage 01 test results
+11 December 2026 UTC · Debian 13 x86-64
+
+== Godot installation check ==
+Godot Standard 4.7.2.stable.official.ed1daf0bf preinstalled and verified from official Linux x86-64 ZIP.
+Official archive SHA-512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
+Verified with the official SHA512-SUMS.txt, extracted and ran the headless scenario from the extracted binary.
+
+== Pinned sources ==
+PASS: fresh upstream downloads plus extraction reproduced all six checked-in snapshot files byte for byte.
+
+== Python GIS ==
+test_byte_for_byte_offline_rebuild (__main__.GeographyTest.test_byte_for_byte_offline_rebuild) ... ok
+test_cells_cover_land_excluding_water (__main__.GeographyTest.test_cells_cover_land_excluding_water) ... ok
+test_crossings (__main__.GeographyTest.test_crossings) ... ok
+test_exact_counts_and_unique_ids (__main__.GeographyTest.test_exact_counts_and_unique_ids) ... ok
+test_hydrography_and_reference_boundary (__main__.GeographyTest.test_hydrography_and_reference_boundary) ... ok
+test_links_have_shared_edge_and_are_symmetric (__main__.GeographyTest.test_links_have_shared_edge_and_are_symmetric) ... ok
+test_projection_round_trip_and_published_checksums (__main__.GeographyTest.test_projection_round_trip_and_published_checksums) ... ok
+test_same_named_places_and_capital_cluster (__main__.GeographyTest.test_same_named_places_and_capital_cluster) ... ok
+test_source_coordinates_preserved_and_inside_assigned_cell (__main__.GeographyTest.test_source_coordinates_preserved_and_inside_assigned_cell) ... ok
+test_start_and_expansion_graph (__main__.GeographyTest.test_start_and_expansion_graph) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.547s
+
+OK
+
+== Godot headless ==
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlements available in Godot
+PASS 5 starting cells available in Godot
+PASS Initial selection is Pavlodar
+PASS Map click selects Sharbakty
+PASS Inspector shows source coordinates
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid toggle hides grid
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Settlement toggle hides markers
+PASS Settlement toggle restores markers
+PASS Inspector focuses the dedicated Atameken cell
+PASS Focused settlement stays in the map area
+PASS Expansion order can be inspected
+PASS Home resets the extent
+PASS Land click selects the cell
+Godot atlas | headless | window 64x64 | 20/20 checks passed
+
+== Godot X11 1366x768 ==
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlements available in Godot
+PASS 5 starting cells available in Godot
+PASS Initial selection is Pavlodar
+PASS Screenshot matches the rendered window
+PASS Saved 01-overview-1366x768.png
+PASS All 11 city captions are visible in the overview
+PASS Map click selects Sharbakty
+PASS Inspector shows source coordinates
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid toggle hides grid
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Settlement toggle hides markers
+PASS Settlement toggle restores markers
+PASS Inspector focuses the dedicated Atameken cell
+PASS Focused settlement stays in the map area
+PASS Expansion order can be inspected
+PASS Screenshot matches the rendered window
+PASS Saved 02-atameken-1366x768.png
+PASS Home resets the extent
+PASS Land click selects the cell
+Godot atlas | X11 | window 1366x768 | 25/25 checks passed
+
+== Godot X11 1920x1080 ==
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlements available in Godot
+PASS 5 starting cells available in Godot
+PASS Initial selection is Pavlodar
+PASS Screenshot matches the rendered window
+PASS Saved 01-overview-1920x1080.png
+PASS All 11 city captions are visible in the overview
+PASS Map click selects Sharbakty
+PASS Inspector shows source coordinates
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid toggle hides grid
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Settlement toggle hides markers
+PASS Settlement toggle restores markers
+PASS Inspector focuses the dedicated Atameken cell
+PASS Focused settlement stays in the map area
+PASS Expansion order can be inspected
+PASS Screenshot matches the rendered window
+PASS Saved 02-atameken-1920x1080.png
+PASS Home resets the extent
+PASS Land click selects the cell
+Godot atlas | X11 | window 1920x1080 | 25/25 checks passed
+
+== Manual desktop ==
+PASS: native window. Sharbakty selection, hide grid, mouse-wheel zoom.
