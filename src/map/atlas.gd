@@ -22,6 +22,7 @@ var session: CampaignSession
 var slot_path := CampaignStore.PATH
 var expansion_plan: Dictionary = {}
 var _quantity := 1
+var balance_enabled := true
 var _use_logistics := false
 var _input_locked := false
 var _unlock_at := 0
@@ -43,7 +44,7 @@ func _ready() -> void:
 		hud.snapshot_requested.connect(preview.set_snapshot)
 		hud.retreat_requested.connect(preview.retreat)
 	else:
-		session = CampaignSession.new(world, mode == Mode.SANDBOX, slot_path)
+		session = CampaignSession.new(world, mode == Mode.SANDBOX, slot_path, true, true, balance_enabled)
 		campaign = CampaignVisual.new()
 		campaign.reset(world.start_ids)
 	add_child(campaign)
@@ -118,8 +119,8 @@ func _purchase_building(offer: Dictionary) -> void:
 	else:
 		_input_locked = false
 	_refresh_campaign()
-	var name: String = session.rules.construction.catalog["buildings"][offer["building"]]["name"]
-	var text: String = "%s · уровень %d · оплачено %d золота" % [name, offer["level"] + 1, offer["gold"]] if result["ok"] else result["message"]
+	var name: String = session.rules.construction.catalog_for(session.state)["buildings"][offer["building"]]["name"]
+	var text: String = "%s · уровень %d · %s" % [name, offer["level"] + 1, EconomyRules.describe(offer, false)] if result["ok"] else result["message"]
 	hud.construction_panel.announce(text, offer["building"] if result["ok"] else "", not campaign.reduced_motion)
 
 

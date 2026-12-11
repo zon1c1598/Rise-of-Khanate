@@ -1,0 +1,18 @@
+{
+  "version": 6,
+  "inherits": 5,
+  "capture": {
+    "power": 24,
+    "discount": 2,
+    "logistics_per_cell": 1,
+    "provisions": 7,
+    "gold": 0
+  },
+  "building_provisions": [
+    15,
+    25,
+    38,
+    52,
+    70
+  ]
+}

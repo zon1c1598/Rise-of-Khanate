@@ -15,7 +15,10 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	destination = args[0] if not args.is_empty() else ""
 	record = destination == "record"
-	change_scene_to_file("res://scenes/atlas_sandbox.tscn")
+	atlas = load("res://scenes/atlas_sandbox.tscn").instantiate()
+	atlas.balance_enabled = false
+	root.add_child(atlas)
+	current_scene = atlas
 	await _frames()
 	atlas = current_scene
 	var game: CampaignSession = atlas.session

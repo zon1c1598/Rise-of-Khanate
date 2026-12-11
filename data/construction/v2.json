@@ -1,0 +1,180 @@
+{
+  "version": 2,
+  "ranks": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+  ],
+  "capital": "kz_pvl_pavlodar",
+  "caps": {
+    "discount": 6,
+    "gold": 75,
+    "provisions": 125,
+    "logistics": 30,
+    "defense": 55,
+    "convoy_bonus": 5
+  },
+  "specialties": {
+    "kz_pvl_aksu": {
+      "discount": 1
+    }
+  },
+  "buildings": {
+    "palace": {
+      "name": "Дворец хана",
+      "label": "Государство",
+      "rank": 5,
+      "gold": [
+        340,
+        460,
+        590,
+        760,
+        960
+      ],
+      "effect": "palace",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "farm": {
+      "name": "Ферма",
+      "label": "Провизия за неделю",
+      "rank": 1,
+      "gold": [
+        130,
+        185,
+        260,
+        365,
+        505
+      ],
+      "effect": "provisions",
+      "levels": [
+        16,
+        28,
+        43,
+        62,
+        85
+      ]
+    },
+    "barracks": {
+      "name": "Казарма",
+      "label": "Скидка мощи на клетку",
+      "rank": 2,
+      "gold": [
+        260,
+        320,
+        420,
+        550,
+        720
+      ],
+      "effect": "discount",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "market": {
+      "name": "Рынок",
+      "label": "Золото за неделю",
+      "rank": 2,
+      "gold": [
+        180,
+        240,
+        320,
+        420,
+        560
+      ],
+      "effect": "gold",
+      "levels": [
+        12,
+        20,
+        30,
+        42,
+        56
+      ]
+    },
+    "walls": {
+      "name": "Крепостные стены",
+      "label": "Защита от потерь, %",
+      "rank": 1,
+      "gold": [
+        250,
+        320,
+        420,
+        550,
+        720
+      ],
+      "effect": "defense",
+      "levels": [
+        15,
+        25,
+        35,
+        45,
+        55
+      ]
+    },
+    "stable": {
+      "name": "Конюшня",
+      "label": "Логистика за неделю",
+      "rank": 2,
+      "gold": [
+        170,
+        230,
+        315,
+        420,
+        560
+      ],
+      "effect": "logistics",
+      "levels": [
+        4,
+        7,
+        11,
+        16,
+        22
+      ]
+    }
+  },
+  "warehouses": {
+    "gold": [
+      0,
+      70,
+      140,
+      220,
+      300,
+      400
+    ],
+    "provisions": [
+      0,
+      80,
+      160,
+      250,
+      360,
+      500
+    ],
+    "power": [
+      0,
+      40,
+      80,
+      130,
+      190,
+      250
+    ],
+    "logistics": [
+      0,
+      40,
+      90,
+      140,
+      200,
+      270
+    ]
+  }
+}

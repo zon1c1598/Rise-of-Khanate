@@ -47,7 +47,30 @@ func quote(state: Dictionary, cells: int, use_logistics: bool, effects := {}) ->
 	var standing := mini(limit, int(effects.get("discount", 0)))
 	var discount := mini(int(policy["discount"]), limit - standing)
 	var discounted := mini(cells, int(state["resources"]["logistics"]) / per_cell) if use_logistics else 0
-	return {"power": cells * (unit - standing) - discounted * discount, "logistics": discounted * per_cell}
+	var price := {"power": cells * (unit - standing) - discounted * discount,
+		"logistics": discounted * per_cell if discount > 0 or not state.has("balance") else 0}
+	if state.has("balance"):
+		price["provisions"] = cells * int(policy["provisions"])
+		price["gold"] = cells * int(policy["gold"])
+		price["base"] = cells * unit
+		price["standing_discount"] = cells * standing
+		price["logistics_discount"] = discounted * discount
+		price["limit"] = limit
+	return price
+
+
+func capture_debit(price: Dictionary) -> Dictionary:
+	var debit := EconomyRules.zero()
+	for key: String in EconomyRules.RESOURCES:
+		debit[key] = -int(price.get(key, 0))
+	return debit
+
+
+func caps(state: Dictionary) -> Dictionary:
+	var result: Dictionary = registry.get_version(state["economy"]["active_version"])["caps"].duplicate()
+	for key: String in state.get("balance", {}).get("warehouse", {}):
+		result[key] = int(result[key]) + int(state["balance"]["warehouse"][key])
+	return result
 
 
 func affordable(resources: Dictionary, delta: Dictionary) -> Dictionary:
@@ -60,8 +83,12 @@ func affordable(resources: Dictionary, delta: Dictionary) -> Dictionary:
 
 
 func settle_capture(state: Dictionary, command: Dictionary, price: Dictionary, first_fortresses: Array[String]) -> void:
-	_transact(state, command, "capture", "Освоение территории",
-		{"power": -price["power"], "logistics": -price["logistics"]})
+	var detail := "Освоение территории"
+	if state.has("balance"):
+		detail = "Мощь: база %d − здания и Аксу %d − логистика %d" % [price["base"], price["standing_discount"], price["logistics_discount"]]
+	_transact(state, command, "capture", detail, capture_debit(price))
+	if state.has("balance"):
+		state["economy"]["ledger"].back()["pricing"] = price.duplicate()
 	var config := registry.get_version(state["economy"]["active_version"])
 	for id in first_fortresses:
 		var data: Dictionary = config["fortresses"][id]
@@ -84,7 +111,7 @@ func apply_operation(state: Dictionary, command: Dictionary, owned_fortresses: A
 			var shortfall := affordable(state["resources"], convoy)
 			if not shortfall.is_empty():
 				return failure("funds", "Не хватает: " + EconomyRules.describe(shortfall, false))
-			if state["resources"]["logistics"] + int(convoy["logistics"]) > int(config["caps"]["logistics"]):
+			if state["resources"]["logistics"] + int(convoy["logistics"]) > int(caps(state)["logistics"]):
 				return failure("limit", "Для полного груза обоза не хватает места.")
 			economy["convoy_week"] = week
 			_transact(state, command, "convoy", "Снаряжение обоза", convoy)
@@ -124,6 +151,13 @@ func _day(state: Dictionary, command: Dictionary, config: Dictionary, owned: Arr
 			or not config["nutrition_percent"].has(nutrition) or not EconomyRules.is_integer(progress, 0, 500) \
 			or not cardio is bool or not confirmed is bool:
 		return failure("input", "Некорректные данные синтетического дня.")
+	var training_active: bool = status == "active" and confirmed
+	var nutrition_ready: Variant = command.get("nutrition_confirmed", confirmed and status in ["active", "rest"]) \
+		if config.get("independent_nutrition", false) else training_active
+	var nutrition_enabled: Variant = command.get("nutrition_enabled", true)
+	if not nutrition_ready is bool or not nutrition_enabled is bool:
+		return failure("input", "Не указан статус подтверждения питания.")
+	nutrition_ready = nutrition_ready and nutrition_enabled
 	var day: int = day_value
 	economy["day"] = day
 	if day % WEEK_LENGTH == 1:
@@ -131,11 +165,6 @@ func _day(state: Dictionary, command: Dictionary, config: Dictionary, owned: Arr
 		economy["cardio_counted"] = false
 		economy["confirmed_week"] = false
 	_transact(state, command, "day", "%s / %s%s" % [status, nutrition, "" if confirmed else " · ожидает"], {})
-	var training_active: bool = status == "active" and confirmed
-	var nutrition_ready: Variant = command.get("nutrition_confirmed", confirmed and status in ["active", "rest"]) \
-		if config.get("independent_nutrition", false) else training_active
-	if not nutrition_ready is bool:
-		return failure("input", "Не указан статус подтверждения питания.")
 	var nutrition_percent: int = config["nutrition_percent"][nutrition]
 	if nutrition_ready and nutrition_percent > 0:
 		economy["confirmed_week"] = true
@@ -167,8 +196,8 @@ func _day(state: Dictionary, command: Dictionary, config: Dictionary, owned: Arr
 	return {"ok": true, "cells": []}
 
 
-func post_construction(state: Dictionary, command: Dictionary, gold: int, detail: String) -> void:
-	_transact(state, command, "construction", detail, {"gold": -gold})
+func post_construction(state: Dictionary, command: Dictionary, gold: int, detail: String, provisions := 0) -> void:
+	_transact(state, command, "construction", detail, {"gold": -gold, "provisions": -provisions})
 
 
 func convoy_delta(config: Dictionary, effects: Dictionary) -> Dictionary:
@@ -189,14 +218,20 @@ func _transact(state: Dictionary, command: Dictionary, kind: String, detail: Str
 	# Debits are quoted and checked before the caller accepts any changes.
 	var config := registry.get_version(state["economy"]["active_version"])
 	var balances: Dictionary = state["resources"]
+	var limits := caps(state)
+	var overflow := EconomyRules.zero()
 	var actual := EconomyRules.zero()
 	for key: String in EconomyRules.RESOURCES:
 		var quantity: int = requested.get(key, 0)
 		if quantity > 0:
-			quantity = mini(quantity, maxi(0, int(config["caps"][key]) - int(balances[key])))
+			var received := mini(quantity, maxi(0, int(limits[key]) - int(balances[key])))
+			overflow[key] = quantity - received
+			quantity = received
 		balances[key] += quantity
 		actual[key] = quantity
 	_append(state, command, kind, detail, actual, balances, config["version"])
+	if state.has("balance"):
+		state["economy"]["ledger"].back()["overflow"] = overflow
 
 
 func _append(state: Dictionary, command: Dictionary, kind: String, detail: String,

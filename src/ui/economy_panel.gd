@@ -4,20 +4,20 @@ extends PanelContainer
 signal intent(action: String, payload: Dictionary)
 
 const PURPOSE := {
-	"gold": "Развитие казны и снаряжение обозов",
-	"provisions": "Снабжение государства и обозов",
+	"gold": "Здания, освоение и обозы",
+	"provisions": "Освоение, здания и обозы",
 	"power": "Освоение соседних клеток",
 	"logistics": "Ограниченная скидка при освоении",
 }
 const SOURCES := {
-	"gold": "Цели развития, казна недели и крепости",
-	"provisions": "Цели развития, казна недели и снабженческие крепости",
+	"gold": "Цели развития, казна недели, рынки и крепости",
+	"provisions": "Цели развития, казна недели, фермы и крепости",
 	"power": "Подтверждённые события и военные крепости",
-	"logistics": "Подтверждённое кардио, обозы и крепости",
+	"logistics": "Цели развития, обозы, конюшни и крепости",
 }
 const SPENDING := {
-	"gold": "Снаряжение обозов",
-	"provisions": "Снаряжение обозов",
+	"gold": "Строительство, обозы и доля в смете освоения",
+	"provisions": "Снабжение освоения, построек и обозов",
 	"power": "Покупка территорий",
 	"logistics": "Скидка на военную мощь при захвате",
 }
@@ -48,6 +48,7 @@ var status: Label
 var profile_selector: OptionButton
 var resource_selector: OptionButton
 var convoy_button: Button
+var rules_dialog: AcceptDialog
 var replay_button: Button
 var grant_button: Button
 var earlier_button: Button
@@ -70,6 +71,9 @@ func configure(map: WorldDefinition, sandbox: bool) -> void:
 	heading.get_child(0).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var close := _button("Закрыть")
 	close.pressed.connect(hide)
+	var rules_button := _button("Справка")
+	rules_button.pressed.connect(_show_rules)
+	heading.add_child(rules_button)
 	heading.add_child(close)
 	body.add_child(heading)
 	summary = _label("", 15)
@@ -199,23 +203,28 @@ func show_data(state: Dictionary, engine: EconomyEngine, locked: bool, use_logis
 	var net := EconomyRules.zero()
 	var earned := EconomyRules.zero()
 	var spent := EconomyRules.zero()
+	var overflow := EconomyRules.zero()
 	for row: Dictionary in economic["ledger"]:
 		for key: String in EconomyRules.RESOURCES:
 			var delta: int = row["delta"][key]
+			overflow[key] += int(row.get("overflow", {}).get(key, 0))
 			if delta != 0:
 				net[key] = delta
 				earned[key] += maxi(0, delta)
 				spent[key] -= mini(0, delta)
+	var capacity := engine.caps(state)
 	for key: String in EconomyRules.RESOURCES:
 		_cards[key].text = "%d    ·    %+d" % [state["resources"][key], net[key]]
+		_cards[key].get_parent().get_parent().tooltip_text = tool_hint(key) + "\nВместимость · %d\nСверх склада за кампанию · %d" % [
+			capacity[key], overflow[key]]
 		_turnover[key].text = "Приход %d  ·  Расход %d" % [earned[key], spent[key]]
 	var remaining: int = world.cells.size() - state["holdings"].size()
 	var reachable := 0
 	for count in range(1, remaining + 1):
-		if engine.quote(state, count, use_logistics, effects)["power"] > state["resources"]["power"]:
+		if not engine.affordable(state["resources"], engine.capture_debit(engine.quote(state, count, use_logistics, effects))).is_empty():
 			break
 		reachable = count
-	forecast.text = "Текущей мощи хватит на %d из %d оставшихся клеток.\nСледующая: %s." % [
+	forecast.text = "Запасов хватит на %d из %d оставшихся клеток.\nСледующая: %s." % [
 		reachable, remaining, EconomyRules.describe(engine.quote(state, 1, use_logistics, effects), false),
 	] if remaining > 0 else "Павлодарская область полностью освоена."
 	discount.set_pressed_no_signal(use_logistics)
@@ -232,7 +241,7 @@ func show_data(state: Dictionary, engine: EconomyEngine, locked: bool, use_logis
 	var convoy_done: bool = economic["convoy_week"] == week
 	var convoy := engine.convoy_delta(rules, effects)
 	var shortfall := engine.affordable(state["resources"], convoy)
-	var no_room: bool = state["resources"]["logistics"] + int(convoy["logistics"]) > int(rules["caps"]["logistics"])
+	var no_room: bool = state["resources"]["logistics"] + int(convoy["logistics"]) > int(engine.caps(state)["logistics"])
 	convoy_button.disabled = locked or convoy_done or not shortfall.is_empty() or no_room
 	convoy_button.text = "Обоз уже снаряжён" if convoy_done else "Снарядить обоз"
 	convoy_button.tooltip_text = EconomyRules.describe(convoy)
@@ -302,3 +311,27 @@ static func _label(title: String, size: int, color := VisualStyle.CREAM, heading
 		label.add_theme_font_override("font", VisualStyle.HEADING)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
+
+func _show_rules() -> void:
+	if is_instance_valid(rules_dialog):
+		return
+	var dialog := AcceptDialog.new()
+	rules_dialog = dialog
+	dialog.title = "Правила кампании"
+	dialog.dialog_text = "Наведите на смету, чтобы увидеть базовую цену и скидки.\nКазармы, Аксу и логистика вместе экономят до 6 мощи на клетку.\nПровизия снабжает освоение и стройку, золото входит в обе сметы.\nДворец открывает улучшения и увеличивает склады.\nСтены смягчают независимые игровые отступления.\nПодтверждённое питание учитывается отдельно от тренировок.\nОтдых, болезнь и отсутствие данных сами по себе не вызывают потерь."
+	var style := VisualStyle.make_theme()
+	style.set_stylebox(&"panel", &"AcceptDialog", VisualStyle.frame(VisualStyle.PANEL, 26))
+	var border := VisualStyle.frame(VisualStyle.PANEL, 7)
+	border.set_expand_margin(SIDE_TOP, 34)
+	style.set_stylebox(&"embedded_border", &"Window", border)
+	style.set_font(&"title_font", &"Window", VisualStyle.HEADING)
+	style.set_font_size(&"title_font_size", &"Window", 22)
+	style.set_color(&"title_color", &"Window", VisualStyle.GOLD)
+	dialog.theme = style
+	dialog.get_label().add_theme_color_override("font_color", VisualStyle.CREAM)
+	dialog.get_label().add_theme_constant_override("line_spacing", 7)
+	dialog.get_ok_button().text = "Понятно"
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered()

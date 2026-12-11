@@ -1,0 +1,156 @@
+{
+  "version": 5,
+  "inherits": 4,
+  "opening": {
+    "gold": 400,
+    "provisions": 260,
+    "power": 160,
+    "logistics": 44
+  },
+  "caps": {
+    "gold": 1200,
+    "provisions": 900,
+    "power": 850,
+    "logistics": 280
+  },
+  "capture": {
+    "power": 24,
+    "discount": 2,
+    "logistics_per_cell": 1,
+    "provisions": 0,
+    "gold": 0
+  },
+  "building_provisions": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fortresses": {
+    "kz_pvl_pavlodar": {
+      "specialty": "Управление",
+      "first": {},
+      "weekly": {
+        "gold": 8
+      }
+    },
+    "kz_pvl_atameken": {
+      "specialty": "Снабжение",
+      "first": {
+        "provisions": 30
+      },
+      "weekly": {
+        "provisions": 12
+      }
+    },
+    "kz_pvl_aksu": {
+      "specialty": "Военная мощь",
+      "first": {
+        "power": 12
+      },
+      "weekly": {
+        "power": 4
+      }
+    },
+    "kz_pvl_ekibastuz": {
+      "specialty": "Экономика",
+      "first": {
+        "gold": 50
+      },
+      "weekly": {
+        "gold": 14
+      }
+    },
+    "kz_pvl_bayanaul": {
+      "specialty": "Оборона",
+      "first": {
+        "power": 6
+      },
+      "weekly": {
+        "power": 2
+      }
+    },
+    "kz_pvl_aktogay": {
+      "specialty": "Провизия",
+      "first": {
+        "provisions": 30
+      },
+      "weekly": {
+        "provisions": 12
+      }
+    },
+    "kz_pvl_irtyshsk": {
+      "specialty": "Торговые пути",
+      "first": {
+        "gold": 25,
+        "logistics": 5
+      },
+      "weekly": {
+        "gold": 8,
+        "logistics": 3
+      }
+    },
+    "kz_pvl_zhelezinka": {
+      "specialty": "Оборона",
+      "first": {
+        "power": 6
+      },
+      "weekly": {
+        "power": 2
+      }
+    },
+    "kz_pvl_terenkol": {
+      "specialty": "Провизия",
+      "first": {
+        "provisions": 30
+      },
+      "weekly": {
+        "provisions": 12
+      }
+    },
+    "kz_pvl_sharbakty": {
+      "specialty": "Логистика",
+      "first": {
+        "logistics": 12
+      },
+      "weekly": {
+        "logistics": 5
+      }
+    },
+    "kz_pvl_akku": {
+      "specialty": "Оборона",
+      "first": {
+        "power": 6
+      },
+      "weekly": {
+        "power": 2
+      }
+    }
+  },
+  "nutrition_daily": {
+    "gold": 17,
+    "provisions": 34,
+    "power": 68,
+    "logistics": 2
+  },
+  "strength_weekly": {
+    "gold": 44,
+    "provisions": 42,
+    "power": 217,
+    "logistics": 7
+  },
+  "cardio_weekly": {
+    "gold": 14,
+    "provisions": 14,
+    "power": 35,
+    "logistics": 35
+  },
+  "retreat": {
+    "interval": 7,
+    "chance_percent": 32,
+    "min_loss": 2,
+    "max_loss": 5,
+    "max_blocked": 2
+  }
+}

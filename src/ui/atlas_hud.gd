@@ -570,6 +570,7 @@ func _build_territory_control(sandbox: bool) -> void:
 	quantity.add_child(quantity_picker)
 	box.add_child(quantity)
 	plan_details = _label("", 14, STYLES.CREAM)
+	plan_details.mouse_filter = Control.MOUSE_FILTER_PASS
 	box.add_child(plan_details)
 	plan_target = _label("", 15, STYLES.GOLD, true)
 	plan_target.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -638,10 +639,20 @@ func refresh_live(state: Dictionary, plan: Dictionary, area: float, locked: bool
 			if remaining.is_empty():
 				break
 	historical_max.text = "%.0f км²  ·  рекорд %d" % [area, state["historical_max"]]
-	var expense := "%d мощи" % plan["cost"]
+	var expense := "%d мощ." % plan["cost"]
 	if plan["logistics_cost"] > 0:
-		expense += " + %d лог." % plan["logistics_cost"]
-	plan_details.text = "Граница %d  ·  +%d → %d\nЦена  %s" % [
+		expense += " · %d лог." % plan["logistics_cost"]
+	var price: Dictionary = plan["price"]
+	if price.get("provisions", 0) > 0:
+		expense += " · %d пров." % price["provisions"]
+	if price.get("gold", 0) > 0:
+		expense += " · %d зол." % price["gold"]
+	plan_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	plan_details.tooltip_text = EconomyRules.describe(price, false)
+	if price.has("base"):
+		plan_details.tooltip_text += "\nМощь: база %d − здания и Аксу %d − логистика %d. Предел скидки %d на клетку." % [
+			price["base"], price["standing_discount"], price["logistics_discount"], price["limit"]]
+	plan_details.text = "Граница %d  ·  +%d → %d\n%s" % [
 		plan["frontier"], plan["cells"].size(), plan["result_count"], expense,
 	]
 	var names := _fortress_names(plan["fortresses"])
@@ -890,7 +901,7 @@ func update_construction(state: Dictionary, engine: ConstructionEngine, economy:
 	if construction_panel.visible and state.has("construction"):
 		var config := economy.registry.get_version(state["economy"]["active_version"])
 		var specialty: String = config["fortresses"][construction_panel.city_id]["specialty"]
-		construction_panel.display(state, engine, specialty, locked)
+		construction_panel.display(state, engine, specialty, locked, config)
 
 
 func _refresh_construction_button() -> void:

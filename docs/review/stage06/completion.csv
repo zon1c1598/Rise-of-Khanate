@@ -1,0 +1,5 @@
+profile,runs,finished,unfinished,completed_by_30,completed_by_35,completed_by_45,completed_by_60,completed_by_90,completed_by_180,minimum,p10,median,p90,maximum
+ideal,100,100,0,0,77,100,100,100,100,32,33.0,34.0,36.0,38
+good,100,100,0,0,0,81,100,100,100,38,40.0,43.0,47.0,51
+ordinary,100,100,0,0,0,0,52,100,100,47,54.0,59.0,66.0,70
+unstable,100,100,0,0,0,0,0,45,100,71,77.9,92.5,103.0,122

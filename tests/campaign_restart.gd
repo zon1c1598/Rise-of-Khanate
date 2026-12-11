@@ -16,6 +16,7 @@ func _run() -> void:
 		return
 	var packed: PackedScene = load("res://scenes/atlas.tscn")
 	var atlas := packed.instantiate()
+	atlas.balance_enabled = false
 	atlas.slot_path = args[1]
 	root.add_child(atlas)
 	current_scene = atlas

@@ -8,15 +8,17 @@ var state: Dictionary = {}
 var sandbox: bool
 var economy_enabled: bool
 var construction_enabled: bool
+var balance_enabled: bool
 var _token := ""
 var _busy := false
 
 
-func _init(world: WorldDefinition, test_mode := false, path := CampaignStore.PATH, with_economy := true, with_construction := true) -> void:
+func _init(world: WorldDefinition, test_mode := false, path := CampaignStore.PATH, with_economy := true, with_construction := true, with_balance := true) -> void:
 	rules.configure(world)
 	sandbox = test_mode
 	economy_enabled = with_economy
 	construction_enabled = with_economy and with_construction
+	balance_enabled = construction_enabled and with_balance
 	if not sandbox:
 		store = CampaignStore.new(rules, path)
 
@@ -33,6 +35,10 @@ func begin(cost := TerritoryCampaign.DEFAULT_COST, confirmed := false) -> Dictio
 		if rules.catalog_unavailable():
 			return _failure("Каталог строительства недоступен.")
 		rules.construction.activate(founded)
+	if balance_enabled:
+		if not _balance_available():
+			return _failure("Профиль баланса недоступен.")
+		rules.activate_balance(founded, TerritoryCampaign.BALANCE_VERSION, true)
 	if sandbox:
 		state = founded
 		return {"ok": true}
@@ -74,15 +80,24 @@ func _migrate(source: Dictionary, expect: String, replace_invalid := false) -> D
 	var candidate: Dictionary = source["state"].duplicate(true)
 	if candidate["format_version"] == 1:
 		candidate = rules.upgrade_economy(candidate)
-	if construction_enabled:
+	if construction_enabled and not candidate.has("construction"):
 		if rules.catalog_unavailable():
 			return _failure("Каталог строительства недоступен.")
 		rules.construction.activate(candidate)
+	if balance_enabled:
+		if not _balance_available():
+			return _failure("Профиль баланса недоступен.")
+		rules.activate_balance(candidate, TerritoryCampaign.BALANCE_VERSION, false)
 	return _install(candidate, expect, replace_invalid)
 
 
 func _needs_migration(saved: Dictionary) -> bool:
-	return (economy_enabled and saved["format_version"] == 1) or (construction_enabled and saved["format_version"] == 2)
+	return (economy_enabled and saved["format_version"] == 1) or (construction_enabled and saved["format_version"] == 2) \
+		or (balance_enabled and saved["format_version"] == 3)
+
+
+func _balance_available() -> bool:
+	return not rules.construction.balanced_catalog.is_empty() and not rules.economy.registry.get_version(TerritoryCampaign.BALANCE_VERSION).is_empty()
 
 
 func execute(command: Dictionary) -> Dictionary:

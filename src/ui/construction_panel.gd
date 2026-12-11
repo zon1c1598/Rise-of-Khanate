@@ -77,16 +77,17 @@ func configure() -> void:
 	hide()
 
 
-func display(state: Dictionary, engine: ConstructionEngine, specialty: String, locked: bool) -> void:
+func display(state: Dictionary, engine: ConstructionEngine, specialty: String, locked: bool, policy := {}) -> void:
 	if not visible:
 		return
 	var city: Dictionary = engine.world.cities_by_id[city_id]
 	var owned := engine.owns(state, city_id)
 	var highest := 0
+	var catalog := engine.catalog_for(state)
 	for type: String in ORDER:
-		var spec: Dictionary = engine.catalog["buildings"][type]
+		var spec: Dictionary = catalog["buildings"][type]
 		var card: Dictionary = cards[type]
-		var offer := engine.quote(state, city_id, type)
+		var offer := engine.quote(state, city_id, type, policy)
 		card["offer"] = offer
 		var current: int = offer["level"]
 		highest = maxi(highest, current)
@@ -95,13 +96,34 @@ func display(state: Dictionary, engine: ConstructionEngine, specialty: String, l
 		card["effect"].text = "%s  %d%s" % [spec["label"], offer["current_effect"], next]
 		card["reason"].text = offer["message"] if not offer["ok"] else ("Действует" if current > 0 else "Доступно к постройке")
 		card["art"].modulate = Color.WHITE if owned else Color("#99918b")
-		card["button"].text = "Уровень максимальный" if current >= offer["max"] else "%s  ·  %d золота" % [
-			"Построить" if current == 0 else "Улучшить", offer["gold"],
+		card["button"].text = "Уровень максимальный" if current >= offer["max"] else "%s  ·  %s" % [
+			"Построить" if current == 0 else "Улучшить",
+			("%d золота + %d пров." % [offer["gold"], offer["provisions"]]) if offer["provisions"] else "%d золота" % offer["gold"],
 		]
 		card["button"].disabled = locked or not offer["ok"]
+		if state.has("balance"):
+			card["button"].tooltip_text = _effect_details(type, current, offer["max"], catalog)
 	title.text = city["name"] + "  ·  Развитие крепости"
 	summary.text = "%s  ·  Ранг %s  ·  Развитие %d/5  ·  Казна %d золота  ·  %s" % [
 		specialty, city["rank"], highest, state["resources"]["gold"], "Под контролем" if owned else "Эффекты приостановлены"]
+
+
+static func _effect_details(type: String, level: int, maximum: int, catalog: Dictionary) -> String:
+	match type:
+		"palace":
+			if level >= maximum:
+				return "Доступны все улучшения и максимальный склад."
+			var extra := EconomyRules.zero()
+			for key: String in EconomyRules.RESOURCES:
+				extra[key] = int(catalog["warehouses"][key][level + 1]) - int(catalog["warehouses"][key][level])
+			return "Склад следующего уровня · " + EconomyRules.describe(extra)
+		"walls":
+			return "Действует самая сильная стена. За одно событие она защищает до двух клеток."
+		"barracks":
+			return "Вместе с Аксу и логистикой скидка достигает 6 мощи на клетку."
+		"stable":
+			return "Конюшни также добавляют до 5 логистики на обоз."
+	return ""
 
 
 func announce(text: String, type := "", animate := true) -> void:

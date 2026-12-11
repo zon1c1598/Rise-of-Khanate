@@ -144,6 +144,7 @@ func _open(scene: String) -> Node:
 		await process_frame
 	var packed: PackedScene = load(scene)
 	var atlas := packed.instantiate()
+	atlas.balance_enabled = false
 	atlas.slot_path = _slot
 	root.add_child(atlas)
 	current_scene = atlas

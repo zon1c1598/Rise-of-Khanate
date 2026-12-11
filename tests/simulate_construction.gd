@@ -34,7 +34,7 @@ func _run() -> void:
 
 
 func simulate(plan: String) -> Dictionary:
-	var game := CampaignSession.new(map, true)
+	var game := CampaignSession.new(map, true, CampaignStore.PATH, true, true, false)
 	game.begin()
 	var done := 0
 	var losses := 0

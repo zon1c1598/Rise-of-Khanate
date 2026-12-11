@@ -109,7 +109,7 @@ func _save_tests() -> void:
 			legacy_rest["nutrition"] = "goal"
 			old.execute(legacy_rest)
 		var original := FileAccess.get_file_as_string(path)
-		var current := CampaignSession.new(world, false, path)
+		var current := CampaignSession.new(world, false, path, true, true, false)
 		var migrated := current.resume()
 		check(migrated["ok"] and current.state.get("format_version") == 3, "migration v%d" % format)
 		if not migrated["ok"]:
@@ -121,7 +121,7 @@ func _save_tests() -> void:
 		if format == 2:
 			check(current.state["economy"]["ledger"] == old.state["economy"]["ledger"], "historical v2 nutrition unchanged")
 		check(build(current, SUB, "farm")["ok"], "durable construction")
-		var reopened := CampaignSession.new(world, false, path)
+		var reopened := CampaignSession.new(world, false, path, true, true, false)
 		check(reopened.resume()["ok"] and reopened.state == current.state, "restart preserves building and ledger")
 		var sandbox := fresh()
 		build(sandbox, CAP, "farm")
@@ -140,7 +140,7 @@ func _save_tests() -> void:
 
 
 func fresh() -> CampaignSession:
-	var game := CampaignSession.new(world, true)
+	var game := CampaignSession.new(world, true, CampaignStore.PATH, true, true, false)
 	game.begin()
 	return game
 

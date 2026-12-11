@@ -1,0 +1,3210 @@
+{
+	"good": [
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7081
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7082
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7083
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7084
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7085
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7086
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7087
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7088
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 23,
+			"reclaimed": 23,
+			"requested_losses": 23,
+			"seed": 7089
+		},
+		{
+			"finish": 39,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7090
+		},
+		{
+			"finish": 38,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7091
+		},
+		{
+			"finish": 38,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7092
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7093
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7094
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7095
+		},
+		{
+			"finish": 38,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7096
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7097
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7098
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7099
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7100
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7101
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7102
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7103
+		},
+		{
+			"finish": 38,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7104
+		},
+		{
+			"finish": 41,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7105
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7106
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7107
+		},
+		{
+			"finish": 41,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7108
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7109
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7110
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7111
+		},
+		{
+			"finish": 41,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7112
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7113
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7114
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7115
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7116
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7117
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7118
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7119
+		},
+		{
+			"finish": 42,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7120
+		},
+		{
+			"finish": 42,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7121
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 17,
+			"reclaimed": 17,
+			"requested_losses": 17,
+			"seed": 7122
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7123
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7124
+		},
+		{
+			"finish": 42,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7125
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7126
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7127
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7128
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 23,
+			"reclaimed": 23,
+			"requested_losses": 23,
+			"seed": 7129
+		},
+		{
+			"finish": 42,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7130
+		},
+		{
+			"finish": 38,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7131
+		},
+		{
+			"finish": 39,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7132
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7133
+		},
+		{
+			"finish": 39,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7134
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7135
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7136
+		},
+		{
+			"finish": 42,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7137
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7138
+		},
+		{
+			"finish": 41,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7139
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 22,
+			"reclaimed": 22,
+			"requested_losses": 22,
+			"seed": 7140
+		},
+		{
+			"finish": 38,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7141
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7142
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7143
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7144
+		},
+		{
+			"finish": 42,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7145
+		},
+		{
+			"finish": 51,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7146
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7147
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 16,
+			"reclaimed": 16,
+			"requested_losses": 16,
+			"seed": 7148
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7149
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7150
+		},
+		{
+			"finish": 45,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7151
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7152
+		},
+		{
+			"finish": 50,
+			"holdings": 160,
+			"losses": 16,
+			"reclaimed": 16,
+			"requested_losses": 16,
+			"seed": 7153
+		},
+		{
+			"finish": 41,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7154
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7155
+		},
+		{
+			"finish": 42,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7156
+		},
+		{
+			"finish": 49,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7157
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7158
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7159
+		},
+		{
+			"finish": 42,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7160
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7161
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7162
+		},
+		{
+			"finish": 48,
+			"holdings": 160,
+			"losses": 17,
+			"reclaimed": 17,
+			"requested_losses": 17,
+			"seed": 7163
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7164
+		},
+		{
+			"finish": 46,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7165
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7166
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7167
+		},
+		{
+			"finish": 46,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7168
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7169
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7170
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7171
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7172
+		},
+		{
+			"finish": 43,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7173
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7174
+		},
+		{
+			"finish": 41,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7175
+		},
+		{
+			"finish": 40,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7176
+		},
+		{
+			"finish": 42,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7177
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7178
+		},
+		{
+			"finish": 44,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7179
+		},
+		{
+			"finish": 42,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7180
+		}
+	],
+	"ideal": [
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7081
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7082
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7083
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7084
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7085
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7086
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7087
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7088
+		},
+		{
+			"finish": 38,
+			"holdings": 160,
+			"losses": 23,
+			"reclaimed": 23,
+			"requested_losses": 23,
+			"seed": 7089
+		},
+		{
+			"finish": 35,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7090
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7091
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7092
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7093
+		},
+		{
+			"finish": 35,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7094
+		},
+		{
+			"finish": 35,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7095
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7096
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7097
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7098
+		},
+		{
+			"finish": 35,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7099
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7100
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7101
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7102
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7103
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7104
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7105
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7106
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7107
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7108
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7109
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7110
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7111
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7112
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7113
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7114
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7115
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7116
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7117
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7118
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7119
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7120
+		},
+		{
+			"finish": 32,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7121
+		},
+		{
+			"finish": 37,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7122
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7123
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7124
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7125
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7126
+		},
+		{
+			"finish": 35,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7127
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7128
+		},
+		{
+			"finish": 37,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7129
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7130
+		},
+		{
+			"finish": 32,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7131
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7132
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7133
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7134
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7135
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7136
+		},
+		{
+			"finish": 35,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7137
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7138
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7139
+		},
+		{
+			"finish": 37,
+			"holdings": 160,
+			"losses": 17,
+			"reclaimed": 17,
+			"requested_losses": 17,
+			"seed": 7140
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7141
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7142
+		},
+		{
+			"finish": 35,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7143
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7144
+		},
+		{
+			"finish": 35,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7145
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7146
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7147
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7148
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7149
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7150
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7151
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7152
+		},
+		{
+			"finish": 37,
+			"holdings": 160,
+			"losses": 16,
+			"reclaimed": 16,
+			"requested_losses": 16,
+			"seed": 7153
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7154
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7155
+		},
+		{
+			"finish": 35,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7156
+		},
+		{
+			"finish": 37,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7157
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7158
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7159
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7160
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7161
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7162
+		},
+		{
+			"finish": 37,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7163
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7164
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7165
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7166
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7167
+		},
+		{
+			"finish": 35,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7168
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7169
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7170
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7171
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7172
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7173
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7174
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7175
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7176
+		},
+		{
+			"finish": 33,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7177
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7178
+		},
+		{
+			"finish": 34,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7179
+		},
+		{
+			"finish": 36,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7180
+		}
+	],
+	"ordinary": [
+		{
+			"finish": 56,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7081
+		},
+		{
+			"finish": 58,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7082
+		},
+		{
+			"finish": 62,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7083
+		},
+		{
+			"finish": 54,
+			"holdings": 160,
+			"losses": 17,
+			"reclaimed": 17,
+			"requested_losses": 17,
+			"seed": 7084
+		},
+		{
+			"finish": 66,
+			"holdings": 160,
+			"losses": 26,
+			"reclaimed": 26,
+			"requested_losses": 26,
+			"seed": 7085
+		},
+		{
+			"finish": 52,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7086
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7087
+		},
+		{
+			"finish": 66,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7088
+		},
+		{
+			"finish": 64,
+			"holdings": 160,
+			"losses": 30,
+			"reclaimed": 30,
+			"requested_losses": 30,
+			"seed": 7089
+		},
+		{
+			"finish": 56,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7090
+		},
+		{
+			"finish": 52,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7091
+		},
+		{
+			"finish": 52,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7092
+		},
+		{
+			"finish": 62,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7093
+		},
+		{
+			"finish": 63,
+			"holdings": 160,
+			"losses": 16,
+			"reclaimed": 16,
+			"requested_losses": 16,
+			"seed": 7094
+		},
+		{
+			"finish": 65,
+			"holdings": 160,
+			"losses": 17,
+			"reclaimed": 17,
+			"requested_losses": 17,
+			"seed": 7095
+		},
+		{
+			"finish": 54,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7096
+		},
+		{
+			"finish": 58,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7097
+		},
+		{
+			"finish": 55,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7098
+		},
+		{
+			"finish": 54,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7099
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7100
+		},
+		{
+			"finish": 62,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7101
+		},
+		{
+			"finish": 54,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7102
+		},
+		{
+			"finish": 65,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7103
+		},
+		{
+			"finish": 47,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7104
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7105
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7106
+		},
+		{
+			"finish": 59,
+			"holdings": 160,
+			"losses": 16,
+			"reclaimed": 16,
+			"requested_losses": 16,
+			"seed": 7107
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7108
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7109
+		},
+		{
+			"finish": 54,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7110
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7111
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 19,
+			"reclaimed": 19,
+			"requested_losses": 19,
+			"seed": 7112
+		},
+		{
+			"finish": 63,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7113
+		},
+		{
+			"finish": 63,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7114
+		},
+		{
+			"finish": 59,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7115
+		},
+		{
+			"finish": 58,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7116
+		},
+		{
+			"finish": 55,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7117
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 19,
+			"reclaimed": 19,
+			"requested_losses": 19,
+			"seed": 7118
+		},
+		{
+			"finish": 59,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7119
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7120
+		},
+		{
+			"finish": 56,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7121
+		},
+		{
+			"finish": 59,
+			"holdings": 160,
+			"losses": 17,
+			"reclaimed": 17,
+			"requested_losses": 17,
+			"seed": 7122
+		},
+		{
+			"finish": 51,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7123
+		},
+		{
+			"finish": 58,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7124
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7125
+		},
+		{
+			"finish": 59,
+			"holdings": 160,
+			"losses": 16,
+			"reclaimed": 16,
+			"requested_losses": 16,
+			"seed": 7126
+		},
+		{
+			"finish": 68,
+			"holdings": 160,
+			"losses": 24,
+			"reclaimed": 24,
+			"requested_losses": 24,
+			"seed": 7127
+		},
+		{
+			"finish": 65,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7128
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 23,
+			"reclaimed": 23,
+			"requested_losses": 23,
+			"seed": 7129
+		},
+		{
+			"finish": 62,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7130
+		},
+		{
+			"finish": 50,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7131
+		},
+		{
+			"finish": 58,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7132
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7133
+		},
+		{
+			"finish": 55,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7134
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7135
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7136
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 19,
+			"reclaimed": 19,
+			"requested_losses": 19,
+			"seed": 7137
+		},
+		{
+			"finish": 64,
+			"holdings": 160,
+			"losses": 17,
+			"reclaimed": 17,
+			"requested_losses": 17,
+			"seed": 7138
+		},
+		{
+			"finish": 66,
+			"holdings": 160,
+			"losses": 22,
+			"reclaimed": 22,
+			"requested_losses": 22,
+			"seed": 7139
+		},
+		{
+			"finish": 59,
+			"holdings": 160,
+			"losses": 22,
+			"reclaimed": 22,
+			"requested_losses": 22,
+			"seed": 7140
+		},
+		{
+			"finish": 54,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7141
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7142
+		},
+		{
+			"finish": 59,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7143
+		},
+		{
+			"finish": 66,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7144
+		},
+		{
+			"finish": 66,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7145
+		},
+		{
+			"finish": 70,
+			"holdings": 160,
+			"losses": 24,
+			"reclaimed": 24,
+			"requested_losses": 24,
+			"seed": 7146
+		},
+		{
+			"finish": 64,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7147
+		},
+		{
+			"finish": 65,
+			"holdings": 160,
+			"losses": 20,
+			"reclaimed": 20,
+			"requested_losses": 20,
+			"seed": 7148
+		},
+		{
+			"finish": 64,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7149
+		},
+		{
+			"finish": 64,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7150
+		},
+		{
+			"finish": 58,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7151
+		},
+		{
+			"finish": 63,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7152
+		},
+		{
+			"finish": 68,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7153
+		},
+		{
+			"finish": 58,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7154
+		},
+		{
+			"finish": 58,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7155
+		},
+		{
+			"finish": 58,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7156
+		},
+		{
+			"finish": 66,
+			"holdings": 160,
+			"losses": 17,
+			"reclaimed": 17,
+			"requested_losses": 17,
+			"seed": 7157
+		},
+		{
+			"finish": 62,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7158
+		},
+		{
+			"finish": 66,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7159
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7160
+		},
+		{
+			"finish": 62,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7161
+		},
+		{
+			"finish": 59,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7162
+		},
+		{
+			"finish": 68,
+			"holdings": 160,
+			"losses": 19,
+			"reclaimed": 19,
+			"requested_losses": 19,
+			"seed": 7163
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7164
+		},
+		{
+			"finish": 63,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7165
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 0,
+			"reclaimed": 0,
+			"requested_losses": 0,
+			"seed": 7166
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7167
+		},
+		{
+			"finish": 66,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7168
+		},
+		{
+			"finish": 58,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7169
+		},
+		{
+			"finish": 64,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7170
+		},
+		{
+			"finish": 66,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7171
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7172
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7173
+		},
+		{
+			"finish": 56,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7174
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7175
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7176
+		},
+		{
+			"finish": 54,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7177
+		},
+		{
+			"finish": 57,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7178
+		},
+		{
+			"finish": 61,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7179
+		},
+		{
+			"finish": 59,
+			"holdings": 160,
+			"losses": 17,
+			"reclaimed": 17,
+			"requested_losses": 17,
+			"seed": 7180
+		}
+	],
+	"unstable": [
+		{
+			"finish": 78,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7081
+		},
+		{
+			"finish": 86,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7082
+		},
+		{
+			"finish": 91,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7083
+		},
+		{
+			"finish": 84,
+			"holdings": 160,
+			"losses": 20,
+			"reclaimed": 20,
+			"requested_losses": 20,
+			"seed": 7084
+		},
+		{
+			"finish": 103,
+			"holdings": 160,
+			"losses": 35,
+			"reclaimed": 35,
+			"requested_losses": 35,
+			"seed": 7085
+		},
+		{
+			"finish": 89,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7086
+		},
+		{
+			"finish": 115,
+			"holdings": 160,
+			"losses": 24,
+			"reclaimed": 24,
+			"requested_losses": 24,
+			"seed": 7087
+		},
+		{
+			"finish": 94,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7088
+		},
+		{
+			"finish": 101,
+			"holdings": 160,
+			"losses": 38,
+			"reclaimed": 38,
+			"requested_losses": 38,
+			"seed": 7089
+		},
+		{
+			"finish": 84,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7090
+		},
+		{
+			"finish": 74,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7091
+		},
+		{
+			"finish": 86,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7092
+		},
+		{
+			"finish": 87,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7093
+		},
+		{
+			"finish": 103,
+			"holdings": 160,
+			"losses": 23,
+			"reclaimed": 23,
+			"requested_losses": 23,
+			"seed": 7094
+		},
+		{
+			"finish": 107,
+			"holdings": 160,
+			"losses": 24,
+			"reclaimed": 24,
+			"requested_losses": 24,
+			"seed": 7095
+		},
+		{
+			"finish": 82,
+			"holdings": 160,
+			"losses": 4,
+			"reclaimed": 4,
+			"requested_losses": 4,
+			"seed": 7096
+		},
+		{
+			"finish": 85,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7097
+		},
+		{
+			"finish": 81,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7098
+		},
+		{
+			"finish": 84,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7099
+		},
+		{
+			"finish": 98,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7100
+		},
+		{
+			"finish": 89,
+			"holdings": 160,
+			"losses": 11,
+			"reclaimed": 11,
+			"requested_losses": 11,
+			"seed": 7101
+		},
+		{
+			"finish": 93,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7102
+		},
+		{
+			"finish": 93,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7103
+		},
+		{
+			"finish": 75,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7104
+		},
+		{
+			"finish": 88,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7105
+		},
+		{
+			"finish": 95,
+			"holdings": 160,
+			"losses": 25,
+			"reclaimed": 25,
+			"requested_losses": 25,
+			"seed": 7106
+		},
+		{
+			"finish": 87,
+			"holdings": 160,
+			"losses": 27,
+			"reclaimed": 27,
+			"requested_losses": 27,
+			"seed": 7107
+		},
+		{
+			"finish": 93,
+			"holdings": 160,
+			"losses": 19,
+			"reclaimed": 19,
+			"requested_losses": 19,
+			"seed": 7108
+		},
+		{
+			"finish": 94,
+			"holdings": 160,
+			"losses": 2,
+			"reclaimed": 2,
+			"requested_losses": 2,
+			"seed": 7109
+		},
+		{
+			"finish": 106,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7110
+		},
+		{
+			"finish": 76,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7111
+		},
+		{
+			"finish": 82,
+			"holdings": 160,
+			"losses": 19,
+			"reclaimed": 19,
+			"requested_losses": 19,
+			"seed": 7112
+		},
+		{
+			"finish": 89,
+			"holdings": 160,
+			"losses": 28,
+			"reclaimed": 28,
+			"requested_losses": 28,
+			"seed": 7113
+		},
+		{
+			"finish": 93,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7114
+		},
+		{
+			"finish": 96,
+			"holdings": 160,
+			"losses": 22,
+			"reclaimed": 22,
+			"requested_losses": 22,
+			"seed": 7115
+		},
+		{
+			"finish": 81,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7116
+		},
+		{
+			"finish": 75,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7117
+		},
+		{
+			"finish": 86,
+			"holdings": 160,
+			"losses": 19,
+			"reclaimed": 19,
+			"requested_losses": 19,
+			"seed": 7118
+		},
+		{
+			"finish": 93,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7119
+		},
+		{
+			"finish": 87,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7120
+		},
+		{
+			"finish": 96,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7121
+		},
+		{
+			"finish": 95,
+			"holdings": 160,
+			"losses": 25,
+			"reclaimed": 25,
+			"requested_losses": 25,
+			"seed": 7122
+		},
+		{
+			"finish": 83,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7123
+		},
+		{
+			"finish": 94,
+			"holdings": 160,
+			"losses": 16,
+			"reclaimed": 16,
+			"requested_losses": 16,
+			"seed": 7124
+		},
+		{
+			"finish": 108,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7125
+		},
+		{
+			"finish": 91,
+			"holdings": 160,
+			"losses": 16,
+			"reclaimed": 16,
+			"requested_losses": 16,
+			"seed": 7126
+		},
+		{
+			"finish": 89,
+			"holdings": 160,
+			"losses": 28,
+			"reclaimed": 28,
+			"requested_losses": 28,
+			"seed": 7127
+		},
+		{
+			"finish": 83,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7128
+		},
+		{
+			"finish": 97,
+			"holdings": 160,
+			"losses": 34,
+			"reclaimed": 34,
+			"requested_losses": 34,
+			"seed": 7129
+		},
+		{
+			"finish": 96,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7130
+		},
+		{
+			"finish": 71,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7131
+		},
+		{
+			"finish": 84,
+			"holdings": 160,
+			"losses": 3,
+			"reclaimed": 3,
+			"requested_losses": 3,
+			"seed": 7132
+		},
+		{
+			"finish": 96,
+			"holdings": 160,
+			"losses": 16,
+			"reclaimed": 16,
+			"requested_losses": 16,
+			"seed": 7133
+		},
+		{
+			"finish": 75,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7134
+		},
+		{
+			"finish": 79,
+			"holdings": 160,
+			"losses": 8,
+			"reclaimed": 8,
+			"requested_losses": 8,
+			"seed": 7135
+		},
+		{
+			"finish": 87,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7136
+		},
+		{
+			"finish": 92,
+			"holdings": 160,
+			"losses": 28,
+			"reclaimed": 28,
+			"requested_losses": 28,
+			"seed": 7137
+		},
+		{
+			"finish": 93,
+			"holdings": 160,
+			"losses": 20,
+			"reclaimed": 20,
+			"requested_losses": 20,
+			"seed": 7138
+		},
+		{
+			"finish": 92,
+			"holdings": 160,
+			"losses": 24,
+			"reclaimed": 24,
+			"requested_losses": 24,
+			"seed": 7139
+		},
+		{
+			"finish": 95,
+			"holdings": 160,
+			"losses": 22,
+			"reclaimed": 22,
+			"requested_losses": 22,
+			"seed": 7140
+		},
+		{
+			"finish": 76,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7141
+		},
+		{
+			"finish": 108,
+			"holdings": 160,
+			"losses": 20,
+			"reclaimed": 20,
+			"requested_losses": 20,
+			"seed": 7142
+		},
+		{
+			"finish": 93,
+			"holdings": 160,
+			"losses": 21,
+			"reclaimed": 21,
+			"requested_losses": 21,
+			"seed": 7143
+		},
+		{
+			"finish": 122,
+			"holdings": 160,
+			"losses": 22,
+			"reclaimed": 22,
+			"requested_losses": 22,
+			"seed": 7144
+		},
+		{
+			"finish": 99,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7145
+		},
+		{
+			"finish": 110,
+			"holdings": 160,
+			"losses": 35,
+			"reclaimed": 35,
+			"requested_losses": 35,
+			"seed": 7146
+		},
+		{
+			"finish": 95,
+			"holdings": 160,
+			"losses": 18,
+			"reclaimed": 18,
+			"requested_losses": 18,
+			"seed": 7147
+		},
+		{
+			"finish": 103,
+			"holdings": 160,
+			"losses": 22,
+			"reclaimed": 22,
+			"requested_losses": 22,
+			"seed": 7148
+		},
+		{
+			"finish": 89,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7149
+		},
+		{
+			"finish": 96,
+			"holdings": 160,
+			"losses": 16,
+			"reclaimed": 16,
+			"requested_losses": 16,
+			"seed": 7150
+		},
+		{
+			"finish": 94,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7151
+		},
+		{
+			"finish": 77,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7152
+		},
+		{
+			"finish": 99,
+			"holdings": 160,
+			"losses": 28,
+			"reclaimed": 28,
+			"requested_losses": 28,
+			"seed": 7153
+		},
+		{
+			"finish": 94,
+			"holdings": 160,
+			"losses": 28,
+			"reclaimed": 28,
+			"requested_losses": 28,
+			"seed": 7154
+		},
+		{
+			"finish": 89,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7155
+		},
+		{
+			"finish": 89,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7156
+		},
+		{
+			"finish": 107,
+			"holdings": 160,
+			"losses": 17,
+			"reclaimed": 17,
+			"requested_losses": 17,
+			"seed": 7157
+		},
+		{
+			"finish": 99,
+			"holdings": 160,
+			"losses": 15,
+			"reclaimed": 15,
+			"requested_losses": 15,
+			"seed": 7158
+		},
+		{
+			"finish": 88,
+			"holdings": 160,
+			"losses": 21,
+			"reclaimed": 21,
+			"requested_losses": 21,
+			"seed": 7159
+		},
+		{
+			"finish": 94,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7160
+		},
+		{
+			"finish": 73,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7161
+		},
+		{
+			"finish": 101,
+			"holdings": 160,
+			"losses": 29,
+			"reclaimed": 29,
+			"requested_losses": 29,
+			"seed": 7162
+		},
+		{
+			"finish": 98,
+			"holdings": 160,
+			"losses": 19,
+			"reclaimed": 19,
+			"requested_losses": 19,
+			"seed": 7163
+		},
+		{
+			"finish": 87,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7164
+		},
+		{
+			"finish": 99,
+			"holdings": 160,
+			"losses": 12,
+			"reclaimed": 12,
+			"requested_losses": 12,
+			"seed": 7165
+		},
+		{
+			"finish": 101,
+			"holdings": 160,
+			"losses": 5,
+			"reclaimed": 5,
+			"requested_losses": 5,
+			"seed": 7166
+		},
+		{
+			"finish": 84,
+			"holdings": 160,
+			"losses": 7,
+			"reclaimed": 7,
+			"requested_losses": 7,
+			"seed": 7167
+		},
+		{
+			"finish": 91,
+			"holdings": 160,
+			"losses": 20,
+			"reclaimed": 20,
+			"requested_losses": 20,
+			"seed": 7168
+		},
+		{
+			"finish": 94,
+			"holdings": 160,
+			"losses": 10,
+			"reclaimed": 10,
+			"requested_losses": 10,
+			"seed": 7169
+		},
+		{
+			"finish": 89,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7170
+		},
+		{
+			"finish": 103,
+			"holdings": 160,
+			"losses": 20,
+			"reclaimed": 20,
+			"requested_losses": 20,
+			"seed": 7171
+		},
+		{
+			"finish": 96,
+			"holdings": 160,
+			"losses": 22,
+			"reclaimed": 22,
+			"requested_losses": 22,
+			"seed": 7172
+		},
+		{
+			"finish": 103,
+			"holdings": 160,
+			"losses": 29,
+			"reclaimed": 29,
+			"requested_losses": 29,
+			"seed": 7173
+		},
+		{
+			"finish": 72,
+			"holdings": 160,
+			"losses": 6,
+			"reclaimed": 6,
+			"requested_losses": 6,
+			"seed": 7174
+		},
+		{
+			"finish": 80,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7175
+		},
+		{
+			"finish": 84,
+			"holdings": 160,
+			"losses": 9,
+			"reclaimed": 9,
+			"requested_losses": 9,
+			"seed": 7176
+		},
+		{
+			"finish": 99,
+			"holdings": 160,
+			"losses": 14,
+			"reclaimed": 14,
+			"requested_losses": 14,
+			"seed": 7177
+		},
+		{
+			"finish": 94,
+			"holdings": 160,
+			"losses": 27,
+			"reclaimed": 27,
+			"requested_losses": 27,
+			"seed": 7178
+		},
+		{
+			"finish": 93,
+			"holdings": 160,
+			"losses": 13,
+			"reclaimed": 13,
+			"requested_losses": 13,
+			"seed": 7179
+		},
+		{
+			"finish": 89,
+			"holdings": 160,
+			"losses": 25,
+			"reclaimed": 25,
+			"requested_losses": 25,
+			"seed": 7180
+		}
+	]
+}

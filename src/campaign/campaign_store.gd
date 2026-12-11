@@ -19,7 +19,7 @@ func inspect() -> Dictionary:
 
 
 func archive_legacy(source: Dictionary) -> bool:
-	if not source["ok"] or source["state"]["format_version"] not in [1, 2]:
+	if not source["ok"] or source["state"]["format_version"] not in [1, 2, 3]:
 		return false
 	var destination := "%s.v%d-%s.json" % [path, source["state"]["format_version"], source["token"]]
 	if FileAccess.file_exists(destination):
