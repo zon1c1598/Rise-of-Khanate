@@ -82,43 +82,52 @@ func _layout_markers(transform: Transform2D, area: Rect2) -> void:
 	var scout_scale := minf(298.0 / RIDGE_SCOUT.get_width(), 242.0 / RIDGE_SCOUT.get_height())
 	_scout.scale = Vector2.ONE * scout_scale
 	_scout.position = Vector2(111, get_viewport_rect().size.y - 108 - RIDGE_SCOUT.get_height() * scout_scale)
-	var reserved: Array[Rect2] = []
-	# The source order starts with the capital and then Atameken. The capital keeps first choice.
+	var visible_markers: Array[SettlementMarker] = []
+	var anchors: Dictionary = {}
+	var widths: Dictionary = {}
 	for city in world.cities:
 		var marker: SettlementMarker = markers[city["id"]]
 		var anchor: Vector2 = transform * city["position"]
+		anchors[marker] = anchor
+		widths[marker] = marker.preferred_width(ratio)
 		marker.visible = labels_enabled and area.grow(29).has_point(anchor)
-		if not marker.visible:
-			continue
-		var width := marker.preferred_width(ratio)
-		var visual := _available_sprite_anchor(marker, anchor, width, reserved, area)
-		if not visual.is_finite():
-			width *= 0.74
-			visual = _available_sprite_anchor(marker, anchor, width, reserved, area)
-		if not visual.is_finite():
-			marker.hide()
-			continue
-		marker.place(anchor, visual, width)
-		reserved.append(marker.shape_at_screen.grow(5.0))
+		if marker.visible:
+			visible_markers.append(marker)
+	# The source order gives the capital priority. Shrinking never introduces a
+	# new overlap, so a single pass over the pairs is enough.
+	for i in visible_markers.size():
+		var first := visible_markers[i]
+		for j in range(i + 1, visible_markers.size()):
+			var second := visible_markers[j]
+			var a := first.art_rect(anchors[first], widths[first])
+			var b := second.art_rect(anchors[second], widths[second])
+			if not a.grow(1.0).intersects(b):
+				continue
+			_fit_pair(first, second, anchors, widths)
+	for marker: SettlementMarker in markers.values():
+		marker.place(anchors[marker], widths[marker])
 
 
-func _available_sprite_anchor(marker: SettlementMarker, anchor: Vector2, width: float,
-		reserved: Array[Rect2], area: Rect2) -> Vector2:
-	var sign_x := -1.0 if marker.id == "kz_pvl_atameken" else 1.0
-	var offsets := [Vector2.ZERO,
-		Vector2(sign_x * 0.80, 0.11), Vector2(-sign_x * 0.92, 0.14),
-		Vector2(sign_x * 1.19, 0.2), Vector2(-sign_x * 1.22, 0.21),
-		Vector2(sign_x * 0.76, -0.62), Vector2(-sign_x * 0.76, -0.62),
-		Vector2(-sign_x * 0.82, 0.66), Vector2(sign_x * 0.86, 0.70),
-		Vector2(0.0, -1.04), Vector2(0.0, 1.01)]
-	for offset: Vector2 in offsets:
-		var candidate := anchor + offset * width
-		var footprint := marker.art_rect(candidate, width)
-		if not area.grow(31).encloses(footprint):
-			continue
-		if not reserved.any(func(rect: Rect2) -> bool: return rect.intersects(footprint)):
-			return candidate
-	return Vector2.INF
+func _fit_pair(first: SettlementMarker, second: SettlementMarker, anchors: Dictionary, widths: Dictionary) -> void:
+	var anchor_a: Vector2 = anchors[first]
+	var anchor_b: Vector2 = anchors[second]
+	var width_a: float = widths[first]
+	var width_b: float = widths[second]
+	# A smaller neighboring tower is preferable to scaling down the capital.
+	var shrink_first := first.art_rect(anchor_a, width_a).grow(1.0).intersects(second.art_rect(anchor_b, minf(width_b, 12.0)))
+	var low := 0.0
+	var high := 1.0
+	for step in 10:
+		var scale := (low + high) * 0.5
+		var a := first.art_rect(anchor_a, width_a * scale if shrink_first else width_a)
+		var b := second.art_rect(anchor_b, width_b * scale)
+		if a.grow(1.0).intersects(b):
+			high = scale
+		else:
+			low = scale
+	widths[second] = maxf(width_b * low, 2.0)
+	if shrink_first:
+		widths[first] = maxf(width_a * low, 2.0)
 
 
 func label_at(position: Vector2) -> Dictionary:
@@ -157,7 +166,7 @@ func _draw() -> void:
 		_draw_region_title(area)
 		_draw_context_titles(transform, area)
 	if labels_enabled:
-		_draw_geographic_pins()
+		_reserve_art()
 	if water_enabled and camera.zoom.x / camera.fit_zoom >= 1.48:
 		_draw_lake_references(transform, area)
 	if labels_enabled:
@@ -174,20 +183,11 @@ func _draw() -> void:
 			_note(str(index + 1), transform * cell["position"], area, CREAM, 15)
 
 
-func _draw_geographic_pins() -> void:
+func _reserve_art() -> void:
 	for marker: SettlementMarker in markers.values():
 		if not marker.visible:
 			continue
 		placements.append(marker.shape_at_screen.grow(1.0))
-		var origin := marker.geographic_screen
-		var destination := marker.position
-		if origin.distance_to(destination) <= 2.0:
-			continue
-		var elbow := origin.lerp(destination, 0.68) + Vector2(0.0, 7.5)
-		draw_polyline(PackedVector2Array([origin, elbow, destination]), Color(0.08, 0.14, 0.13, 0.87), 3.8, true)
-		draw_polyline(PackedVector2Array([origin, elbow, destination]), Color("#e3c483"), 1.5, true)
-		draw_circle(origin, 4.4, Color("#253838"), true, -1.0, true)
-		draw_arc(origin, 3.8, 0.0, TAU, 24, GOLD, 1.3, true)
 
 
 func _draw_city(city: Dictionary, area: Rect2) -> void:
@@ -209,11 +209,19 @@ func _draw_city(city: Dictionary, area: Rect2) -> void:
 		below + Vector2(size.x * 0.53, size.y + 3.0), left - Vector2(0, size.y + 5), right - Vector2(0, size.y + 5),
 		Vector2(anchor.x - size.x * .5, art.position.y - size.y - 6),
 		left - Vector2(0, (size.y + 5) * 2), left + Vector2(-8, size.y + 6), right + Vector2(8, size.y + 6),
-		below + Vector2(-size.x, size.y + 12), below + Vector2(size.x, size.y + 12)]
+		below + Vector2(-size.x, size.y + 12), below + Vector2(size.x, size.y + 12),
+		right - Vector2(0, (size.y + 5) * 2), left - Vector2(22, size.y + 12),
+		right + Vector2(22, 0), left - Vector2(25, 0)]
 	if id == "kz_pvl_atameken":
 		choices[0] = left
 		choices[1] = below
 		choices[2] = right
+	# In a dense cluster the title may need a longer leader. Keep the artwork
+	# fixed and try a few additional text locations in the open space.
+	for distance: float in [62.0, 85.0, 108.0]:
+		for direction: Vector2 in [Vector2.UP, Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN,
+				Vector2(0.7, -0.7), Vector2(-0.7, -0.7), Vector2(0.7, 0.7), Vector2(-0.7, 0.7)]:
+			choices.append(anchor + direction * distance - size * 0.5)
 	for candidate: Vector2 in choices:
 		var rect := Rect2(candidate, size)
 		if not area.grow(21).encloses(rect) or _overlaps(rect):

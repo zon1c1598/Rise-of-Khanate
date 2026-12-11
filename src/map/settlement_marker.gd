@@ -1,6 +1,6 @@
 class_name SettlementMarker
 extends Node2D
-## A sprite may move into a callout; the geographic anchor remains the hit-test origin.
+## Local origin is the foundation of the artwork in every level of detail.
 
 const SPRITES := {
 	"capital": preload("res://assets/stage02/castles/capital.png"),
@@ -19,6 +19,8 @@ const WIDTHS := {
 	"aksu": 62.0, "ekibastuz": 69.0, "atameken": 47.0,
 	"watch": 58.0, "granary": 58.0, "palisade": 49.0,
 }
+const FOUNDATION := Vector2(0.5, 0.86)
+const COMPACT_WIDTH := 22.0
 const BANNER := preload("res://assets/stage02/ui/banner.png")
 const SHADOW := preload("res://assets/polish/map/keep_shadow.png")
 
@@ -44,13 +46,13 @@ func preferred_width(ratio: float) -> float:
 
 func art_rect(at: Vector2, width: float) -> Rect2:
 	var size := Vector2(width, width * _sprite.get_height() / float(_sprite.get_width()))
-	return Rect2(at - size * Vector2(0.5, 0.86), size)
+	return Rect2(at - size * FOUNDATION, size)
 
 
-func place(geo_anchor: Vector2, visual_anchor: Vector2, width: float) -> void:
+func place(geo_anchor: Vector2, width: float) -> void:
 	geographic_screen = geo_anchor
-	position = visual_anchor
-	shape_at_screen = art_rect(visual_anchor, width)
+	position = geo_anchor
+	shape_at_screen = art_rect(geo_anchor, width)
 	if not _size.is_equal_approx(shape_at_screen.size):
 		_size = shape_at_screen.size
 		queue_redraw()
@@ -66,7 +68,10 @@ func update_allegiance(control: float, selected: bool) -> void:
 func _draw() -> void:
 	if _size == Vector2.ZERO:
 		return
-	var rect := Rect2(-_size * Vector2(0.5, 0.86), _size)
+	var rect := Rect2(-_size * FOUNDATION, _size)
+	if _size.x < COMPACT_WIDTH:
+		_draw_compact()
+		return
 	draw_texture_rect(SHADOW, Rect2(-_size.x * 0.47, -10, _size.x * 1.20, maxf(19, _size.y * .42)), false)
 	if _selected:
 		draw_set_transform(Vector2(0, 1), 0.0, Vector2(1.0, 0.42))
@@ -82,6 +87,16 @@ func _draw() -> void:
 		var width := height * BANNER.get_width() / float(BANNER.get_height())
 		var top := rect.position.y - height * lerpf(0.03, 0.22, _control)
 		draw_texture_rect(BANNER, Rect2(_size.x * 0.13, top, width, height), false, Color(1, 1, 1, _control))
+
+
+func _draw_compact() -> void:
+	var radius := minf(_size.x, _size.y) * 0.42
+	var corners := PackedVector2Array([Vector2.ZERO, Vector2(-radius, -radius),
+		Vector2(0, -2.0 * radius), Vector2(radius, -radius)])
+	draw_colored_polygon(corners, Color("#4e4436").lerp(Color("#127782"), _control))
+	corners.append(Vector2.ZERO)
+	draw_polyline(corners, Color("#fff1c2") if _selected else Color("#cead73"), 1.2, true)
+	draw_circle(Vector2(0, -radius), radius * 0.28, Color("#ede0aa"), true, -1.0, true)
 
 
 func _draw_base_emblem() -> void:
