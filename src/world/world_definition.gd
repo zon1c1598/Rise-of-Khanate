@@ -20,6 +20,8 @@ var cities_by_id: Dictionary = {}
 var cells_by_id: Dictionary = {}
 var start_ids: Array[String] = []
 var expansion_order: Array[String] = []
+var territory_edges: Array[Dictionary] = []
+var perimeter_cells: Dictionary = {}
 var meters_per_unit: float
 
 
@@ -70,6 +72,16 @@ func load_map() -> bool:
 		cells_by_id[cell["id"]] = cell
 	start_ids.assign(territory["start_ids"])
 	expansion_order.assign(territory["expansion_order"])
+	var topology := FileAccess.open("res://data/territory/topology.json", FileAccess.READ)
+	if topology == null:
+		return false
+	var compiled: Variant = JSON.parse_string(topology.get_as_text())
+	if not compiled is Dictionary or compiled.get("map_version") != manifest["map_version"]:
+		return false
+	for id: String in compiled["perimeter"]:
+		perimeter_cells[id] = true
+	for edge: Array in compiled["edges"]:
+		territory_edges.append({"inside": edge[0], "outside": edge[1], "paths": _paths(edge[2])})
 	return true
 
 

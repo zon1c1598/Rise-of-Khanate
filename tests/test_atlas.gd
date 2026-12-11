@@ -21,7 +21,7 @@ func _run() -> void:
 		return
 
 	var start_usec := Time.get_ticks_usec()
-	change_scene_to_file("res://scenes/atlas.tscn")
+	change_scene_to_file("res://scenes/atlas_demo.tscn")
 	await _frames()
 	_atlas = current_scene
 	_check(_atlas != null and _atlas.loaded, "Main atlas scene loads")

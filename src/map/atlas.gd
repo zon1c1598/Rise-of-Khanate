@@ -1,6 +1,15 @@
 extends Node2D
 
-const CAPITAL := "kz_pvl_pavlodar"
+const CAPITAL := TerritoryCampaign.CAPITAL
+const LIVE_SCENE := "res://scenes/atlas.tscn"
+const SANDBOX_SCENE := "res://scenes/atlas_sandbox.tscn"
+const SNAPSHOTS_SCENE := "res://scenes/atlas_demo.tscn"
+const INPUT_LOCK_MS := 300
+
+enum Mode { LIVE, SANDBOX, SNAPSHOTS }
+
+@export var mode: Mode = Mode.LIVE
+@export_range(1, 10000) var starting_capture_cost := TerritoryCampaign.DEFAULT_COST
 
 @onready var layers := $MapLayers
 @onready var camera := $Camera2D
@@ -8,7 +17,14 @@ const CAPITAL := "kz_pvl_pavlodar"
 @onready var hud := $Interface/HUD
 
 var world := WorldDefinition.new()
-var campaign := CampaignPreview.new()
+var campaign: CampaignVisual
+var session: CampaignSession
+var slot_path := CampaignStore.PATH
+var expansion_plan: Dictionary = {}
+var _quantity := 1
+var _input_locked := false
+var _unlock_at := 0
+var _confirming_new := false
 var selected_city: Dictionary = {}
 var selected_cell: Dictionary = {}
 var loaded := false
@@ -19,24 +35,160 @@ func _ready() -> void:
 	if not world.load_map():
 		hud.show_error()
 		return
-	campaign.configure(world.expansion_order)
+	if mode == Mode.SNAPSHOTS:
+		var preview := CampaignPreview.new()
+		preview.configure(world.expansion_order)
+		campaign = preview
+		hud.snapshot_requested.connect(preview.set_snapshot)
+		hud.retreat_requested.connect(preview.retreat)
+	else:
+		session = CampaignSession.new(world, mode == Mode.SANDBOX, slot_path)
+		campaign = CampaignVisual.new()
+		campaign.reset(world.start_ids)
 	add_child(campaign)
 	layers.configure(world, campaign)
 	camera.configure(world.bounds)
 	labels.configure(world, camera, campaign)
 	labels.surroundings = layers.surroundings
-	hud.configure(world, campaign)
+	hud.configure(world, campaign, mode == Mode.SANDBOX)
 	hud.layer_changed.connect(_on_layer_changed)
 	hud.city_requested.connect(focus_city)
 	hud.fit_requested.connect(camera.fit_region)
 	hud.capital_requested.connect(focus_city.bind(CAPITAL))
 	hud.selection_focus_requested.connect(_focus_selected)
-	hud.snapshot_requested.connect(campaign.set_snapshot)
-	hud.retreat_requested.connect(campaign.retreat)
 	hud.motion_changed.connect(campaign.set_reduced_motion)
 	hud.motion_changed.connect(func(enabled: bool) -> void: camera.reduced_motion = enabled)
+	hud.menu_requested.connect(_open_menu)
+	hud.menu_action.connect(_on_menu_action)
 	select_city(world.cities_by_id[CAPITAL])
 	loaded = true
+	if mode == Mode.SNAPSHOTS:
+		return
+	hud.quantity_changed.connect(_set_quantity)
+	hud.expansion_requested.connect(_expand)
+	hud.supply_requested.connect(_test_event.bind("test_supply", "Пополнение в тестовой песочнице"))
+	hud.retreat_requested.connect(_test_event.bind("retreat", "Учебное отступление в песочнице"))
+	if mode == Mode.SANDBOX:
+		session.begin(starting_capture_cost)
+		_activate_session()
+	else:
+		_refresh_campaign()
+		_open_menu()
+
+
+func _set_quantity(quantity: int) -> void:
+	if not _input_locked:
+		_quantity = clampi(quantity, 1, TerritoryCampaign.MAX_BATCH)
+		_refresh_campaign()
+
+
+func _refresh_campaign() -> void:
+	var state := session.state
+	expansion_plan = {} if state.is_empty() else session.rules.capture_plan(state, _quantity)
+	var area := 0.0 if state.is_empty() else session.rules.area_km2(state["holdings"])
+	hud.refresh_live(state, expansion_plan, area, _input_locked, mode == Mode.SANDBOX)
+	layers.show_plan([] if _input_locked else expansion_plan.get("cells", []), expansion_plan.get("ok", false))
+
+
+func _expand() -> void:
+	if _input_locked or not expansion_plan.get("ok", false) or hud.menu_overlay.visible:
+		return
+	_execute({
+		"id": CampaignSession.new_id(), "at": CampaignSession.now(), "kind": "capture",
+		"reason": "Расширение по решению игрока", "revision": expansion_plan["revision"],
+		"quantity": _quantity, "cells": expansion_plan["cells"],
+	})
+
+
+func _test_event(kind: String, reason: String) -> void:
+	if mode != Mode.SANDBOX:
+		return
+	_execute({"id": CampaignSession.new_id(), "at": CampaignSession.now(), "kind": kind, "reason": reason})
+
+
+func _execute(command: Dictionary) -> void:
+	if _input_locked or hud.menu_overlay.visible:
+		return
+	_input_locked = true
+	var result := session.execute(command)
+	if not result["ok"]:
+		_input_locked = false
+		_refresh_campaign()
+		hud.set_operation_hint(result["message"])
+		return
+	_unlock_at = Time.get_ticks_msec() + INPUT_LOCK_MS
+	if not result["cells"].is_empty():
+		campaign.present(session.state["holdings"], result["cells"])
+	_refresh_campaign()
+	hud.show_live_events(result["events"])
+
+
+func _open_menu() -> void:
+	if _input_locked:
+		return
+	_confirming_new = false
+	if mode != Mode.LIVE:
+		hud.show_campaign_menu(false, false, true,
+			"Песочница работает в памяти." if mode == Mode.SANDBOX else "Снимки используются для проверки карты.",
+			false, false)
+		return
+	var slot := session.store.inspect()
+	var available: bool = slot["primary"]["ok"]
+	var recoverable: bool = not available and slot["backup"]["ok"]
+	var message := "Выберите, как открыть кампанию."
+	if not available and (slot["primary"]["exists"] or slot["backup"]["exists"]):
+		message = "Рабочее сохранение повреждено, отсутствует или несовместимо."
+		message += " Доступна проверенная копия." if recoverable else " Подходящей резервной копии нет."
+	elif not available:
+		message = "Дарованная столице земля ожидает основания ханства."
+	hud.show_campaign_menu(available, recoverable, not session.state.is_empty(), message, true, false)
+
+
+func _on_menu_action(action: StringName) -> void:
+	if _input_locked:
+		return
+	match action:
+		&"close":
+			if _confirming_new:
+				_open_menu()
+			else:
+				hud.menu_overlay.hide()
+		&"snapshots", &"sandbox", &"live":
+			var paths := {&"snapshots": SNAPSHOTS_SCENE, &"sandbox": SANDBOX_SCENE, &"live": LIVE_SCENE}
+			get_tree().change_scene_to_file(paths[action])
+		&"resume", &"recover", &"new":
+			if mode == Mode.LIVE:
+				_open_saved_campaign(action)
+
+
+func _open_saved_campaign(action: StringName) -> void:
+	var result: Dictionary
+	match action:
+		&"resume":
+			result = session.resume()
+		&"recover":
+			result = session.restore_backup()
+		_:
+			result = session.begin(starting_capture_cost, _confirming_new)
+	if result["ok"]:
+		_activate_session()
+	elif result.get("code") == "confirm":
+		_confirming_new = true
+		hud.show_campaign_menu(false, false, not session.state.is_empty(),
+			"Новая кампания заменит рабочее сохранение. Подтвердите замену или нажмите «Отмена».", true, true)
+	else:
+		hud.menu_status.text = result["message"]
+
+
+func _activate_session() -> void:
+	_confirming_new = false
+	hud.menu_overlay.hide()
+	hud.reset_journal()
+	hud.notice_panel.hide()
+	_quantity = 1
+	hud.quantity_picker.select(0)
+	campaign.reset(session.state["holdings"])
+	_refresh_campaign()
 
 
 func focus_city(id: String) -> void:
@@ -94,7 +246,10 @@ func _process(delta: float) -> void:
 	if not loaded:
 		return
 	layers.update_water_motion(camera.zoom.x / camera.fit_zoom, camera.reduced_motion)
-	if not get_window().has_focus():
+	if _input_locked and not campaign.animating() and Time.get_ticks_msec() >= _unlock_at:
+		_input_locked = false
+		_refresh_campaign()
+	if hud.menu_overlay.visible or not get_window().has_focus():
 		drag_button = MOUSE_BUTTON_NONE
 		return
 	var movement := Vector2(
@@ -116,7 +271,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not loaded:
+	if not loaded or hud.menu_overlay.visible:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_HOME:
 		camera.fit_region()

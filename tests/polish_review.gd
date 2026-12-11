@@ -16,7 +16,7 @@ func _run() -> void:
 		quit(1)
 		return
 	output = args[0]
-	change_scene_to_file("res://scenes/atlas.tscn")
+	change_scene_to_file("res://scenes/atlas_demo.tscn")
 	await process_frame
 	await process_frame
 	var atlas := current_scene

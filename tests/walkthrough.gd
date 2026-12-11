@@ -6,7 +6,7 @@ func _initialize() -> void:
 
 
 func _play() -> void:
-	change_scene_to_file("res://scenes/atlas.tscn")
+	change_scene_to_file("res://scenes/atlas_demo.tscn")
 	await process_frame
 	await process_frame
 	var atlas := current_scene

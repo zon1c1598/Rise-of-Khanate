@@ -16,7 +16,7 @@ const ROAD_PALETTE := [
 ]
 
 var world: WorldDefinition
-var campaign: CampaignPreview
+var campaign: CampaignVisual
 var scenery: SceneryTiles
 var surroundings: Dictionary = {}
 var grid_layer: Node2D
@@ -34,13 +34,19 @@ var _lake_mesh: ArrayMesh
 var _road_mesh: ArrayMesh
 var _context_dashes := PackedVector2Array()
 var _cell_meshes: Dictionary = {}
-var _snapshot_meshes: Dictionary = {}
+var _owned_mesh: ArrayMesh
+var _common_mesh: ArrayMesh
 var _recent_mesh: ArrayMesh
+var _final_outline: Array[PackedVector2Array] = []
+var _previous_outline: Array[PackedVector2Array] = []
+var _plan_layer: Node2D
+var _plan_ids: Array = []
+var _plan_affordable := false
 
 
-func configure(data: WorldDefinition, preview: CampaignPreview) -> void:
+func configure(data: WorldDefinition, presentation: CampaignVisual) -> void:
 	world = data
-	campaign = preview
+	campaign = presentation
 	_build_meshes()
 	scenery = SceneryTiles.new()
 	scenery.name = &"Scenery"
@@ -53,6 +59,7 @@ func configure(data: WorldDefinition, preview: CampaignPreview) -> void:
 	_prepare_context_dashes()
 	_add_layer(&"ContextBoundaries", _draw_context)
 	start_layer = _add_layer(&"CampaignTerritory", _draw_territory)
+	_plan_layer = _add_layer(&"ExpansionPreview", _draw_plan)
 	grid_layer = _add_layer(&"TerritoryGrid", _draw_grid)
 	grid_layer.visible = false
 	water_layer = _add_layer(&"Water", _draw_water)
@@ -63,7 +70,8 @@ func configure(data: WorldDefinition, preview: CampaignPreview) -> void:
 	boundary_layer = _add_layer(&"RegionalBoundary", _draw_boundary)
 	selection_layer = _add_layer(&"CellSelection", _draw_selected_cell)
 	campaign.animation_changed.connect(start_layer.queue_redraw)
-	campaign.changed.connect(_prepare_recent)
+	campaign.changed.connect(_update_territory)
+	_update_territory(campaign.count, campaign.count)
 
 
 func set_layer(layer_id: StringName, enabled: bool) -> void:
@@ -77,6 +85,7 @@ func set_layer(layer_id: StringName, enabled: bool) -> void:
 			boundary_layer.visible = enabled
 		&"start":
 			start_layer.visible = enabled
+			_plan_layer.visible = enabled
 		&"roads":
 			road_layer.visible = enabled
 
@@ -128,14 +137,8 @@ func _build_meshes() -> void:
 		lake_triangles.append_array(lake["triangles"])
 	_lake_mesh = _triangles_mesh(lake_triangles)
 
-	var acquired := []
-	for index in world.expansion_order.size():
-		var id := world.expansion_order[index]
-		var triangles: Array = world.cells_by_id[id]["triangles"]
-		_cell_meshes[id] = _triangles_mesh(triangles)
-		acquired.append_array(triangles)
-		if index + 1 in CampaignPreview.STATES:
-			_snapshot_meshes[index + 1] = _triangles_mesh(acquired)
+	for cell: Dictionary in world.cells:
+		_cell_meshes[cell["id"]] = _triangles_mesh(cell["triangles"])
 
 
 func _triangles_mesh(triangles: Array) -> ArrayMesh:
@@ -226,54 +229,82 @@ func _draw_grid(layer: Node2D) -> void:
 			layer.draw_polyline(ring, Color(0.97, 0.91, 0.67, 0.31), 1.0, true)
 
 
-func _prepare_recent(previous: int, target: int) -> void:
-	_recent_mesh = null
-	if target <= previous or campaign.reduced_motion:
-		return
-	var vertices := []
-	for index in range(previous, target):
-		vertices.append_array(world.cells_by_id[world.expansion_order[index]]["triangles"])
-	_recent_mesh = _triangles_mesh(vertices)
+func show_plan(ids: Array, affordable: bool) -> void:
+	_plan_ids = ids.duplicate()
+	_plan_affordable = affordable
+	_plan_layer.queue_redraw()
+
+
+func _draw_plan(layer: Node2D) -> void:
+	var edge := Color("#f4d58c") if _plan_affordable else Color("#c6977d")
+	for id: String in _plan_ids:
+		layer.draw_mesh(_cell_meshes[id], null, Transform2D.IDENTITY, Color(edge, 0.24))
+		for ring: PackedVector2Array in world.cells_by_id[id]["polygons"]:
+			layer.draw_polyline(ring, Color(edge, 0.28), 8.0, true)
+			layer.draw_polyline(ring, edge, 2.25, true)
+
+
+func _update_territory(previous: int, target: int) -> void:
+	_owned_mesh = _mesh_for(campaign.owned.keys())
+	_final_outline = _outline(campaign.owned)
+	_common_mesh = _mesh_for(campaign.common.keys()) if campaign.animating() else null
+	_previous_outline = _outline(campaign.before) if campaign.animating() else _final_outline
+	_recent_mesh = _mesh_for(campaign.difference) if target > previous and not campaign.reduced_motion else null
+	start_layer.queue_redraw()
+
+
+func _mesh_for(ids: Array) -> ArrayMesh:
+	if ids.is_empty():
+		return null
+	var triangles := []
+	for id: String in ids:
+		triangles.append_array(world.cells_by_id[id]["triangles"])
+	return _triangles_mesh(triangles)
+
+
+func _outline(holdings: Dictionary) -> Array[PackedVector2Array]:
+	if campaign is CampaignPreview:
+		return world.preview_boundaries[holdings.size()]
+	var paths: Array[PackedVector2Array] = []
+	for edge in world.territory_edges:
+		if holdings.has(edge["inside"]) != holdings.has(edge["outside"]):
+			paths.append_array(edge["paths"])
+	return paths
 
 
 func _draw_territory(layer: Node2D) -> void:
-	var previous := campaign.previous_count
-	var target := campaign.count
-	var progress := campaign.progress()
-	var blend := smoothstep(0.0, 1.0, progress)
+	var blend := smoothstep(0.0, 1.0, campaign.progress())
 	var fill := Color(0.06, 0.49, 0.48, 0.35)
 	if not campaign.animating():
-		layer.draw_mesh(_snapshot_meshes[target], null, Transform2D.IDENTITY, fill)
+		if _owned_mesh != null:
+			layer.draw_mesh(_owned_mesh, null, Transform2D.IDENTITY, fill)
 		if campaign.showing_recent() and _recent_mesh != null:
 			layer.draw_mesh(_recent_mesh, null, Transform2D.IDENTITY, Color(1.0, 0.69, 0.23, campaign.recent_intensity() * 0.25))
-		_draw_owned_border(layer, target, 1.0)
+		_draw_owned_border(layer, _final_outline, 1.0)
 		return
 
-	var acquired := target > previous
-	var common := mini(previous, target)
-	layer.draw_mesh(_snapshot_meshes[common], null, Transform2D.IDENTITY, fill)
-	for index in range(common, maxi(previous, target)):
-		var phase := campaign.cell_phase(index)
+	var acquired := campaign.count > campaign.previous_count
+	if _common_mesh != null:
+		layer.draw_mesh(_common_mesh, null, Transform2D.IDENTITY, fill)
+	for id in campaign.difference:
+		var phase := campaign.phase_for(id)
 		var coverage := phase if acquired else 1.0 - phase
-		if coverage < 0.003:
-			continue
-		var id := world.expansion_order[index]
-		var cell: Dictionary = world.cells_by_id[id]
 		var tint := Color(fill, fill.a * coverage)
 		var flash := sin(phase * PI)
 		var edge := Color(1.0, 0.78, 0.34, flash * 0.92) if acquired else Color(0.92, 0.37, 0.24, flash * 0.88)
 		tint = tint.lerp(edge, flash * 0.56)
 		if flash > 0.025:
-			for ring: PackedVector2Array in cell["polygons"]:
+			for ring: PackedVector2Array in world.cells_by_id[id]["polygons"]:
 				layer.draw_polyline(ring, Color(edge, edge.a * 0.26), 6.0, true)
 				layer.draw_polyline(ring, edge, 2.1, true)
-		layer.draw_mesh(_cell_meshes[id], null, Transform2D.IDENTITY, tint)
-	_draw_owned_border(layer, previous, 1.0 - blend)
-	_draw_owned_border(layer, target, blend)
+		if tint.a > 0.003:
+			layer.draw_mesh(_cell_meshes[id], null, Transform2D.IDENTITY, tint)
+	_draw_owned_border(layer, _previous_outline, 1.0 - blend)
+	_draw_owned_border(layer, _final_outline, blend)
 
 
-func _draw_owned_border(layer: Node2D, count: int, alpha: float) -> void:
-	for ring: PackedVector2Array in world.preview_boundaries[count]:
+func _draw_owned_border(layer: Node2D, paths: Array[PackedVector2Array], alpha: float) -> void:
+	for ring in paths:
 		layer.draw_polyline(ring, Color(0.98, 0.62, 0.20, alpha * 0.26), 10, true)
 		layer.draw_polyline(ring, Color(0.33, 0.18, 0.06, alpha * 0.87), 5.5, true)
 		layer.draw_polyline(ring, Color(1.00, 0.79, 0.35, alpha), 2.7, true)

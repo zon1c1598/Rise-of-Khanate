@@ -9,7 +9,7 @@ const RIVER := Color("#b9dae4")
 
 var world: WorldDefinition
 var camera: Camera2D
-var campaign: CampaignPreview
+var campaign: CampaignVisual
 var selected_id := ""
 var labels_enabled := true
 var water_enabled := true
@@ -28,7 +28,7 @@ var _previous_state := ""
 var _model_dirty := true
 
 
-func configure(data: WorldDefinition, map_camera: Camera2D, preview: CampaignPreview) -> void:
+func configure(data: WorldDefinition, map_camera: Camera2D, preview: CampaignVisual) -> void:
 	world = data
 	camera = map_camera
 	campaign = preview
@@ -41,6 +41,7 @@ func configure(data: WorldDefinition, map_camera: Camera2D, preview: CampaignPre
 	_scout.modulate = Color(0.93, 0.86, 0.73, 0.90)
 	add_child(_scout)
 	campaign.animation_changed.connect(_update_allegiance)
+	campaign.changed.connect(func(_before: int, _after: int) -> void: queue_redraw())
 	var painter_order := world.cities.duplicate()
 	painter_order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return a["position"].y < b["position"].y)

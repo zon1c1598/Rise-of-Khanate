@@ -8,6 +8,11 @@ signal selection_focus_requested
 signal snapshot_requested(count: int)
 signal retreat_requested
 signal motion_changed(reduced: bool)
+signal quantity_changed(quantity: int)
+signal expansion_requested
+signal supply_requested
+signal menu_requested
+signal menu_action(action: StringName)
 
 const STYLES := preload("res://src/ui/visual_style.gd")
 const PORTRAITS := {
@@ -28,7 +33,28 @@ const BANNER := preload("res://assets/stage02/ui/banner.png")
 const CREST := preload("res://assets/stage02/ui/crest.png")
 
 var world: WorldDefinition
-var campaign: CampaignPreview
+var campaign: CampaignVisual
+var mode_label: Label
+var expand_button: Button
+var supply_button: Button
+var quantity_picker: OptionButton
+var plan_details: Label
+var plan_target: Label
+var historical_max: Label
+var menu_button: Button
+var journal_button: Button
+var journal_panel: PanelContainer
+var journal_list: ItemList
+var journal_detail: RichTextLabel
+var _journal_events: Array = []
+var _journal_cache_size := -1
+var menu_overlay: ColorRect
+var menu_status: Label
+var resume_button: Button
+var new_button: Button
+var recover_button: Button
+var menu_close_button: Button
+var notice_image: TextureRect
 var city_picker: OptionButton
 var coordinates: Label
 var selected_name: Label
@@ -64,21 +90,29 @@ var last_cell: Dictionary = {}
 var last_step := 0
 
 
-func configure(data: WorldDefinition, preview: CampaignPreview) -> void:
+func configure(data: WorldDefinition, presentation: CampaignVisual, sandbox: bool) -> void:
 	world = data
-	campaign = preview
+	campaign = presentation
 	theme = STYLES.make_theme()
 	_build_header()
 	_build_faction()
-	_build_campaign_control()
+	if campaign is CampaignPreview:
+		_build_campaign_control()
+	else:
+		_build_territory_control(sandbox)
+	_build_legend()
 	_build_inspector()
 	_build_progress()
 	_build_nav()
 	_build_layer_picker()
 	_build_notice()
 	_build_credits()
-	_refresh_campaign()
-	campaign.changed.connect(_on_preview_changed)
+	if campaign is CampaignPreview:
+		_refresh_campaign()
+		campaign.changed.connect(_on_preview_changed)
+	else:
+		_build_journal()
+	_build_campaign_menu()
 
 
 func show_error() -> void:
@@ -107,7 +141,11 @@ func _update_card() -> void:
 		selected_control.text = "◆  Земли ханства" if owned else "◇  Нейтральная территория"
 	selected_control.add_theme_color_override("font_color", Color("#96e4d2") if owned else STYLES.GOLD)
 	card_kind.text = "КРЕПОСТЬ" if known_city else "ТЕРРИТОРИЯ"
-	selected_id.text = "Очередь освоения · %d" % last_step if last_step > 0 else ""
+	selected_id.text = ""
+	if campaign is CampaignPreview and last_step > 0:
+		selected_id.text = "Очередь освоения · %d" % last_step
+	elif cell.get("is_start", false):
+		selected_id.text = "Защищённое стартовое ядро"
 	var point_data := city if known_city else cell
 	coordinates.text = "%.5f° с. ш.   %.5f° в. д." % [point_data["latitude"], point_data["longitude"]] if not point_data.is_empty() else "—"
 	city_picker.select(candidates.find(city.get("id", "")) + 1)
@@ -151,10 +189,10 @@ func _build_header() -> void:
 	calendar.add_theme_constant_override("separation", 0)
 	day_label = _label("", 23, STYLES.CREAM, true)
 	day_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var mode := _label("Демо кампании", 13, STYLES.MUTED)
-	mode.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mode_label = _label("Снимки карты", 13, STYLES.MUTED)
+	mode_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	calendar.add_child(day_label)
-	calendar.add_child(mode)
+	calendar.add_child(mode_label)
 	row.add_child(calendar)
 
 
@@ -200,8 +238,13 @@ func _build_campaign_control() -> void:
 	box.add_child(chapters)
 	retreat_button = _button("Отступление", "Показать потерю земель до предыдущего состояния", 34)
 	retreat_button.pressed.connect(func() -> void: retreat_requested.emit())
-	box.add_child(retreat_button)
+	var actions := HBoxContainer.new()
+	actions.add_child(retreat_button)
+	_add_menu_button(actions)
+	box.add_child(actions)
 
+
+func _build_legend() -> void:
 	var legend := _column(_shell(Rect2(0, 1, 0, 0), Rect2(13, -76, 209, 66), STYLES.PANEL, 12), 3)
 	legend.add_child(_legend_entry("Владения ханства", Color("#398b90")))
 	legend.add_child(_legend_entry("Нейтральные земли", Color("#947653")))
@@ -258,6 +301,9 @@ func _build_progress() -> void:
 	stats.add_child(progress_count)
 	stats.add_child(fortress_count)
 	panel.add_child(stats)
+	if not campaign is CampaignPreview:
+		historical_max = _label("", 14, STYLES.GOLD)
+		panel.add_child(historical_max)
 
 
 func _build_nav() -> void:
@@ -300,8 +346,10 @@ func _build_layer_picker() -> void:
 	layer_buttons[&"grid"] = grid_button
 	var titles := {
 		&"water": "Водоёмы", &"roads": "Дороги и переправы", &"settlements": "Крепости",
-		&"boundary": "Контур области", &"start": "Владения", &"order": "Номера освоения",
+		&"boundary": "Контур области", &"start": "Владения",
 	}
+	if campaign is CampaignPreview:
+		titles[&"order"] = "Номера освоения"
 	for id: StringName in titles:
 		var toggle := CheckButton.new()
 		toggle.text = titles[id]
@@ -318,14 +366,27 @@ func _build_layer_picker() -> void:
 
 
 func _build_notice() -> void:
-	notice_panel = _shell(Rect2(0.5, 0, 0, 0), Rect2(-155, 75, 310, 72), STYLES.PANEL, 9)
+	var frame := Rect2(-155, 75, 310, 72) if campaign is CampaignPreview else Rect2(-171, 88, 342, 72)
+	notice_panel = _shell(Rect2(0.5, 0, 0, 0), frame, STYLES.PANEL, 9)
 	notice_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var box := _column(notice_panel, 1)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 9)
+	notice_panel.add_child(row)
+	notice_image = _picture(null, Vector2(85, 51))
+	notice_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	notice_image.hide()
+	row.add_child(notice_image)
+	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(box)
 	notice_title = _label("", 22, STYLES.GOLD, true)
 	notice_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	notice_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice_delta = _label("", 14, STYLES.CREAM)
 	notice_delta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	notice_delta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(notice_title)
 	box.add_child(notice_delta)
 	notice_timer = Timer.new()
@@ -345,10 +406,17 @@ func _build_credits() -> void:
 
 func _refresh_campaign() -> void:
 	var count := campaign.count
-	var values: Array = CampaignPreview.RESOURCES[count]
+	_refresh_totals(count, CampaignPreview.RESOURCES[count])
+	day_label.text = "День %d" % [1, 12, 24, 50][CampaignPreview.STATES.find(count)]
+	retreat_button.disabled = count == CampaignPreview.STATES[0]
+	for size in snapshot_buttons:
+		snapshot_buttons[size].set_pressed_no_signal(size == count)
+
+
+func _refresh_totals(count: int, values: Array) -> void:
 	for index in values.size():
-		var n: int = values[index]
-		resource_values[index].text = "%d %03d" % [n / 1000, n % 1000] if n >= 1000 else str(n)
+		var n: Variant = values[index]
+		resource_values[index].text = "%d %03d" % [int(n) / 1000, int(n) % 1000] if (n is int or n is float) and n >= 1000 else str(n)
 	var castles := 0
 	for city in world.cities:
 		if campaign.controls(city["cell_id"]):
@@ -366,10 +434,6 @@ func _refresh_campaign() -> void:
 	progress_bar.value = count
 	progress_count.text = "%d / %d земель" % [count, world.cells.size()]
 	fortress_count.text = "%d из %d крепостей" % [castles, world.cities.size()]
-	day_label.text = "День %d" % [1, 12, 24, 50][CampaignPreview.STATES.find(count)]
-	retreat_button.disabled = count == CampaignPreview.STATES[0]
-	for size in snapshot_buttons:
-		snapshot_buttons[size].set_pressed_no_signal(size == count)
 	_update_card()
 
 
@@ -451,3 +515,281 @@ func _mount(control: Control, anchor: Rect2, rect: Rect2) -> void:
 	control.offset_top = rect.position.y
 	control.offset_right = rect.end.x
 	control.offset_bottom = rect.end.y
+
+
+func _build_territory_control(sandbox: bool) -> void:
+	var shell := _shell(Rect2(0, 1, 0, 0), Rect2(13, -365, 209, 280), STYLES.PANEL, 14)
+	var box := _column(shell, 4)
+	box.add_child(_label("Ход кампании", 21, STYLES.GOLD, true))
+	var quantity := HBoxContainer.new()
+	var caption := _label("Клеток за ход", 14, STYLES.CREAM)
+	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	quantity.add_child(caption)
+	quantity_picker = OptionButton.new()
+	quantity_picker.custom_minimum_size = Vector2(70, 28)
+	quantity_picker.tooltip_text = "Маршрут строится от границы ханства к ближайшим землям"
+	for number in range(1, TerritoryCampaign.MAX_BATCH + 1):
+		quantity_picker.add_item(str(number), number)
+	quantity_picker.item_selected.connect(func(index: int) -> void: quantity_changed.emit(index + 1))
+	quantity.add_child(quantity_picker)
+	box.add_child(quantity)
+	plan_details = _label("", 14, STYLES.CREAM)
+	box.add_child(plan_details)
+	plan_target = _label("", 15, STYLES.GOLD, true)
+	plan_target.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	plan_target.max_lines_visible = 2
+	box.add_child(plan_target)
+	expand_button = _button("Расширить владения", "Присоединить земли из предпросмотра", 33)
+	expand_button.add_theme_font_size_override("font_size", 18)
+	expand_button.pressed.connect(func() -> void: expansion_requested.emit())
+	box.add_child(expand_button)
+	var row := HBoxContainer.new()
+	journal_button = _button("Летопись", "Открыть летопись ханства", 28)
+	journal_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	journal_button.pressed.connect(_open_journal)
+	row.add_child(journal_button)
+	_add_menu_button(row)
+	box.add_child(row)
+	if sandbox:
+		var tools := HBoxContainer.new()
+		supply_button = _button("+200 мощи", "Начислить синтетические ресурсы в песочнице", 28)
+		supply_button.pressed.connect(func() -> void: supply_requested.emit())
+		tools.add_child(supply_button)
+		retreat_button = _button("Отступить", "Вызвать тестовое отступление на одну клетку", 28)
+		retreat_button.pressed.connect(func() -> void: retreat_requested.emit())
+		tools.add_child(retreat_button)
+		for button: Button in [supply_button, retreat_button]:
+			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			button.add_theme_font_size_override("font_size", 15)
+		box.add_child(tools)
+
+
+func _add_menu_button(row: HBoxContainer) -> void:
+	menu_button = _button("Меню", "Выбор кампании и режима проверки", 28)
+	menu_button.add_theme_font_size_override("font_size", 16)
+	menu_button.pressed.connect(func() -> void: menu_requested.emit())
+	row.add_child(menu_button)
+
+
+func refresh_live(state: Dictionary, plan: Dictionary, area: float, locked: bool, sandbox: bool) -> void:
+	var count := campaign.count
+	mode_label.text = "Песочница" if sandbox else "Кампания"
+	if state.is_empty():
+		day_label.text = "Кампания"
+		historical_max.text = "Площадь и рекорд после старта"
+		plan_details.text = "Откройте кампанию."
+		plan_target.text = ""
+		_refresh_totals(count, ["—", "—", "—", "—"])
+		expand_button.disabled = true
+		quantity_picker.disabled = true
+		journal_button.disabled = true
+		return
+	var resources: Dictionary = state["resources"]
+	_refresh_totals(count, [resources["gold"], resources["provisions"], resources["power"], resources["logistics"]])
+	day_label.text = "Ход %d" % (state["operation_ids"].size() + 1)
+	historical_max.text = "%.0f км²  ·  рекорд %d" % [area, state["historical_max"]]
+	plan_details.text = "На границе  %d\nЦена  %d мощи  ·  +%d → %d" % [
+		plan["frontier"], plan["cost"], plan["cells"].size(), plan["result_count"],
+	]
+	var names := _fortress_names(plan["fortresses"])
+	plan_target.text = "Крепости · " + names if not names.is_empty() else "Предпросмотр на карте"
+	plan_target.tooltip_text = plan_target.text
+	plan_target.add_theme_color_override("font_color", STYLES.GOLD)
+	set_operation_hint("Ход выполняется…" if locked else plan["message"])
+	expand_button.disabled = locked or not plan["ok"]
+	quantity_picker.disabled = locked
+	menu_button.disabled = locked
+	journal_button.disabled = false
+	if sandbox:
+		supply_button.disabled = locked
+		retreat_button.disabled = locked or count == world.start_ids.size()
+	_journal_events = state["history"]
+	if journal_panel.visible:
+		_sync_journal()
+
+
+func set_operation_hint(message: String) -> void:
+	if not message.is_empty():
+		plan_target.text = message
+		plan_target.add_theme_color_override("font_color", Color("#f0be99"))
+		plan_target.tooltip_text = message
+	expand_button.tooltip_text = message if not message.is_empty() else "Присоединить земли из предпросмотра"
+
+
+func show_live_events(events: Array) -> void:
+	if events.is_empty():
+		return
+	var primary: Dictionary = events[0]
+	var fortress: Dictionary = {}
+	var reclaimed := false
+	for event: Dictionary in events:
+		if event["kind"] in ["fortress_captured", "fortress_lost"]:
+			fortress = event
+		if event["kind"] == "reclaimed":
+			reclaimed = true
+	var acquisition: bool = primary["kind"] == "captured"
+	var supply: bool = primary["kind"] == "test_supply"
+	var color := Color("#eea47f") if not acquisition and not supply else STYLES.GOLD
+	notice_title.add_theme_color_override("font_color", color)
+	notice_title.text = "Земли возвращены" if reclaimed else ("Расширение владений" if acquisition else "Отступление")
+	var number: int = primary["cells"].size()
+	var unit := "клетка" if number == 1 else ("клетки" if number in [2, 3, 4] else "клеток")
+	notice_delta.text = "%s%d %s  ·  %d / %d" % [
+		"+" if acquisition else "−", number, unit, campaign.count, world.cells.size(),
+	]
+	notice_image.visible = not fortress.is_empty()
+	if not fortress.is_empty():
+		var city: Dictionary = world.cities_by_id[fortress["fortresses"][0]]
+		notice_image.texture = PORTRAITS.get(STYLES.castle_kind(city), PORTRAITS["outpost"])
+		notice_title.text = _fortress_names(fortress["fortresses"])
+		notice_delta.text = ("Под знаменем ханства" if acquisition else "Крепость стала нейтральной") + "\n" + notice_delta.text
+	if supply:
+		notice_title.text = "Тестовое пополнение"
+		notice_delta.text = "+%d военной мощи · песочница" % primary["value"]
+	notice_panel.show()
+	notice_timer.start(3.8)
+
+
+func _build_journal() -> void:
+	journal_panel = _shell(Rect2(0.5, 0.5, 0, 0), Rect2(-312, -223, 624, 446), STYLES.PANEL, 18)
+	var box := _column(journal_panel, 7)
+	var head := HBoxContainer.new()
+	var title := _label("Летопись ханства", 30, STYLES.GOLD, true)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var close := _button("Закрыть", "Вернуться к карте", 32)
+	close.pressed.connect(journal_panel.hide)
+	head.add_child(close)
+	box.add_child(head)
+	journal_list = ItemList.new()
+	journal_list.custom_minimum_size.y = 220
+	journal_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	journal_list.add_theme_color_override("font_color", STYLES.CREAM)
+	journal_list.add_theme_color_override("font_selected_color", Color("#fff1ce"))
+	journal_list.add_theme_color_override("guide_color", Color("#59482d"))
+	journal_list.add_theme_stylebox_override("selected", STYLES.solid(Color("#254344"), Color("#926a37")))
+	journal_list.add_theme_stylebox_override("selected_focus", STYLES.solid(Color("#345b58"), STYLES.GOLD))
+	journal_list.item_selected.connect(_journal_select)
+	box.add_child(journal_list)
+	journal_detail = RichTextLabel.new()
+	journal_detail.custom_minimum_size.y = 115
+	journal_detail.selection_enabled = true
+	journal_detail.add_theme_color_override("default_color", STYLES.CREAM)
+	box.add_child(journal_detail)
+	journal_panel.hide()
+
+
+func reset_journal() -> void:
+	_journal_cache_size = -1
+
+
+func _open_journal() -> void:
+	journal_panel.visible = not journal_panel.visible
+	if journal_panel.visible:
+		notice_panel.hide()
+		_sync_journal()
+
+
+func _sync_journal() -> void:
+	if _journal_cache_size == _journal_events.size():
+		return
+	_journal_cache_size = _journal_events.size()
+	journal_list.clear()
+	for index in range(_journal_events.size() - 1, -1, -1):
+		var event: Dictionary = _journal_events[index]
+		var row := "%s   ·   %s" % [String(event["date"]).left(10), _event_title(event)]
+		var item := journal_list.add_item(row)
+		journal_list.set_item_metadata(item, index)
+	if journal_list.item_count > 0:
+		journal_list.select(0)
+		_journal_select(0)
+
+
+func _journal_select(item: int) -> void:
+	var event: Dictionary = _journal_events[journal_list.get_item_metadata(item)]
+	journal_detail.text = "%s  ·  %s\n%s\nСобытие  %s\nКлетки  %s" % [
+		_event_title(event), event["date"], event["reason"], event["id"],
+		", ".join(event["cells"]) if not event["cells"].is_empty() else "—",
+	]
+
+
+func _event_title(event: Dictionary) -> String:
+	match event["kind"]:
+		"founded":
+			return "Основание Павлодарского ханства"
+		"captured":
+			return "Присоединение  +%d · %d мощи" % [event["cells"].size(), event["value"]]
+		"retreated":
+			return "Отступление  −%d" % event["cells"].size()
+		"fortress_captured":
+			return "Захват крепости · " + _fortress_names(event["fortresses"])
+		"fortress_lost":
+			return "Потеря крепости · " + _fortress_names(event["fortresses"])
+		"reclaimed":
+			return "Возвращение земель  +%d" % event["cells"].size()
+		"record":
+			return "Исторический максимум · %d земель" % event["value"]
+		"test_supply":
+			return "Тестовое пополнение · +%d мощи" % event["value"]
+	return ""
+
+
+func _fortress_names(ids: Array) -> String:
+	var names: Array[String] = []
+	for id: String in ids:
+		names.append(world.cities_by_id[id]["name"])
+	return ", ".join(names)
+
+
+func _build_campaign_menu() -> void:
+	menu_overlay = ColorRect.new()
+	menu_overlay.color = Color(0.03, 0.05, 0.05, 0.72)
+	_mount(menu_overlay, Rect2(0, 0, 1, 1), Rect2())
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	menu_overlay.add_child(center)
+	var shell := PanelContainer.new()
+	shell.custom_minimum_size.x = 430
+	shell.add_theme_stylebox_override("panel", STYLES.frame(STYLES.PANEL, 22))
+	center.add_child(shell)
+	var box := _column(shell, 8)
+	var title := _label("Павлодарское ханство", 31, STYLES.GOLD, true)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(title)
+	menu_status = _label("", 15, STYLES.CREAM)
+	menu_status.custom_minimum_size = Vector2(380, 39)
+	menu_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(menu_status)
+	resume_button = _menu_action_button(box, "Продолжить кампанию", &"resume")
+	new_button = _menu_action_button(box, "Новая кампания", &"new")
+	recover_button = _menu_action_button(box, "Восстановить резервную копию", &"recover")
+	box.add_child(HSeparator.new())
+	if not campaign is CampaignPreview:
+		_menu_action_button(box, "Снимки владений  ·  проверка графики", &"snapshots")
+	if supply_button == null:
+		_menu_action_button(box, "Песочница  ·  проверка правил", &"sandbox")
+	if campaign is CampaignPreview or supply_button != null:
+		_menu_action_button(box, "Вернуться к игровой кампании", &"live")
+	menu_close_button = _menu_action_button(box, "Закрыть меню", &"close")
+	menu_overlay.hide()
+
+
+func _menu_action_button(box: VBoxContainer, title: String, action: StringName) -> Button:
+	var button := _button(title, "", 35)
+	button.pressed.connect(func() -> void: menu_action.emit(action))
+	box.add_child(button)
+	return button
+
+
+func show_campaign_menu(can_resume: bool, can_recover: bool, active: bool, message: String,
+		in_live: bool, confirming: bool) -> void:
+	if journal_panel != null:
+		journal_panel.hide()
+	menu_status.text = message
+	resume_button.visible = in_live and can_resume and not confirming
+	new_button.visible = in_live
+	new_button.text = "Подтвердить новую кампанию" if confirming else "Новая кампания"
+	recover_button.visible = in_live and can_recover and not confirming
+	menu_close_button.visible = active or confirming
+	menu_close_button.text = "Отмена" if confirming else "Закрыть меню"
+	menu_overlay.show()
