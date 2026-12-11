@@ -14,7 +14,7 @@ var _versions: Dictionary = {}
 func get_version(version: int) -> Dictionary:
 	if _versions.has(version):
 		return _versions[version]
-	if version not in [2, 3]:
+	if version not in [2, 3, 4]:
 		return {}
 	var file := FileAccess.open("res://data/economy/v%d.json" % version, FileAccess.READ)
 	if file == null:

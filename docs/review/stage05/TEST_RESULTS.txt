@@ -1,0 +1,888 @@
+Rise of Khanate / Stage 05 / automated evidence
+Base: f6b4c7db57fc1beb5cf38adb2670585f0077439e
+Godot 4.7.2 Standard, Cloud Linux, OpenGL Compatibility and Mesa llvmpipe.
+Native tests ran in X11/Xvfb at 1366x768 and 1920x1080.
+
+[Geography]
+test_byte_for_byte_offline_rebuild (test_geography.GeographyTest.test_byte_for_byte_offline_rebuild) ... ok
+test_cells_cover_land_excluding_water (test_geography.GeographyTest.test_cells_cover_land_excluding_water) ... ok
+test_crossings (test_geography.GeographyTest.test_crossings) ... ok
+test_demo_states_are_connected_with_a_visible_outline (test_geography.GeographyTest.test_demo_states_are_connected_with_a_visible_outline) ... ok
+test_exact_counts_and_unique_ids (test_geography.GeographyTest.test_exact_counts_and_unique_ids) ... ok
+test_hydrography_and_reference_boundary (test_geography.GeographyTest.test_hydrography_and_reference_boundary) ... ok
+test_identifiers_and_capital_only_start (test_geography.GeographyTest.test_identifiers_and_capital_only_start) ... ok
+test_links_have_shared_edge_and_are_symmetric (test_geography.GeographyTest.test_links_have_shared_edge_and_are_symmetric) ... ok
+test_local_water_references_maintain_source_positions (test_geography.GeographyTest.test_local_water_references_maintain_source_positions) ... ok
+test_main_roads_and_crossings (test_geography.GeographyTest.test_main_roads_and_crossings) ... ok
+test_projection_round_trip_and_published_checksums (test_geography.GeographyTest.test_projection_round_trip_and_published_checksums) ... ok
+test_same_named_places_and_capital_cluster (test_geography.GeographyTest.test_same_named_places_and_capital_cluster) ... ok
+test_source_coordinates_preserved_and_inside_assigned_cell (test_geography.GeographyTest.test_source_coordinates_preserved_and_inside_assigned_cell) ... ok
+test_start_and_expansion_graph (test_geography.GeographyTest.test_start_and_expansion_graph) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.805s
+
+OK
+
+[Construction, ECO-001 and migrations]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS geography
+PASS six catalog entries
+PASS insufficient gold
+PASS neutral fortress
+PASS first farm
+PASS palace prerequisite
+PASS no level skipping
+PASS changed revision invalidates preview
+PASS walls built
+PASS duplicate op ignored
+PASS palace levels 1–5
+PASS farm levels 1–5
+PASS barracks levels 1–5
+PASS market levels 1–5
+PASS walls levels 1–5
+PASS stable levels 1–5
+PASS full history replays
+PASS take Atameken and Aksu
+PASS capital and rank limits
+PASS combined discounts capped and nonzero
+PASS develop Atameken
+PASS loss of built fortress
+PASS neutral buildings inactive and retained
+PASS no retroactive building income
+PASS recapture reactivates old building
+PASS bounded weekly farm output
+PASS period is paid once
+PASS no repeated first reward
+PASS walls mitigate larger test retreat
+PASS stables improve convoy cargo
+PASS independent nutrition: active
+PASS independent nutrition: rest
+PASS independent nutrition: illness
+PASS independent nutrition: leave
+PASS independent nutrition: missing
+PASS independent nutrition: pending
+PASS protected neutral input: flex
+PASS protected neutral input: incomplete
+PASS protected neutral input: missing
+PASS protected neutral input: below_range
+PASS protected neutral input: above_range
+PASS protected neutral input: pending
+PASS unconfirmed food cannot pay
+PASS migration v1
+PASS v1 preserves holdings
+PASS v1 preserves resources
+PASS v1 preserves history
+PASS v1 preserves historical_max
+PASS v1 preserves operation_ids
+PASS v1 preserves fortress_records
+PASS no free building on migration
+PASS byte-exact archived source
+PASS durable construction
+PASS restart preserves building and ledger
+PASS sandbox isolated
+PASS failed write rolls back gold and building
+PASS retry after failed write
+PASS backup recovery restores last verified levels
+PASS migration v2
+PASS v2 preserves holdings
+PASS v2 preserves resources
+PASS v2 preserves history
+PASS v2 preserves historical_max
+PASS v2 preserves operation_ids
+PASS v2 preserves fortress_records
+PASS no free building on migration
+PASS byte-exact archived source
+PASS historical v2 nutrition unchanged
+PASS durable construction
+PASS restart preserves building and ledger
+PASS sandbox isolated
+PASS failed write rolls back gold and building
+PASS retry after failed write
+PASS backup recovery restores last verified levels
+Construction | 74/74 checks passed
+
+[Territory v1]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Static map and topology load
+PASS Found a new campaign with a unique ID and opening record
+PASS Five connected territories and protected capital
+PASS Pavlodar is the sole founding fortress
+PASS Owned area is derived from map triangles
+PASS Sandbox validates only in sandbox mode
+PASS Deterministic first acquisition preview
+PASS Buy one neighboring cell
+PASS Acquisition charges 20 and transfers Atameken
+PASS Repeat operation ID has no effect
+PASS Already controlled land cannot be charged again
+PASS Reject an isolated fortress
+PASS Reject the whole batch if any cell is unavailable
+PASS Reject a stale highlighted plan
+PASS Malformed input leaves state intact
+PASS Five-cell route includes the second fortress
+PASS Buy five cells as a connected operation
+PASS Aksu control and journal entry are recorded
+PASS Batch charges exactly five cells
+PASS Preview explains insufficient funds
+PASS Insufficient resources cause no charge or ownership change
+PASS Retreat removes the external unprotected cell
+PASS Fortress becomes neutral, loss is journaled
+PASS Peak survives retreat
+PASS Cannot retreat below protected core
+PASS Reclaim the lost fortress with a distinct historical entry
+PASS First control and reward slots survive loss and recapture
+PASS Historic ownership survives recapture
+PASS All 160 cells and eleven fortresses can be acquired
+PASS No land beyond the region is claimable
+PASS First retreat from full ownership uses the administrative perimeter
+PASS Repeated retreats preserve the core and historic full ownership
+PASS Replay of full conquest and retreat reproduces the snapshot
+PASS Create a local slot
+PASS New campaign needs overwrite confirmation
+PASS Ordinary campaign rejects test resource grants
+PASS Persist acquisition and payment together
+PASS New session resumes exact saved state
+PASS Operation ID survives restart
+PASS Commit a second revision and keep the previous revision
+PASS Stale loaded session cannot overwrite newer revision
+PASS Reopen after the second commit
+PASS Reject an inconsistent payload even with a matching checksum
+PASS Damaged slot stays on disk pending explicit user action
+PASS Reject interrupted JSON cleanly
+PASS Restore the previous verified revision
+PASS Restored revision can be reopened again
+PASS Restoring preserves IDs present in the backup
+PASS An accepted retreat persists loss in the ordinary slot
+PASS Restart after retreat retains the peak and loss history
+PASS Reacquisition after restart retains the fortress history
+PASS Confirmed new game gets a new ID and configured cost
+PASS Backup write failure rolls back payment and ownership
+PASS 320 seeded commands preserve balance, connectivity, history and protection after each step
+Stress scenario | 307 accepted, 13 refused
+PASS Stress journal replay matches the final snapshot
+Territory engine | 55/55 checks passed
+
+[Economy v2/v3]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Original geography loads
+PASS Confirmed synthetic event accrues resources
+PASS Development accrues gold
+PASS Development accrues provisions
+PASS Development accrues power
+PASS Development accrues logistics
+PASS Duplicate delivery is idempotent
+PASS Different ID cannot pay the same day
+PASS No power penalty or bonus for rest / protein
+PASS No power penalty or bonus for illness / protein
+PASS No power penalty or bonus for leave / protein
+PASS No power penalty or bonus for active / incomplete
+PASS No power penalty or bonus for active / missing
+PASS No power penalty or bonus for active / pending
+PASS No power penalty or bonus for active / flex
+PASS No power penalty or bonus for active / below_range
+PASS No power penalty or bonus for active / above_range
+PASS No power penalty or bonus for active / missed
+PASS Real inputs are disabled
+PASS Split weekly strength pays the bounded cumulative budget
+PASS Repeated cardio pays only once and excess training pays zero extra
+PASS Cardio pays additional logistics
+PASS Rest and absent cardio cannot damage holdings or resources
+PASS One bounded passive period without military power
+PASS Partial, in-range and protein states share one capped budget
+PASS Convoy spends gold and provisions and adds logistics
+PASS Fast repeat convoy does not spend twice
+PASS Logistics offers a limited discount
+PASS Territory and both debits commit atomically
+PASS First capture of Atameken brings the configured provisions
+PASS Retreat removes control
+PASS Lost fortress stops its weekly bonus
+PASS Recapture restores control without duplicating first reward
+PASS Recaptured fortress resumes its weekly bonus
+PASS Insufficient funds changes neither balance nor holdings
+PASS Sandbox can separately grant gold
+PASS Sandbox can separately grant provisions
+PASS Sandbox can separately grant power
+PASS Sandbox can separately grant logistics
+PASS All posted rows are deterministically replayable
+PASS Install a new version as a logged operation
+PASS New rule uses a new tariff and awards Aksu only once
+PASS Replay keeps each historical tariff
+PASS Substitution of a historical rule version is rejected
+PASS Create a version-1 campaign using a non-default tariff
+PASS Open and migrate a version-1 save
+PASS Migration keeps historic resources, territory, journal and record
+PASS Byte-exact original and backup remain available
+PASS Migration retains v1 tariff and delivered IDs
+PASS Restart retains economic event history and balances
+PASS Duplicate economic event remains blocked after restart
+PASS Sandbox cannot alter ordinary memory or disk
+PASS Failed purchase write rolls back ownership and all economic rows
+PASS Normal mode rejects unrestricted grants
+PASS Archive failure aborts migration and keeps the working v1 bytes
+PASS Full year retains a long signed ledger
+PASS Accumulation respects the cap for gold
+PASS Accumulation respects the cap for provisions
+PASS Accumulation respects the cap for power
+PASS Accumulation respects the cap for logistics
+PASS Replay verifies all entries of a full year
+PASS Year-long ledger survives verified disk save and reload
+Long ledger | 1147 rows | build 1007 ms | replay 20 ms | save and reopen 256 ms
+Economy rules and storage | 62/62 checks passed
+
+[Atlas headless]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlement sprites available
+PASS 5 starting cells available
+PASS Initial selection is Pavlodar
+PASS 41 regional road segments load
+PASS Three Bayanaul lake reference anchors load
+PASS Startup progress shows five cells
+PASS Four synthetic resource values load
+PASS Starts neutral: atameken
+PASS Starts neutral: aksu
+PASS Capital is controlled at start
+PASS Grid starts hidden
+PASS Capital and Atameken art do not overlap in overview
+PASS Unmoved anchor for kz_pvl_pavlodar in overview
+PASS Select true anchor for kz_pvl_pavlodar in overview
+PASS Select artwork for kz_pvl_pavlodar in overview
+PASS Unmoved anchor for kz_pvl_atameken in overview
+PASS Select true anchor for kz_pvl_atameken in overview
+PASS Select artwork for kz_pvl_atameken in overview
+PASS Baked landscape loads visible tiles
+PASS Ground and relief are separate layers
+PASS Neighbouring label has no claimable cell: Северо-Казахстанская область
+PASS Neighbouring label has no claimable cell: Россия
+PASS Neighbouring label has no claimable cell: Акмолинская область
+PASS Neighbouring label has no claimable cell: Карагандинская область
+PASS Navigation button has distinct interaction states
+PASS Click on original anchor selects Sharbakty
+PASS Fortress card shows original coordinates
+PASS Fortress card displays illustration
+PASS Fortress card collapses
+PASS Selecting fortress restores card
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid can be shown
+PASS Grid can be hidden
+PASS Layer controls open
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Road toggle hides roads and crossings
+PASS Road toggle restores roads
+PASS Demonstration order can be shown
+PASS Reduced motion reaches animation and camera
+PASS Settlement toggle hides markers and captions
+PASS Settlement toggle restores markers
+PASS Capital button restores Pavlodar
+PASS Capital button focuses the map
+PASS Capital and Atameken art do not overlap in close-up
+PASS Unmoved anchor for kz_pvl_pavlodar in close-up
+PASS Select true anchor for kz_pvl_pavlodar in close-up
+PASS Select artwork for kz_pvl_pavlodar in close-up
+PASS Unmoved anchor for kz_pvl_atameken in close-up
+PASS Select true anchor for kz_pvl_atameken in close-up
+PASS Select artwork for kz_pvl_atameken in close-up
+PASS Fortress artwork grows on zoom
+PASS Close-up culls distant tiles
+PASS Close-up enables lightweight river motion
+PASS Reduced motion disables the river animation
+PASS Atameken, Aksu and Ekibastuz have distinct portraits
+PASS Fortress focus selects its cell: atameken
+PASS Original anchor is the camera target: atameken
+PASS Fortress focus selects its cell: aksu
+PASS Original anchor is the camera target: aksu
+PASS Fortress focus selects its cell: bayanaul
+PASS Original anchor is the camera target: bayanaul
+PASS Home resets the extent
+PASS Land click selects a specific cell
+PASS Demo snapshot updates progress: 40
+PASS Acquisition starts a timed transition: 40
+PASS Demo snapshot updates progress: 80
+PASS Acquisition starts a timed transition: 80
+PASS Demo snapshot updates progress: 160
+PASS Acquisition starts a timed transition: 160
+PASS Banner test uses an acquisition at the last snapshot
+PASS New fortress banner starts hidden
+PASS Fortress banner fades in during acquisition
+PASS After acquisition, cells remain highlighted and the fortress is controlled
+PASS Complete snapshot owns all eleven settlements
+PASS Retreat removes land via a timed transition
+PASS Retreat feedback appears in the UI
+PASS Retreat initially preserves the departing banner
+PASS Lost fortress returns to neutral and receives no acquisition highlight
+Godot visual atlas | headless | window 64x64 | 83/83 checks passed
+
+[Campaign headless]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Ordinary game opens a campaign menu
+PASS Opening the menu creates no slot
+PASS Normal game exposes neither snapshots nor test events
+PASS Start a real campaign from the menu
+PASS Founding save and progress agree
+PASS Area and historical record are visible
+PASS Preview lists the next fortress and price
+PASS The same plan highlights cells on the map
+PASS Campaign overlay preserves overview settlement labels
+PASS Shows neighboring cells count
+PASS Atameken opens in a neutral state
+PASS Rapid clicks commit exactly one acquisition
+PASS Fortress card and illustrated notice update with ownership
+PASS Animation locks commands and hides the next plan
+PASS Atameken banner finishes the takeover
+PASS Quantity selector previews a route of three cells including Aksu
+PASS Group acquisition updates the selected Aksu card
+PASS Journal presents the saved events and affected cell IDs
+PASS Restart offers a verified saved campaign
+PASS New game requests confirmation when a slot exists
+PASS Cancel replacement keeps the existing slot
+PASS Resume restores map, resources and history
+PASS Rules sandbox starts separately
+PASS Sandbox exposes only valid test events
+PASS Sandbox test grant adds 200 military power
+PASS Retreat returns a fortress to neutral and updates the active card
+PASS Retreat notice and historical peak agree
+PASS Retreat removes the fortress banner
+PASS Reacquisition restores control and preserves first reward record
+PASS Chronicle contains both recapture and loss
+PASS Sandbox never writes to the normal campaign slot
+PASS Corruption shows a recovery action and explanation
+PASS UI recovers the previous verified save and refreshes the map
+Campaign UI | headless | window 64x64 | 33/33 checks passed
+
+[Economy UI headless]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Ordinary treasury exposes no synthetic controls
+PASS Live panel shows purchasing projection and controlled fortress
+PASS Sandbox opens the economy with time profiles
+PASS Play one confirmed day through the sandbox control
+PASS Replayable weekly input populates the ledger
+PASS Re-delivery displays a refusal and does not pay
+PASS Convoy immediately updates the treasury and can only be bought once
+PASS Logistics choice updates the map quote
+PASS Rapid expansion spends power only once and never advances the day
+PASS Sandbox retreat returns the opening frontier
+PASS Reacquisition no longer credits the first fortress reward
+PASS Month simulation advances thirty days and shows fortress bonuses
+PASS Individual resource grant remains isolated
+PASS Sandbox leaves the ordinary slot byte-identical
+Economy UI | headless | 64x64 | 14/14 checks passed
+
+[Stage 04 original writer]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS separate process write | 6 cells, saved military power and operation ID
+
+[Stage 05 independent process migrates stage 04 save]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS separate process read | 6 cells, saved military power and operation ID
+
+[Stage 05 independent process reopens migrated save]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS separate process read | 6 cells, saved military power and operation ID
+PASS archived original v2 and migrated v3 exact historical data
+
+[Native walkthrough]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+BUILDING RECORDING READY
+PASS six illustrated cards open from inspector
+PASS panel fits viewport
+BUILDING PHASE 01-capital
+PASS double click posts only one building
+PASS upgrade from own card
+BUILDING PHASE 02-palace-upgrade
+PASS Atameken farm upgraded with palace prerequisite
+BUILDING PHASE 03-developed
+PASS lost city displays preserved disabled building
+BUILDING PHASE 04-suspended
+PASS recaptured city reactivates the same level
+BUILDING PHASE 05-restored
+Construction UI | (1366, 768) | 7/7 checks passed
+
+[Original geographic anchoring]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+VIS-001 after | 11 settlements | 997 samples | max drift 0.0001 screen px
+
+[Nine strategies]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SIM base: 26 days
+SIM rush: 26 days
+SIM barracks: 25 days
+SIM economy: 26 days
+SIM defense: 26 days
+SIM balanced: 25 days
+SIM recapture: 27 days
+SIM hoard: 0 days
+SIM pause: 0 days
+Construction simulations | 9 strategies | 0 invariant violations
+
+[Construction X11 1366x768]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS six illustrated cards open from inspector
+PASS panel fits viewport
+PASS capture 01-capital
+PASS double click posts only one building
+PASS upgrade from own card
+PASS capture 02-palace-upgrade
+PASS Atameken farm upgraded with palace prerequisite
+PASS capture 03-developed
+PASS lost city displays preserved disabled building
+PASS capture 04-suspended
+PASS recaptured city reactivates the same level
+PASS capture 05-restored
+Construction UI | (1366, 768) | 12/12 checks passed
+
+[Atlas X11 1366x768]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlement sprites available
+PASS 5 starting cells available
+PASS Initial selection is Pavlodar
+PASS 41 regional road segments load
+PASS Three Bayanaul lake reference anchors load
+PASS Startup progress shows five cells
+PASS Four synthetic resource values load
+PASS Starts neutral: atameken
+PASS Starts neutral: aksu
+PASS Capital is controlled at start
+PASS Grid starts hidden
+PASS Capital and Atameken art do not overlap in overview
+PASS Unmoved anchor for kz_pvl_pavlodar in overview
+PASS Select true anchor for kz_pvl_pavlodar in overview
+PASS Select artwork for kz_pvl_pavlodar in overview
+PASS Unmoved anchor for kz_pvl_atameken in overview
+PASS Select true anchor for kz_pvl_atameken in overview
+PASS Select artwork for kz_pvl_atameken in overview
+PASS Baked landscape loads visible tiles
+PASS Ground and relief are separate layers
+PASS Neighbouring label has no claimable cell: Северо-Казахстанская область
+PASS Neighbouring label has no claimable cell: Россия
+PASS Neighbouring label has no claimable cell: Акмолинская область
+PASS Neighbouring label has no claimable cell: Карагандинская область
+PASS Navigation button has distinct interaction states
+PERF scene request through first rendered frame: 1716.5 ms
+PASS All 11 settlement captions fit the overview
+PASS Fortress card fits the viewport
+PASS Map view fits the viewport
+PASS Capture size verified: 01-overview-5-1366x768.jpg
+PASS Saved 01-overview-5-1366x768.jpg
+PASS Click on original anchor selects Sharbakty
+PASS Fortress card shows original coordinates
+PASS Fortress card displays illustration
+PASS Fortress card collapses
+PASS Selecting fortress restores card
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid can be shown
+PASS Grid can be hidden
+PASS Layer controls open
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Road toggle hides roads and crossings
+PASS Road toggle restores roads
+PASS Demonstration order can be shown
+PASS Reduced motion reaches animation and camera
+PASS Settlement toggle hides markers and captions
+PASS Settlement toggle restores markers
+PASS Capital button restores Pavlodar
+PASS Capital button focuses the map
+PASS Capital and Atameken art do not overlap in close-up
+PASS Unmoved anchor for kz_pvl_pavlodar in close-up
+PASS Select true anchor for kz_pvl_pavlodar in close-up
+PASS Select artwork for kz_pvl_pavlodar in close-up
+PASS Unmoved anchor for kz_pvl_atameken in close-up
+PASS Select true anchor for kz_pvl_atameken in close-up
+PASS Select artwork for kz_pvl_atameken in close-up
+PASS Fortress artwork grows on zoom
+PASS Close-up culls distant tiles
+PASS Close-up enables lightweight river motion
+PASS Reduced motion disables the river animation
+PASS Atameken, Aksu and Ekibastuz have distinct portraits
+PASS Capture size verified: 02-pavlodar-1366x768.jpg
+PASS Saved 02-pavlodar-1366x768.jpg
+PASS Fortress focus selects its cell: atameken
+PASS Original anchor is the camera target: atameken
+PASS Capture size verified: 03-atameken-1366x768.jpg
+PASS Saved 03-atameken-1366x768.jpg
+PASS Fortress focus selects its cell: aksu
+PASS Original anchor is the camera target: aksu
+PASS Capture size verified: 04-aksu-1366x768.jpg
+PASS Saved 04-aksu-1366x768.jpg
+PASS Fortress focus selects its cell: bayanaul
+PASS Original anchor is the camera target: bayanaul
+PASS Capture size verified: 05-bayanaul-1366x768.jpg
+PASS Saved 05-bayanaul-1366x768.jpg
+PASS Home resets the extent
+PASS Land click selects a specific cell
+PASS Demo snapshot updates progress: 40
+PASS Acquisition starts a timed transition: 40
+PASS Capture size verified: 06-state-40-1366x768.jpg
+PASS Saved 06-state-40-1366x768.jpg
+PASS Demo snapshot updates progress: 80
+PASS Acquisition starts a timed transition: 80
+PASS Capture size verified: 06-state-80-1366x768.jpg
+PASS Saved 06-state-80-1366x768.jpg
+PASS Demo snapshot updates progress: 160
+PASS Acquisition starts a timed transition: 160
+PASS Capture size verified: 06-state-160-1366x768.jpg
+PASS Saved 06-state-160-1366x768.jpg
+PASS Banner test uses an acquisition at the last snapshot
+PASS New fortress banner starts hidden
+PASS Fortress banner fades in during acquisition
+PASS After acquisition, cells remain highlighted and the fortress is controlled
+PASS Complete snapshot owns all eleven settlements
+PASS Retreat removes land via a timed transition
+PASS Retreat feedback appears in the UI
+PASS Retreat initially preserves the departing banner
+PASS Capture size verified: 07-retreat-160-to-80-1366x768.jpg
+PASS Saved 07-retreat-160-to-80-1366x768.jpg
+PERF steady overview, 48 rendered frames: mean 82.63 ms / 12.1 FPS, median 85.20 ms, p95 111.14 ms
+PASS Lost fortress returns to neutral and receives no acquisition highlight
+Godot visual atlas | X11 | window 1366x768 | 104/104 checks passed
+
+[Campaign X11 1366x768]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Ordinary game opens a campaign menu
+PASS Opening the menu creates no slot
+PASS Normal game exposes neither snapshots nor test events
+PASS Start a real campaign from the menu
+PASS Founding save and progress agree
+PASS Area and historical record are visible
+PASS Preview lists the next fortress and price
+PASS The same plan highlights cells on the map
+PASS Campaign overlay preserves overview settlement labels
+PASS Shows neighboring cells count
+PASS Fits viewport: PanelContainer
+PASS Fits viewport: Button
+PASS Fits viewport: Button
+PASS Fits viewport: Label
+PASS Fits viewport: OptionButton
+PASS Fits viewport: Label
+PASS Native capture 01-start-and-preview-1366x768.jpg
+PASS Atameken opens in a neutral state
+PASS Rapid clicks commit exactly one acquisition
+PASS Fortress card and illustrated notice update with ownership
+PASS Animation locks commands and hides the next plan
+PASS Native capture 02-atameken-captured-1366x768.jpg
+PASS Atameken banner finishes the takeover
+PASS Quantity selector previews a route of three cells including Aksu
+PASS Group acquisition updates the selected Aksu card
+PASS Native capture 03-group-and-aksu-1366x768.jpg
+PASS Journal presents the saved events and affected cell IDs
+PASS Native capture 04-journal-1366x768.jpg
+PASS Restart offers a verified saved campaign
+PASS New game requests confirmation when a slot exists
+PASS Cancel replacement keeps the existing slot
+PASS Resume restores map, resources and history
+PASS Rules sandbox starts separately
+PASS Sandbox exposes only valid test events
+PASS Sandbox test grant adds 200 military power
+PASS Retreat returns a fortress to neutral and updates the active card
+PASS Retreat notice and historical peak agree
+PASS Native capture 05-fortress-lost-1366x768.jpg
+PASS Retreat removes the fortress banner
+PASS Reacquisition restores control and preserves first reward record
+PASS Native capture 06-fortress-reclaimed-1366x768.jpg
+PASS Chronicle contains both recapture and loss
+PASS Native capture 07-sandbox-journal-1366x768.jpg
+PASS Sandbox never writes to the normal campaign slot
+PASS Corruption shows a recovery action and explanation
+PASS Native capture 08-recovery-menu-1366x768.jpg
+PASS UI recovers the previous verified save and refreshes the map
+Campaign UI | X11 | window 1366x768 | 47/47 checks passed
+
+[Economy X11 1366x768]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Ordinary treasury exposes no synthetic controls
+PASS Live panel shows purchasing projection and controlled fortress
+PASS Live panel fits window
+PASS Captured 01-live-treasury
+PASS Sandbox opens the economy with time profiles
+PASS Sandbox panel fits window
+PASS Play one confirmed day through the sandbox control
+PASS Replayable weekly input populates the ledger
+PASS Re-delivery displays a refusal and does not pay
+PASS Convoy immediately updates the treasury and can only be bought once
+PASS Logistics choice updates the map quote
+PASS Captured 02-sandbox-history
+PASS Rapid expansion spends power only once and never advances the day
+PASS Captured 03-discounted-capture
+PASS Sandbox retreat returns the opening frontier
+PASS Reacquisition no longer credits the first fortress reward
+PASS Month simulation advances thirty days and shows fortress bonuses
+PASS Individual resource grant remains isolated
+PASS Captured 04-month-and-fortresses
+PASS Sandbox leaves the ordinary slot byte-identical
+Economy UI | X11 | 1366x768 | 20/20 checks passed
+
+[Construction X11 1920x1080]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS six illustrated cards open from inspector
+PASS panel fits viewport
+PASS capture 01-capital
+PASS double click posts only one building
+PASS upgrade from own card
+PASS capture 02-palace-upgrade
+PASS Atameken farm upgraded with palace prerequisite
+PASS capture 03-developed
+PASS lost city displays preserved disabled building
+PASS capture 04-suspended
+PASS recaptured city reactivates the same level
+PASS capture 05-restored
+Construction UI | (1920, 1080) | 12/12 checks passed
+
+[Atlas X11 1920x1080]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlement sprites available
+PASS 5 starting cells available
+PASS Initial selection is Pavlodar
+PASS 41 regional road segments load
+PASS Three Bayanaul lake reference anchors load
+PASS Startup progress shows five cells
+PASS Four synthetic resource values load
+PASS Starts neutral: atameken
+PASS Starts neutral: aksu
+PASS Capital is controlled at start
+PASS Grid starts hidden
+PASS Capital and Atameken art do not overlap in overview
+PASS Unmoved anchor for kz_pvl_pavlodar in overview
+PASS Select true anchor for kz_pvl_pavlodar in overview
+PASS Select artwork for kz_pvl_pavlodar in overview
+PASS Unmoved anchor for kz_pvl_atameken in overview
+PASS Select true anchor for kz_pvl_atameken in overview
+PASS Select artwork for kz_pvl_atameken in overview
+PASS Baked landscape loads visible tiles
+PASS Ground and relief are separate layers
+PASS Neighbouring label has no claimable cell: Северо-Казахстанская область
+PASS Neighbouring label has no claimable cell: Россия
+PASS Neighbouring label has no claimable cell: Акмолинская область
+PASS Neighbouring label has no claimable cell: Карагандинская область
+PASS Navigation button has distinct interaction states
+PERF scene request through first rendered frame: 2612.4 ms
+PASS All 11 settlement captions fit the overview
+PASS Fortress card fits the viewport
+PASS Map view fits the viewport
+PASS Capture size verified: 01-overview-5-1920x1080.jpg
+PASS Saved 01-overview-5-1920x1080.jpg
+PASS Click on original anchor selects Sharbakty
+PASS Fortress card shows original coordinates
+PASS Fortress card displays illustration
+PASS Fortress card collapses
+PASS Selecting fortress restores card
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid can be shown
+PASS Grid can be hidden
+PASS Layer controls open
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Road toggle hides roads and crossings
+PASS Road toggle restores roads
+PASS Demonstration order can be shown
+PASS Reduced motion reaches animation and camera
+PASS Settlement toggle hides markers and captions
+PASS Settlement toggle restores markers
+PASS Capital button restores Pavlodar
+PASS Capital button focuses the map
+PASS Capital and Atameken art do not overlap in close-up
+PASS Unmoved anchor for kz_pvl_pavlodar in close-up
+PASS Select true anchor for kz_pvl_pavlodar in close-up
+PASS Select artwork for kz_pvl_pavlodar in close-up
+PASS Unmoved anchor for kz_pvl_atameken in close-up
+PASS Select true anchor for kz_pvl_atameken in close-up
+PASS Select artwork for kz_pvl_atameken in close-up
+PASS Fortress artwork grows on zoom
+PASS Close-up culls distant tiles
+PASS Close-up enables lightweight river motion
+PASS Reduced motion disables the river animation
+PASS Atameken, Aksu and Ekibastuz have distinct portraits
+PASS Capture size verified: 02-pavlodar-1920x1080.jpg
+PASS Saved 02-pavlodar-1920x1080.jpg
+PASS Fortress focus selects its cell: atameken
+PASS Original anchor is the camera target: atameken
+PASS Capture size verified: 03-atameken-1920x1080.jpg
+PASS Saved 03-atameken-1920x1080.jpg
+PASS Fortress focus selects its cell: aksu
+PASS Original anchor is the camera target: aksu
+PASS Capture size verified: 04-aksu-1920x1080.jpg
+PASS Saved 04-aksu-1920x1080.jpg
+PASS Fortress focus selects its cell: bayanaul
+PASS Original anchor is the camera target: bayanaul
+PASS Capture size verified: 05-bayanaul-1920x1080.jpg
+PASS Saved 05-bayanaul-1920x1080.jpg
+PASS Home resets the extent
+PASS Land click selects a specific cell
+PASS Demo snapshot updates progress: 40
+PASS Acquisition starts a timed transition: 40
+PASS Capture size verified: 06-state-40-1920x1080.jpg
+PASS Saved 06-state-40-1920x1080.jpg
+PASS Demo snapshot updates progress: 80
+PASS Acquisition starts a timed transition: 80
+PASS Capture size verified: 06-state-80-1920x1080.jpg
+PASS Saved 06-state-80-1920x1080.jpg
+PASS Demo snapshot updates progress: 160
+PASS Acquisition starts a timed transition: 160
+PASS Capture size verified: 06-state-160-1920x1080.jpg
+PASS Saved 06-state-160-1920x1080.jpg
+PASS Banner test uses an acquisition at the last snapshot
+PASS New fortress banner starts hidden
+PASS Fortress banner fades in during acquisition
+PASS After acquisition, cells remain highlighted and the fortress is controlled
+PASS Complete snapshot owns all eleven settlements
+PASS Retreat removes land via a timed transition
+PASS Retreat feedback appears in the UI
+PASS Retreat initially preserves the departing banner
+PASS Capture size verified: 07-retreat-160-to-80-1920x1080.jpg
+PASS Saved 07-retreat-160-to-80-1920x1080.jpg
+PERF steady overview, 48 rendered frames: mean 198.44 ms / 5.0 FPS, median 196.02 ms, p95 276.89 ms
+PASS Lost fortress returns to neutral and receives no acquisition highlight
+Godot visual atlas | X11 | window 1920x1080 | 104/104 checks passed
+
+[Campaign X11 1920x1080]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Ordinary game opens a campaign menu
+PASS Opening the menu creates no slot
+PASS Normal game exposes neither snapshots nor test events
+PASS Start a real campaign from the menu
+PASS Founding save and progress agree
+PASS Area and historical record are visible
+PASS Preview lists the next fortress and price
+PASS The same plan highlights cells on the map
+PASS Campaign overlay preserves overview settlement labels
+PASS Shows neighboring cells count
+PASS Fits viewport: PanelContainer
+PASS Fits viewport: Button
+PASS Fits viewport: Button
+PASS Fits viewport: Label
+PASS Fits viewport: OptionButton
+PASS Fits viewport: Label
+PASS Native capture 01-start-and-preview-1920x1080.jpg
+PASS Atameken opens in a neutral state
+PASS Rapid clicks commit exactly one acquisition
+PASS Fortress card and illustrated notice update with ownership
+PASS Animation locks commands and hides the next plan
+PASS Native capture 02-atameken-captured-1920x1080.jpg
+PASS Atameken banner finishes the takeover
+PASS Quantity selector previews a route of three cells including Aksu
+PASS Group acquisition updates the selected Aksu card
+PASS Native capture 03-group-and-aksu-1920x1080.jpg
+PASS Journal presents the saved events and affected cell IDs
+PASS Native capture 04-journal-1920x1080.jpg
+PASS Restart offers a verified saved campaign
+PASS New game requests confirmation when a slot exists
+PASS Cancel replacement keeps the existing slot
+PASS Resume restores map, resources and history
+PASS Rules sandbox starts separately
+PASS Sandbox exposes only valid test events
+PASS Sandbox test grant adds 200 military power
+PASS Retreat returns a fortress to neutral and updates the active card
+PASS Retreat notice and historical peak agree
+PASS Native capture 05-fortress-lost-1920x1080.jpg
+PASS Retreat removes the fortress banner
+PASS Reacquisition restores control and preserves first reward record
+PASS Native capture 06-fortress-reclaimed-1920x1080.jpg
+PASS Chronicle contains both recapture and loss
+PASS Native capture 07-sandbox-journal-1920x1080.jpg
+PASS Sandbox never writes to the normal campaign slot
+PASS Corruption shows a recovery action and explanation
+PASS Native capture 08-recovery-menu-1920x1080.jpg
+PASS UI recovers the previous verified save and refreshes the map
+Campaign UI | X11 | window 1920x1080 | 47/47 checks passed
+
+[Economy X11 1920x1080]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Ordinary treasury exposes no synthetic controls
+PASS Live panel shows purchasing projection and controlled fortress
+PASS Live panel fits window
+PASS Captured 01-live-treasury
+PASS Sandbox opens the economy with time profiles
+PASS Sandbox panel fits window
+PASS Play one confirmed day through the sandbox control
+PASS Replayable weekly input populates the ledger
+PASS Re-delivery displays a refusal and does not pay
+PASS Convoy immediately updates the treasury and can only be bought once
+PASS Logistics choice updates the map quote
+PASS Captured 02-sandbox-history
+PASS Rapid expansion spends power only once and never advances the day
+PASS Captured 03-discounted-capture
+PASS Sandbox retreat returns the opening frontier
+PASS Reacquisition no longer credits the first fortress reward
+PASS Month simulation advances thirty days and shows fortress bonuses
+PASS Individual resource grant remains isolated
+PASS Captured 04-month-and-fortresses
+PASS Sandbox leaves the ordinary slot byte-identical
+Economy UI | X11 | 1920x1080 | 20/20 checks passed
+
+[Video stream]
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1366,
+      "height": 768,
+      "nb_frames": "367"
+    }
+  ],
+  "format": {
+    "duration": "23.000000"
+  }
+}

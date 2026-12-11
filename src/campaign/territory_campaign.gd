@@ -13,6 +13,7 @@ const INITIAL_RESOURCES := {"gold": 460, "provisions": 780, "power": 310, "logis
 
 var world: WorldDefinition
 var economy := EconomyEngine.new()
+var construction := ConstructionEngine.new()
 var _priority: Array[String] = []
 var _protected: Dictionary = {}
 var _areas: Dictionary = {}
@@ -20,6 +21,7 @@ var _areas: Dictionary = {}
 
 func configure(map: WorldDefinition) -> void:
 	world = map
+	construction.configure(map)
 	var capital: Vector2 = world.cities_by_id[CAPITAL]["position"]
 	for id: String in world.start_ids:
 		_protected[id] = true
@@ -112,7 +114,7 @@ func capture_plan(state: Dictionary, quantity: int, use_logistics := false) -> D
 		available = frontier(owned)
 	var price := {"power": cells.size() * int(state["settings"]["capture_power_cost"]), "logistics": 0}
 	if state.has("economy"):
-		price = economy.quote(state, cells.size(), use_logistics)
+		price = economy.quote(state, cells.size(), use_logistics, construction.effects(state))
 	var missing := economy.affordable(state["resources"], {"power": -price["power"], "logistics": -price["logistics"]})
 	var error := ""
 	if cells.is_empty():
@@ -127,7 +129,9 @@ func capture_plan(state: Dictionary, quantity: int, use_logistics := false) -> D
 func retreat_plan(state: Dictionary, quantity: int) -> Array[String]:
 	var owned := holdings_set(state)
 	var cells: Array[String] = []
-	for step in range(clampi(quantity, 0, MAX_BATCH)):
+	var defense: int = construction.effects(state).get("defense", 0)
+	var losses := maxi(1, quantity - defense) if quantity > 0 else 0
+	for step in range(clampi(losses, 0, MAX_BATCH)):
 		var id := _retreat_candidate(owned)
 		if id.is_empty():
 			break
@@ -196,7 +200,7 @@ func _apply_v2(state: Dictionary, supplied: Dictionary) -> Dictionary:
 			if not state["fortress_records"].has(id):
 				first_fortresses.append(id)
 		command.merge({"cells": selected.duplicate(), "quantity": quantity, "use_logistics": logistics})
-		var price := economy.quote(state, selected.size(), logistics)
+		var price := economy.quote(state, selected.size(), logistics, construction.effects(state))
 		var missing := economy.affordable(state["resources"], {"power": -price["power"], "logistics": -price["logistics"]})
 		if not missing.is_empty():
 			return _error("funds", "Не хватает: " + EconomyRules.describe(missing, false))
@@ -206,16 +210,27 @@ func _apply_v2(state: Dictionary, supplied: Dictionary) -> Dictionary:
 	elif kind == "retreat":
 		command["quantity"] = int(supplied.get("quantity", 1))
 		result = _apply_command(state, command)
+	elif kind == "construction" and state.has("construction"):
+		for key in ["city", "building", "target_level", "revision"]:
+			command[key] = supplied.get(key)
+		result = construction.apply(state, command, economy)
+		if result["ok"]:
+			command["target_level"] = int(command["target_level"])
+			command["revision"] = int(command["revision"])
 	else:
 		match kind:
 			"development":
 				for key in ["synthetic", "day", "status", "nutrition", "strength_pct", "cardio", "confirmed"]:
 					command[key] = supplied.get(key)
+				if version >= ConstructionEngine.ECONOMY_VERSION and supplied.has("nutrition_confirmed"):
+					command["nutrition_confirmed"] = supplied["nutrition_confirmed"]
 			"test_supply":
 				command["resource"] = supplied.get("resource", "power")
 			"change_economy":
 				command["next_version"] = supplied.get("next_version")
-		result = economy.apply_operation(state, command, _fortresses(state["holdings"]))
+				if command["next_version"] not in [2, 3]:
+					return _error("version", "Профиль строительства активируется при миграции.")
+		result = economy.apply_operation(state, command, _fortresses(state["holdings"]), construction.effects(state))
 	if result["ok"]:
 		for key in ["day", "strength_pct", "next_version"]:
 			if command.has(key):
@@ -359,7 +374,8 @@ func validate(state: Dictionary, allow_sandbox := false) -> bool:
 	var history: Array = state["history"]
 	if state.get("format_version") == 1 and state.get("rules_version") == 1:
 		return _replay_legacy(state, history, allow_sandbox) == state
-	if state.get("format_version") != 2 or state.get("rules_version") != 2:
+	var format: Variant = state.get("format_version")
+	if format not in [2, 3] or state.get("rules_version") != format:
 		return false
 	var data: Variant = state.get("economy")
 	if not data is Dictionary or not data.get("commands") is Array \
@@ -369,12 +385,28 @@ func validate(state: Dictionary, allow_sandbox := false) -> bool:
 	if legacy.is_empty() or economy.registry.get_version(EconomyRules.DEFAULT_VERSION).is_empty():
 		return false
 	var reconstructed := upgrade_economy(legacy)
-	for row: Variant in data["commands"]:
+	var boundary := -1
+	if format == 3:
+		var buildings: Variant = state.get("construction")
+		if catalog_unavailable() or not buildings is Dictionary \
+				or not bounded_integer(buildings.get("start_revision"), 0, data["commands"].size()):
+			return false
+		boundary = int(buildings["start_revision"])
+	for index in data["commands"].size():
+		if index == boundary:
+			construction.activate(reconstructed)
+		var row: Variant = data["commands"][index]
 		if not row is Dictionary or not _validate_command(reconstructed, row).is_empty():
 			return false
 		if not _apply_v2(reconstructed, row)["ok"]:
 			return false
+	if boundary == data["commands"].size():
+		construction.activate(reconstructed)
 	return reconstructed == state
+
+
+func catalog_unavailable() -> bool:
+	return construction.catalog.is_empty() or economy.registry.get_version(ConstructionEngine.ECONOMY_VERSION).is_empty()
 
 
 func _replay_legacy(state: Dictionary, history: Array, allow_sandbox: bool) -> Dictionary:

@@ -38,14 +38,16 @@ func upgrade(legacy: Dictionary, opening: Dictionary, legacy_supply: int) -> Dic
 	return state
 
 
-func quote(state: Dictionary, cells: int, use_logistics: bool) -> Dictionary:
+func quote(state: Dictionary, cells: int, use_logistics: bool, effects := {}) -> Dictionary:
 	var config := registry.get_version(state["economy"]["active_version"])
 	var policy: Dictionary = config["capture"]
 	var unit: int = policy["power"]
 	var per_cell: int = policy["logistics_per_cell"]
-	var discount: int = mini(int(policy["discount"]), unit - 1)
+	var limit := mini(unit - 1, int(effects.get("discount_cap", unit - 1)))
+	var standing := mini(limit, int(effects.get("discount", 0)))
+	var discount := mini(int(policy["discount"]), limit - standing)
 	var discounted := mini(cells, int(state["resources"]["logistics"]) / per_cell) if use_logistics else 0
-	return {"power": cells * unit - discounted * discount, "logistics": discounted * per_cell}
+	return {"power": cells * (unit - standing) - discounted * discount, "logistics": discounted * per_cell}
 
 
 func affordable(resources: Dictionary, delta: Dictionary) -> Dictionary:
@@ -68,23 +70,24 @@ func settle_capture(state: Dictionary, command: Dictionary, price: Dictionary, f
 		_transact(state, command, "fortress_first", id, data["first"])
 
 
-func apply_operation(state: Dictionary, command: Dictionary, owned_fortresses: Array[String]) -> Dictionary:
+func apply_operation(state: Dictionary, command: Dictionary, owned_fortresses: Array[String], effects := {}) -> Dictionary:
 	var economy: Dictionary = state["economy"]
 	var config := registry.get_version(economy["active_version"])
 	match command["kind"]:
 		"development":
-			return _day(state, command, config, owned_fortresses)
+			return _day(state, command, config, owned_fortresses, effects)
 		"convoy":
 			var week := _week(maxi(1, economy["day"]))
 			if economy["convoy_week"] == week:
 				return failure("period", "Обоз на эту игровую неделю уже снаряжён.")
-			var shortfall := affordable(state["resources"], config["convoy"])
+			var convoy := convoy_delta(config, effects)
+			var shortfall := affordable(state["resources"], convoy)
 			if not shortfall.is_empty():
 				return failure("funds", "Не хватает: " + EconomyRules.describe(shortfall, false))
-			if state["resources"]["logistics"] + int(config["convoy"]["logistics"]) > int(config["caps"]["logistics"]):
+			if state["resources"]["logistics"] + int(convoy["logistics"]) > int(config["caps"]["logistics"]):
 				return failure("limit", "Для полного груза обоза не хватает места.")
 			economy["convoy_week"] = week
-			_transact(state, command, "convoy", "Снаряжение обоза", config["convoy"])
+			_transact(state, command, "convoy", "Снаряжение обоза", convoy)
 		"test_supply":
 			if not state["settings"]["sandbox"]:
 				return failure("operation", "Тестовые начисления доступны в песочнице.")
@@ -105,7 +108,7 @@ func apply_operation(state: Dictionary, command: Dictionary, owned_fortresses: A
 	return {"ok": true, "cells": []}
 
 
-func _day(state: Dictionary, command: Dictionary, config: Dictionary, owned: Array[String]) -> Dictionary:
+func _day(state: Dictionary, command: Dictionary, config: Dictionary, owned: Array[String], effects: Dictionary) -> Dictionary:
 	var economy: Dictionary = state["economy"]
 	var status: Variant = command.get("status")
 	var nutrition: Variant = command.get("nutrition")
@@ -128,11 +131,16 @@ func _day(state: Dictionary, command: Dictionary, config: Dictionary, owned: Arr
 		economy["cardio_counted"] = false
 		economy["confirmed_week"] = false
 	_transact(state, command, "day", "%s / %s%s" % [status, nutrition, "" if confirmed else " · ожидает"], {})
-	if status == "active" and confirmed:
-		var nutrition_percent: int = config["nutrition_percent"][nutrition]
-		if nutrition_percent > 0:
-			economy["confirmed_week"] = true
-			_transact(state, command, "nutrition", nutrition, _share(config["nutrition_daily"], nutrition_percent, 0))
+	var training_active: bool = status == "active" and confirmed
+	var nutrition_ready: Variant = command.get("nutrition_confirmed", confirmed and status in ["active", "rest"]) \
+		if config.get("independent_nutrition", false) else training_active
+	if not nutrition_ready is bool:
+		return failure("input", "Не указан статус подтверждения питания.")
+	var nutrition_percent: int = config["nutrition_percent"][nutrition]
+	if nutrition_ready and nutrition_percent > 0:
+		economy["confirmed_week"] = true
+		_transact(state, command, "nutrition", nutrition, _share(config["nutrition_daily"], nutrition_percent, 0))
+	if training_active:
 		var strength := mini(int(progress), LEVEL_CAP)
 		var previous: int = economy["strength_pct"]
 		if strength > previous:
@@ -147,10 +155,26 @@ func _day(state: Dictionary, command: Dictionary, config: Dictionary, owned: Arr
 	if day % WEEK_LENGTH == 0 and economy["paid_week"] < _week(day):
 		economy["paid_week"] = _week(day)
 		_transact(state, command, "passive", "Казна недели %d" % _week(day), config["passive_weekly"])
+		var building_income := {}
+		for resource in ["gold", "provisions", "logistics"]:
+			if effects.get(resource, 0) > 0:
+				building_income[resource] = effects[resource]
+		if not building_income.is_empty():
+			_transact(state, command, "building_weekly", "Действующие здания", building_income)
 		if economy["confirmed_week"]:
 			for id in owned:
 				_transact(state, command, "fortress_weekly", id, config["fortresses"][id]["weekly"])
 	return {"ok": true, "cells": []}
+
+
+func post_construction(state: Dictionary, command: Dictionary, gold: int, detail: String) -> void:
+	_transact(state, command, "construction", detail, {"gold": -gold})
+
+
+func convoy_delta(config: Dictionary, effects: Dictionary) -> Dictionary:
+	var delta: Dictionary = config["convoy"].duplicate()
+	delta["logistics"] = int(delta["logistics"]) + int(effects.get("convoy_bonus", 0))
+	return delta
 
 
 func _share(pool: Dictionary, level: int, previous: int) -> Dictionary:

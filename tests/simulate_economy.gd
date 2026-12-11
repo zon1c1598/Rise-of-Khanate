@@ -41,7 +41,7 @@ func _run() -> void:
 
 
 func _simulate(scenario: Array) -> Dictionary:
-	var game := CampaignSession.new(_world, true)
+	var game := CampaignSession.new(_world, true, CampaignStore.PATH, true, false)
 	game.begin()
 	var start_resources: Dictionary = game.state["resources"].duplicate()
 	var milestones := {}

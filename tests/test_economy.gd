@@ -155,7 +155,7 @@ func _test_disk() -> void:
 	var old_buy := _command("capture")
 	legacy.execute(old_buy)
 	var original := FileAccess.get_file_as_string(path)
-	var migrated := CampaignSession.new(world, false, path)
+	var migrated := CampaignSession.new(world, false, path, true, false)
 	var result := migrated.resume()
 	_check(result["ok"] and migrated.state.get("format_version") == 2, "Open and migrate a version-1 save")
 	if not result["ok"]:
@@ -171,7 +171,7 @@ func _test_disk() -> void:
 	var another := _command("development")
 	another.merge(EconomyFixtures.event(1, "ideal"))
 	migrated.execute(another)
-	var reopened := CampaignSession.new(world, false, path)
+	var reopened := CampaignSession.new(world, false, path, true, false)
 	_check(reopened.resume()["ok"] and reopened.state == migrated.state, "Restart retains economic event history and balances")
 	_check(reopened.execute(another).get("code") == "duplicate", "Duplicate economic event remains blocked after restart")
 	var before := reopened.state.duplicate(true)
@@ -180,7 +180,7 @@ func _test_disk() -> void:
 	_check(reopened.state == before and reopened.store.inspect()["primary"]["state"] == before,
 		"Sandbox cannot alter ordinary memory or disk")
 	var fault_path := directory + "/fault.json"
-	var fault := CampaignSession.new(world, false, fault_path)
+	var fault := CampaignSession.new(world, false, fault_path, true, false)
 	fault.begin()
 	var durable := FileAccess.get_file_as_string(fault_path)
 	var memory := fault.state.duplicate(true)
@@ -193,14 +193,14 @@ func _test_disk() -> void:
 	old.begin()
 	var old_text := FileAccess.get_file_as_string(blocked_path)
 	DirAccess.make_dir_absolute(ProjectSettings.globalize_path("%s.v1-%s.json" % [blocked_path, old_text.sha256_text()]))
-	var blocked := CampaignSession.new(world, false, blocked_path)
+	var blocked := CampaignSession.new(world, false, blocked_path, true, false)
 	_check(not blocked.resume()["ok"] and blocked.state.is_empty() and FileAccess.get_file_as_string(blocked_path) == old_text,
 		"Archive failure aborts migration and keeps the working v1 bytes")
 
 
 func _test_long_history() -> void:
 	var path := directory + "/year.json"
-	var game := CampaignSession.new(world, false, path)
+	var game := CampaignSession.new(world, false, path, true, false)
 	var state := game.rules.upgrade_economy(game.rules.found("test-year", EconomyFixtures.date_for(1), 20, false))
 	var before := Time.get_ticks_msec()
 	for day in range(1, 366):
@@ -226,7 +226,7 @@ func _ledger_has(game: CampaignSession, kind: String, detail: String) -> bool:
 
 
 func _sandbox() -> CampaignSession:
-	var game := CampaignSession.new(world, true)
+	var game := CampaignSession.new(world, true, CampaignStore.PATH, true, false)
 	game.begin()
 	return game
 

@@ -27,7 +27,7 @@ const ENTRY_NAMES := {
 	"day": "Игровой день", "nutrition": "Синтетическое питание", "strength": "Недельный силовой план",
 	"cardio": "Кардио недели", "passive": "Пассивный доход", "convoy": "Снаряжение обоза",
 	"fortress_first": "Первый контроль", "fortress_weekly": "Действующая крепость",
-	"sandbox": "Начисление в песочнице", "version": "Версия правил",
+	"construction": "Строительство", "building_weekly": "Доход зданий", "sandbox": "Начисление в песочнице", "version": "Версия правил",
 }
 const CONDITIONS := {
 	"active": "активный день", "rest": "отдых", "illness": "болезнь", "leave": "отпуск",
@@ -188,7 +188,7 @@ func _build_sandbox(body: VBoxContainer) -> void:
 	body.add_child(grants)
 
 
-func show_data(state: Dictionary, engine: EconomyEngine, locked: bool, use_logistics: bool) -> void:
+func show_data(state: Dictionary, engine: EconomyEngine, locked: bool, use_logistics: bool, effects := {}) -> void:
 	if not visible or not state.has("economy"):
 		return
 	var economic: Dictionary = state["economy"]
@@ -212,11 +212,11 @@ func show_data(state: Dictionary, engine: EconomyEngine, locked: bool, use_logis
 	var remaining: int = world.cells.size() - state["holdings"].size()
 	var reachable := 0
 	for count in range(1, remaining + 1):
-		if engine.quote(state, count, use_logistics)["power"] > state["resources"]["power"]:
+		if engine.quote(state, count, use_logistics, effects)["power"] > state["resources"]["power"]:
 			break
 		reachable = count
 	forecast.text = "Текущей мощи хватит на %d из %d оставшихся клеток.\nСледующая: %s." % [
-		reachable, remaining, EconomyRules.describe(engine.quote(state, 1, use_logistics), false),
+		reachable, remaining, EconomyRules.describe(engine.quote(state, 1, use_logistics, effects), false),
 	] if remaining > 0 else "Павлодарская область полностью освоена."
 	discount.set_pressed_no_signal(use_logistics)
 	discount.disabled = locked
@@ -230,11 +230,12 @@ func show_data(state: Dictionary, engine: EconomyEngine, locked: bool, use_logis
 	strongholds.text = "\n\n".join(texts)
 	var week: int = maxi(0, economic["day"] - 1) / 7 + 1
 	var convoy_done: bool = economic["convoy_week"] == week
-	var shortfall := engine.affordable(state["resources"], rules["convoy"])
-	var no_room: bool = state["resources"]["logistics"] + int(rules["convoy"]["logistics"]) > int(rules["caps"]["logistics"])
+	var convoy := engine.convoy_delta(rules, effects)
+	var shortfall := engine.affordable(state["resources"], convoy)
+	var no_room: bool = state["resources"]["logistics"] + int(convoy["logistics"]) > int(rules["caps"]["logistics"])
 	convoy_button.disabled = locked or convoy_done or not shortfall.is_empty() or no_room
 	convoy_button.text = "Обоз уже снаряжён" if convoy_done else "Снарядить обоз"
-	convoy_button.tooltip_text = EconomyRules.describe(rules["convoy"])
+	convoy_button.tooltip_text = EconomyRules.describe(convoy)
 	if not shortfall.is_empty():
 		convoy_button.tooltip_text += "\nНе хватает: " + EconomyRules.describe(shortfall, false)
 	elif no_room:

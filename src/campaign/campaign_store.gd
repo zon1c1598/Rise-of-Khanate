@@ -19,9 +19,9 @@ func inspect() -> Dictionary:
 
 
 func archive_legacy(source: Dictionary) -> bool:
-	if not source["ok"] or source["state"]["format_version"] != 1:
+	if not source["ok"] or source["state"]["format_version"] not in [1, 2]:
 		return false
-	var destination := "%s.v1-%s.json" % [path, source["token"]]
+	var destination := "%s.v%d-%s.json" % [path, source["state"]["format_version"], source["token"]]
 	if FileAccess.file_exists(destination):
 		return _file_token(destination) == source["token"]
 	var temporary := destination + "." + Crypto.new().generate_random_bytes(8).hex_encode() + ".tmp"

@@ -16,6 +16,12 @@ signal menu_action(action: StringName)
 signal economy_opened
 signal economy_intent(action: String, payload: Dictionary)
 
+signal construction_opened
+
+var construction_panel: ConstructionPanel
+var construction_button: Button
+var _development_state: Dictionary = {}
+
 const STYLES := preload("res://src/ui/visual_style.gd")
 const PORTRAITS := {
 	"capital": preload("res://assets/stage02/portraits/capital.webp"),
@@ -118,6 +124,7 @@ func configure(data: WorldDefinition, presentation: CampaignVisual, sandbox: boo
 	else:
 		_build_journal()
 		_build_economy(sandbox)
+		_build_construction()
 	_build_campaign_menu()
 
 
@@ -127,6 +134,7 @@ func show_error() -> void:
 
 func show_selection(city: Dictionary, cell: Dictionary, expansion_step: int) -> void:
 	last_city = city
+	_refresh_construction_button()
 	last_cell = cell
 	last_step = expansion_step
 	_update_card()
@@ -295,6 +303,11 @@ func _build_inspector() -> void:
 	focus_button = _button("Приблизить на карте", "Показать выбранную точку крупным планом", 37)
 	focus_button.pressed.connect(func() -> void: selection_focus_requested.emit())
 	column.add_child(focus_button)
+	if not campaign is CampaignPreview:
+		construction_button = _button("Развитие крепости", "Управление постройками", 34)
+		construction_button.pressed.connect(func() -> void: construction_opened.emit())
+		column.add_child(construction_button)
+		construction_button.hide()
 
 
 func _build_progress() -> void:
@@ -726,6 +739,8 @@ func reset_journal() -> void:
 func _open_journal() -> void:
 	journal_panel.visible = not journal_panel.visible
 	if journal_panel.visible:
+		if construction_panel != null:
+			construction_panel.hide()
 		if economy_panel != null:
 			economy_panel.hide()
 		notice_panel.hide()
@@ -829,6 +844,7 @@ func show_campaign_menu(can_resume: bool, can_recover: bool, active: bool, messa
 		journal_panel.hide()
 	if economy_panel != null:
 		economy_panel.hide()
+		construction_panel.hide()
 	menu_status.text = message
 	resume_button.visible = in_live and can_resume and not confirming
 	new_button.visible = in_live
@@ -848,6 +864,41 @@ func _build_economy(sandbox: bool) -> void:
 func _toggle_economy() -> void:
 	economy_panel.visible = not economy_panel.visible
 	if economy_panel.visible:
+		construction_panel.hide()
 		journal_panel.hide()
 		notice_panel.hide()
 		economy_opened.emit()
+
+func _build_construction() -> void:
+	construction_panel = ConstructionPanel.new()
+	_mount(construction_panel, Rect2(0.5, 0.5, 0, 0), Rect2(-533, -300, 1066, 600))
+	construction_panel.configure()
+
+
+func open_construction(city: Dictionary) -> void:
+	journal_panel.hide()
+	economy_panel.hide()
+	construction_panel.city_id = city["id"]
+	construction_panel.portrait.texture = PORTRAITS.get(STYLES.castle_kind(city), PORTRAITS["outpost"])
+	construction_panel.status.text = ""
+	construction_panel.show()
+
+
+func update_construction(state: Dictionary, engine: ConstructionEngine, economy: EconomyEngine, locked: bool) -> void:
+	_development_state = state
+	_refresh_construction_button()
+	if construction_panel.visible and state.has("construction"):
+		var config := economy.registry.get_version(state["economy"]["active_version"])
+		var specialty: String = config["fortresses"][construction_panel.city_id]["specialty"]
+		construction_panel.display(state, engine, specialty, locked)
+
+
+func _refresh_construction_button() -> void:
+	if construction_button == null:
+		return
+	var owned := not last_city.is_empty() and campaign.controls(last_city["cell_id"])
+	var saved := false
+	for building: Dictionary in _development_state.get("construction", {}).get("buildings", {}).values():
+		saved = saved or building["city"] == last_city.get("id")
+	construction_button.visible = _development_state.has("construction") and (owned or saved)
+	construction_button.text = "Развитие крепости" if owned else "Постройки крепости"

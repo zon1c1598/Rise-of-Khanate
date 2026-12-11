@@ -7,7 +7,7 @@
 В PowerShell из каталога, где будут храниться проекты:
 
 ```powershell
-git clone --branch codex/stage-04-economy https://github.com/zon1c1598/Rise-of-Khanate.git
+git clone --branch codex/stage-05-construction https://github.com/zon1c1598/Rise-of-Khanate.git
 Set-Location Rise-of-Khanate
 git status --short --branch
 git rev-parse --short HEAD
@@ -37,6 +37,7 @@ $GodotExe = 'C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe'
 & $GodotExe --headless --path . --script res://tests/test_territory.gd
 & $GodotExe --headless --path . --script res://tests/test_campaign_ui.gd
 & $GodotExe --headless --path . --script res://tests/test_economy.gd
+& $GodotExe --headless --path . --script res://tests/test_construction.gd
 ```
 
-Python 3.12 с `tools/geo/requirements.txt` нужен для переподготовки геоданных и их тестов. Для повторной подготовки художественных слоёв дополнительно установите `numpy` и `Pillow`, затем выполните `python tools/art/prepare_polish.py` и `python tools/art/bake_polish_map.py`. Готовые игровые файлы и снимок карты уже входят в клон. Если позднее понадобится экспорт, включите `data/world/*.json`, `data/territory/*.json` `data/visual/*.json` и `data/economy/*.json` в фильтр файлов ресурсов профиля экспорта. [Источники и генерация](../data/geo/source/README.md)
+Python 3.12 с `tools/geo/requirements.txt` нужен для переподготовки геоданных и их тестов. Для повторной подготовки художественных слоёв дополнительно установите `numpy` и `Pillow`, затем выполните `python tools/art/prepare_polish.py` и `python tools/art/bake_polish_map.py`. Готовые игровые файлы и снимок карты уже входят в клон. Если позднее понадобится экспорт, включите `data/world/*.json`, `data/territory/*.json` `data/visual/*.json` и `data/economy/*.json`, `data/construction/*.json` в фильтр файлов ресурсов профиля экспорта. [Источники и генерация](../data/geo/source/README.md)

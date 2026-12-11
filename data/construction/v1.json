@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "ranks": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+  ],
+  "capital": "kz_pvl_pavlodar",
+  "caps": {
+    "discount": 6,
+    "gold": 60,
+    "provisions": 110,
+    "logistics": 25,
+    "defense": 2,
+    "convoy_bonus": 5
+  },
+  "specialties": {
+    "kz_pvl_aksu": {
+      "discount": 1
+    }
+  },
+  "buildings": {
+    "palace": {
+      "name": "Дворец хана",
+      "label": "Государство",
+      "rank": 5,
+      "gold": [
+        500,
+        650,
+        820,
+        1050,
+        1400
+      ],
+      "effect": "palace",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "farm": {
+      "name": "Ферма",
+      "label": "Провизия за неделю",
+      "rank": 1,
+      "gold": [
+        150,
+        230,
+        330,
+        460,
+        620
+      ],
+      "effect": "provisions",
+      "levels": [
+        12,
+        22,
+        35,
+        50,
+        68
+      ]
+    },
+    "barracks": {
+      "name": "Казарма",
+      "label": "Скидка мощи на клетку",
+      "rank": 2,
+      "gold": [
+        300,
+        410,
+        560,
+        750,
+        990
+      ],
+      "effect": "discount",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "market": {
+      "name": "Рынок",
+      "label": "Золото за неделю",
+      "rank": 2,
+      "gold": [
+        250,
+        340,
+        450,
+        600,
+        790
+      ],
+      "effect": "gold",
+      "levels": [
+        8,
+        14,
+        20,
+        28,
+        38
+      ]
+    },
+    "walls": {
+      "name": "Крепостные стены",
+      "label": "Защита от потери клеток",
+      "rank": 1,
+      "gold": [
+        400,
+        500,
+        660,
+        860,
+        1100
+      ],
+      "effect": "defense",
+      "levels": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "stable": {
+      "name": "Конюшня",
+      "label": "Логистика за неделю и к обозу",
+      "rank": 2,
+      "gold": [
+        200,
+        280,
+        390,
+        540,
+        730
+      ],
+      "effect": "logistics",
+      "levels": [
+        3,
+        5,
+        8,
+        11,
+        15
+      ]
+    }
+  }
+}

@@ -68,6 +68,8 @@ func _ready() -> void:
 	hud.quantity_changed.connect(_set_quantity)
 	hud.expansion_requested.connect(_expand)
 	hud.economy_opened.connect(_refresh_campaign)
+	hud.construction_opened.connect(_open_construction)
+	hud.construction_panel.purchase.connect(_purchase_building)
 	hud.economy_intent.connect(_on_economy_intent)
 	hud.supply_requested.connect(_test_event.bind("test_supply", "Пополнение в тестовой песочнице"))
 	hud.retreat_requested.connect(_test_event.bind("retreat", "Учебное отступление в песочнице"))
@@ -90,8 +92,35 @@ func _refresh_campaign() -> void:
 	expansion_plan = {} if state.is_empty() else session.rules.capture_plan(state, _quantity, _use_logistics)
 	var area := 0.0 if state.is_empty() else session.rules.area_km2(state["holdings"])
 	hud.refresh_live(state, expansion_plan, area, _input_locked, mode == Mode.SANDBOX)
-	hud.economy_panel.show_data(state, session.rules.economy, _input_locked, _use_logistics)
+	var builder := session.rules.construction
+	var effects := builder.effects(state)
+	hud.economy_panel.show_data(state, session.rules.economy, _input_locked, _use_logistics, effects)
+	hud.update_construction(state, builder, session.rules.economy, _input_locked)
 	layers.show_plan([] if _input_locked else expansion_plan.get("cells", []), expansion_plan.get("ok", false))
+
+
+func _open_construction() -> void:
+	if selected_city.is_empty() or session.state.is_empty():
+		return
+	hud.open_construction(selected_city)
+	_refresh_campaign()
+
+
+func _purchase_building(offer: Dictionary) -> void:
+	if _input_locked or hud.menu_overlay.visible or not offer.get("ok", false):
+		return
+	_input_locked = true
+	var result := session.execute({"id": CampaignSession.new_id(), "at": CampaignSession.now(),
+		"kind": "construction", "reason": "Развитие крепости", "city": offer["city"],
+		"building": offer["building"], "target_level": offer["level"] + 1, "revision": offer["revision"]})
+	if result["ok"]:
+		_unlock_at = Time.get_ticks_msec() + INPUT_LOCK_MS
+	else:
+		_input_locked = false
+	_refresh_campaign()
+	var name: String = session.rules.construction.catalog["buildings"][offer["building"]]["name"]
+	var text: String = "%s · уровень %d · оплачено %d золота" % [name, offer["level"] + 1, offer["gold"]] if result["ok"] else result["message"]
+	hud.construction_panel.announce(text, offer["building"] if result["ok"] else "", not campaign.reduced_motion)
 
 
 func _expand() -> void:

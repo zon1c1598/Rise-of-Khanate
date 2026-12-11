@@ -1,0 +1,569 @@
+{
+	"balanced": {
+		"finish": 25,
+		"recaptured": 0,
+		"returned_level": 0,
+		"snapshots": [
+			{
+				"buildings": 5,
+				"day": 30,
+				"gold_spent": 1300,
+				"holdings": 160,
+				"losses": 0,
+				"power_spent": 2508,
+				"resources": {
+					"gold": 100,
+					"logistics": 207,
+					"power": 544,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 6,
+				"day": 60,
+				"gold_spent": 1800,
+				"holdings": 160,
+				"losses": 2,
+				"power_spent": 2540,
+				"resources": {
+					"gold": 500,
+					"logistics": 436,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 6,
+				"day": 90,
+				"gold_spent": 2960,
+				"holdings": 160,
+				"losses": 4,
+				"power_spent": 2572,
+				"resources": {
+					"gold": 264,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 6,
+				"day": 365,
+				"gold_spent": 11680,
+				"holdings": 160,
+				"losses": 4,
+				"power_spent": 2572,
+				"resources": {
+					"gold": 453,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		]
+	},
+	"barracks": {
+		"finish": 25,
+		"recaptured": 0,
+		"returned_level": 0,
+		"snapshots": [
+			{
+				"buildings": 2,
+				"day": 30,
+				"gold_spent": 800,
+				"holdings": 160,
+				"losses": 0,
+				"power_spent": 2485,
+				"resources": {
+					"gold": 584,
+					"logistics": 198,
+					"power": 567,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 2,
+				"day": 60,
+				"gold_spent": 1860,
+				"holdings": 160,
+				"losses": 3,
+				"power_spent": 2533,
+				"resources": {
+					"gold": 392,
+					"logistics": 414,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 2,
+				"day": 90,
+				"gold_spent": 2680,
+				"holdings": 160,
+				"losses": 6,
+				"power_spent": 2578,
+				"resources": {
+					"gold": 464,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 2,
+				"day": 365,
+				"gold_spent": 7430,
+				"holdings": 160,
+				"losses": 6,
+				"power_spent": 2578,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		]
+	},
+	"base": {
+		"finish": 26,
+		"recaptured": 0,
+		"returned_level": 0,
+		"snapshots": [
+			{
+				"buildings": 0,
+				"day": 30,
+				"gold_spent": 0,
+				"holdings": 160,
+				"losses": 0,
+				"power_spent": 2640,
+				"resources": {
+					"gold": 1384,
+					"logistics": 198,
+					"power": 412,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 60,
+				"gold_spent": 0,
+				"holdings": 160,
+				"losses": 3,
+				"power_spent": 2691,
+				"resources": {
+					"gold": 1600,
+					"logistics": 414,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 90,
+				"gold_spent": 0,
+				"holdings": 160,
+				"losses": 6,
+				"power_spent": 2742,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 365,
+				"gold_spent": 0,
+				"holdings": 160,
+				"losses": 6,
+				"power_spent": 2742,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		]
+	},
+	"defense": {
+		"finish": 26,
+		"recaptured": 0,
+		"returned_level": 0,
+		"snapshots": [
+			{
+				"buildings": 2,
+				"day": 30,
+				"gold_spent": 900,
+				"holdings": 160,
+				"losses": 0,
+				"power_spent": 2640,
+				"resources": {
+					"gold": 484,
+					"logistics": 198,
+					"power": 412,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 2,
+				"day": 60,
+				"gold_spent": 2050,
+				"holdings": 160,
+				"losses": 2,
+				"power_spent": 2674,
+				"resources": {
+					"gold": 202,
+					"logistics": 415,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 2,
+				"day": 90,
+				"gold_spent": 2870,
+				"holdings": 160,
+				"losses": 4,
+				"power_spent": 2708,
+				"resources": {
+					"gold": 274,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 2,
+				"day": 365,
+				"gold_spent": 7940,
+				"holdings": 160,
+				"losses": 4,
+				"power_spent": 2708,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		]
+	},
+	"economy": {
+		"finish": 26,
+		"recaptured": 0,
+		"returned_level": 0,
+		"snapshots": [
+			{
+				"buildings": 4,
+				"day": 30,
+				"gold_spent": 1100,
+				"holdings": 160,
+				"losses": 0,
+				"power_spent": 2640,
+				"resources": {
+					"gold": 316,
+					"logistics": 210,
+					"power": 412,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 4,
+				"day": 60,
+				"gold_spent": 2260,
+				"holdings": 160,
+				"losses": 3,
+				"power_spent": 2691,
+				"resources": {
+					"gold": 56,
+					"logistics": 438,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 4,
+				"day": 90,
+				"gold_spent": 2600,
+				"holdings": 160,
+				"losses": 6,
+				"power_spent": 2742,
+				"resources": {
+					"gold": 652,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 4,
+				"day": 365,
+				"gold_spent": 10780,
+				"holdings": 160,
+				"losses": 6,
+				"power_spent": 2742,
+				"resources": {
+					"gold": 1557,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		]
+	},
+	"hoard": {
+		"finish": 0,
+		"recaptured": 0,
+		"returned_level": 0,
+		"snapshots": [
+			{
+				"buildings": 0,
+				"day": 30,
+				"gold_spent": 0,
+				"holdings": 5,
+				"losses": 0,
+				"power_spent": 0,
+				"resources": {
+					"gold": 1243,
+					"logistics": 307,
+					"power": 1200,
+					"provisions": 2109
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 60,
+				"gold_spent": 0,
+				"holdings": 5,
+				"losses": 0,
+				"power_spent": 0,
+				"resources": {
+					"gold": 1600,
+					"logistics": 494,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 90,
+				"gold_spent": 0,
+				"holdings": 5,
+				"losses": 0,
+				"power_spent": 0,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 365,
+				"gold_spent": 0,
+				"holdings": 5,
+				"losses": 0,
+				"power_spent": 0,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		]
+	},
+	"pause": {
+		"finish": 0,
+		"recaptured": 0,
+		"returned_level": 0,
+		"snapshots": [
+			{
+				"buildings": 0,
+				"day": 30,
+				"gold_spent": 0,
+				"holdings": 5,
+				"losses": 0,
+				"power_spent": 0,
+				"resources": {
+					"gold": 460,
+					"logistics": 120,
+					"power": 310,
+					"provisions": 780
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 60,
+				"gold_spent": 0,
+				"holdings": 5,
+				"losses": 0,
+				"power_spent": 0,
+				"resources": {
+					"gold": 460,
+					"logistics": 120,
+					"power": 310,
+					"provisions": 780
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 90,
+				"gold_spent": 0,
+				"holdings": 5,
+				"losses": 0,
+				"power_spent": 0,
+				"resources": {
+					"gold": 460,
+					"logistics": 120,
+					"power": 310,
+					"provisions": 780
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 365,
+				"gold_spent": 0,
+				"holdings": 5,
+				"losses": 0,
+				"power_spent": 0,
+				"resources": {
+					"gold": 460,
+					"logistics": 120,
+					"power": 310,
+					"provisions": 780
+				}
+			}
+		]
+	},
+	"recapture": {
+		"finish": 27,
+		"recaptured": 1,
+		"returned_level": 1,
+		"snapshots": [
+			{
+				"buildings": 1,
+				"day": 30,
+				"gold_spent": 150,
+				"holdings": 160,
+				"losses": 1,
+				"power_spent": 2663,
+				"resources": {
+					"gold": 1234,
+					"logistics": 194,
+					"power": 250,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 1,
+				"day": 60,
+				"gold_spent": 150,
+				"holdings": 160,
+				"losses": 1,
+				"power_spent": 2663,
+				"resources": {
+					"gold": 1600,
+					"logistics": 413,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 1,
+				"day": 90,
+				"gold_spent": 150,
+				"holdings": 160,
+				"losses": 1,
+				"power_spent": 2663,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 1,
+				"day": 365,
+				"gold_spent": 150,
+				"holdings": 160,
+				"losses": 1,
+				"power_spent": 2663,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		]
+	},
+	"rush": {
+		"finish": 26,
+		"recaptured": 0,
+		"returned_level": 0,
+		"snapshots": [
+			{
+				"buildings": 0,
+				"day": 30,
+				"gold_spent": 0,
+				"holdings": 160,
+				"losses": 0,
+				"power_spent": 2640,
+				"resources": {
+					"gold": 1384,
+					"logistics": 198,
+					"power": 412,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 60,
+				"gold_spent": 0,
+				"holdings": 160,
+				"losses": 0,
+				"power_spent": 2640,
+				"resources": {
+					"gold": 1600,
+					"logistics": 417,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 90,
+				"gold_spent": 0,
+				"holdings": 160,
+				"losses": 0,
+				"power_spent": 2640,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"buildings": 0,
+				"day": 365,
+				"gold_spent": 0,
+				"holdings": 160,
+				"losses": 0,
+				"power_spent": 2640,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		]
+	}
+}

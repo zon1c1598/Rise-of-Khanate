@@ -7,14 +7,16 @@ var store: CampaignStore
 var state: Dictionary = {}
 var sandbox: bool
 var economy_enabled: bool
+var construction_enabled: bool
 var _token := ""
 var _busy := false
 
 
-func _init(world: WorldDefinition, test_mode := false, path := CampaignStore.PATH, with_economy := true) -> void:
+func _init(world: WorldDefinition, test_mode := false, path := CampaignStore.PATH, with_economy := true, with_construction := true) -> void:
 	rules.configure(world)
 	sandbox = test_mode
 	economy_enabled = with_economy
+	construction_enabled = with_economy and with_construction
 	if not sandbox:
 		store = CampaignStore.new(rules, path)
 
@@ -27,6 +29,10 @@ func begin(cost := TerritoryCampaign.DEFAULT_COST, confirmed := false) -> Dictio
 		if rules.economy.registry.get_version(EconomyRules.DEFAULT_VERSION).is_empty():
 			return _failure("Конфигурация экономики недоступна.")
 		founded = rules.upgrade_economy(founded)
+	if construction_enabled:
+		if rules.catalog_unavailable():
+			return _failure("Каталог строительства недоступен.")
+		rules.construction.activate(founded)
 	if sandbox:
 		state = founded
 		return {"ok": true}
@@ -42,7 +48,7 @@ func resume() -> Dictionary:
 	var primary: Dictionary = store.inspect()["primary"]
 	if not primary["ok"]:
 		return _failure("Рабочее сохранение отсутствует, повреждено или несовместимо.")
-	if economy_enabled and primary["state"]["format_version"] == 1:
+	if _needs_migration(primary["state"]):
 		return _migrate(primary, primary["token"])
 	state = primary["state"]
 	_token = primary["token"]
@@ -55,7 +61,7 @@ func restore_backup() -> Dictionary:
 	var slot := store.inspect()
 	if slot["primary"]["ok"] or not slot["backup"]["ok"]:
 		return _failure("Нет подходящей резервной копии для восстановления.")
-	if economy_enabled and slot["backup"]["state"]["format_version"] == 1:
+	if _needs_migration(slot["backup"]["state"]):
 		return _migrate(slot["backup"], slot["primary"]["token"], true)
 	return _install(slot["backup"]["state"], slot["primary"]["token"], true)
 
@@ -65,7 +71,18 @@ func _migrate(source: Dictionary, expect: String, replace_invalid := false) -> D
 		return _failure("Конфигурация экономики недоступна. Сохранение осталось на диске.")
 	if not store.archive_legacy(source):
 		return _failure("Не удалось сохранить оригинал кампании. Миграция отменена.")
-	return _install(rules.upgrade_economy(source["state"]), expect, replace_invalid)
+	var candidate: Dictionary = source["state"].duplicate(true)
+	if candidate["format_version"] == 1:
+		candidate = rules.upgrade_economy(candidate)
+	if construction_enabled:
+		if rules.catalog_unavailable():
+			return _failure("Каталог строительства недоступен.")
+		rules.construction.activate(candidate)
+	return _install(candidate, expect, replace_invalid)
+
+
+func _needs_migration(saved: Dictionary) -> bool:
+	return (economy_enabled and saved["format_version"] == 1) or (construction_enabled and saved["format_version"] == 2)
 
 
 func execute(command: Dictionary) -> Dictionary:
