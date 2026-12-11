@@ -1,0 +1,247 @@
+Rise of Khanate — Stage 02 results
+2026-12-11 · Debian 13 x86_64 · Godot 4.7.2 Standard
+Mesa 25.0.7 llvmpipe, OpenGL 4.5 Compatibility. LP_NUM_THREADS=2. Three visible CPUs, quota of two.
+
+== Geography ==
+test_byte_for_byte_offline_rebuild (__main__.GeographyTest.test_byte_for_byte_offline_rebuild) ... ok
+test_cells_cover_land_excluding_water (__main__.GeographyTest.test_cells_cover_land_excluding_water) ... ok
+test_crossings (__main__.GeographyTest.test_crossings) ... ok
+test_demo_states_are_connected_with_a_visible_outline (__main__.GeographyTest.test_demo_states_are_connected_with_a_visible_outline) ... ok
+test_exact_counts_and_unique_ids (__main__.GeographyTest.test_exact_counts_and_unique_ids) ... ok
+test_hydrography_and_reference_boundary (__main__.GeographyTest.test_hydrography_and_reference_boundary) ... ok
+test_identifiers_and_capital_only_start (__main__.GeographyTest.test_identifiers_and_capital_only_start) ... ok
+test_links_have_shared_edge_and_are_symmetric (__main__.GeographyTest.test_links_have_shared_edge_and_are_symmetric) ... ok
+test_local_water_references_maintain_source_positions (__main__.GeographyTest.test_local_water_references_maintain_source_positions) ... ok
+test_main_roads_and_crossings (__main__.GeographyTest.test_main_roads_and_crossings) ... ok
+test_projection_round_trip_and_published_checksums (__main__.GeographyTest.test_projection_round_trip_and_published_checksums) ... ok
+test_same_named_places_and_capital_cluster (__main__.GeographyTest.test_same_named_places_and_capital_cluster) ... ok
+test_source_coordinates_preserved_and_inside_assigned_cell (__main__.GeographyTest.test_source_coordinates_preserved_and_inside_assigned_cell) ... ok
+test_start_and_expansion_graph (__main__.GeographyTest.test_start_and_expansion_graph) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.090s
+
+OK
+
+== Headless Godot ==
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlement sprites available
+PASS 5 starting cells available
+PASS Initial selection is Pavlodar
+PASS 41 regional road segments load
+PASS Three Bayanaul lake reference anchors load
+PASS Startup progress shows five cells
+PASS Four synthetic resource values load
+PASS Starts neutral: atameken
+PASS Starts neutral: aksu
+PASS Capital is controlled at start
+PASS Grid starts hidden
+PASS Click on original anchor selects Sharbakty
+PASS Fortress card shows original coordinates
+PASS Fortress card displays illustration
+PASS Fortress card collapses
+PASS Selecting fortress restores card
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid can be shown
+PASS Grid can be hidden
+PASS Layer controls open
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Road toggle hides roads and crossings
+PASS Road toggle restores roads
+PASS Demonstration order can be shown
+PASS Reduced motion reaches animation and camera
+PASS Settlement toggle hides markers and captions
+PASS Settlement toggle restores markers
+PASS Capital button restores Pavlodar
+PASS Capital button focuses the map
+PASS Fortress focus selects its cell: atameken
+PASS Original anchor is the camera target: atameken
+PASS Fortress focus selects its cell: aksu
+PASS Original anchor is the camera target: aksu
+PASS Fortress focus selects its cell: bayanaul
+PASS Original anchor is the camera target: bayanaul
+PASS Home resets the extent
+PASS Land click selects a specific cell
+PASS Demo snapshot updates progress: 40
+PASS Acquisition starts a timed transition: 40
+PASS Demo snapshot updates progress: 80
+PASS Acquisition starts a timed transition: 80
+PASS Demo snapshot updates progress: 160
+PASS Acquisition starts a timed transition: 160
+PASS Complete snapshot owns all eleven settlements
+PASS Retreat removes land via a timed transition
+PASS Retreat feedback appears in the UI
+Godot visual atlas | headless | window 64x64 | 51/51 checks passed
+
+== Native X11 1366x768 ==
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlement sprites available
+PASS 5 starting cells available
+PASS Initial selection is Pavlodar
+PASS 41 regional road segments load
+PASS Three Bayanaul lake reference anchors load
+PASS Startup progress shows five cells
+PASS Four synthetic resource values load
+PASS Starts neutral: atameken
+PASS Starts neutral: aksu
+PASS Capital is controlled at start
+PASS Grid starts hidden
+PERF scene request through first rendered frame: 718.2 ms
+PASS All 11 settlement captions fit the overview
+PASS Fortress card fits the viewport
+PASS Map view fits the viewport
+PASS Capture size verified: 01-overview-5-1366x768.jpg
+PASS Saved 01-overview-5-1366x768.jpg
+PASS Click on original anchor selects Sharbakty
+PASS Fortress card shows original coordinates
+PASS Fortress card displays illustration
+PASS Fortress card collapses
+PASS Selecting fortress restores card
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid can be shown
+PASS Grid can be hidden
+PASS Layer controls open
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Road toggle hides roads and crossings
+PASS Road toggle restores roads
+PASS Demonstration order can be shown
+PASS Reduced motion reaches animation and camera
+PASS Settlement toggle hides markers and captions
+PASS Settlement toggle restores markers
+PASS Capital button restores Pavlodar
+PASS Capital button focuses the map
+PASS Capture size verified: 02-pavlodar-1366x768.jpg
+PASS Saved 02-pavlodar-1366x768.jpg
+PASS Fortress focus selects its cell: atameken
+PASS Original anchor is the camera target: atameken
+PASS Capture size verified: 03-atameken-1366x768.jpg
+PASS Saved 03-atameken-1366x768.jpg
+PASS Fortress focus selects its cell: aksu
+PASS Original anchor is the camera target: aksu
+PASS Capture size verified: 04-aksu-1366x768.jpg
+PASS Saved 04-aksu-1366x768.jpg
+PASS Fortress focus selects its cell: bayanaul
+PASS Original anchor is the camera target: bayanaul
+PASS Capture size verified: 05-bayanaul-1366x768.jpg
+PASS Saved 05-bayanaul-1366x768.jpg
+PASS Home resets the extent
+PASS Land click selects a specific cell
+PASS Demo snapshot updates progress: 40
+PASS Acquisition starts a timed transition: 40
+PASS Capture size verified: 06-state-40-1366x768.jpg
+PASS Saved 06-state-40-1366x768.jpg
+PASS Demo snapshot updates progress: 80
+PASS Acquisition starts a timed transition: 80
+PASS Capture size verified: 06-state-80-1366x768.jpg
+PASS Saved 06-state-80-1366x768.jpg
+PASS Demo snapshot updates progress: 160
+PASS Acquisition starts a timed transition: 160
+PASS Capture size verified: 06-state-160-1366x768.jpg
+PASS Saved 06-state-160-1366x768.jpg
+PASS Complete snapshot owns all eleven settlements
+PASS Retreat removes land via a timed transition
+PASS Retreat feedback appears in the UI
+PASS Capture size verified: 07-retreat-160-to-80-1366x768.jpg
+PASS Saved 07-retreat-160-to-80-1366x768.jpg
+PERF steady overview, 48 rendered frames: mean 78.88 ms / 12.7 FPS, median 84.26 ms, p95 105.22 ms
+Godot visual atlas | X11 | window 1366x768 | 72/72 checks passed
+
+== Native X11 1920x1080 ==
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlement sprites available
+PASS 5 starting cells available
+PASS Initial selection is Pavlodar
+PASS 41 regional road segments load
+PASS Three Bayanaul lake reference anchors load
+PASS Startup progress shows five cells
+PASS Four synthetic resource values load
+PASS Starts neutral: atameken
+PASS Starts neutral: aksu
+PASS Capital is controlled at start
+PASS Grid starts hidden
+PERF scene request through first rendered frame: 986.5 ms
+PASS All 11 settlement captions fit the overview
+PASS Fortress card fits the viewport
+PASS Map view fits the viewport
+PASS Capture size verified: 01-overview-5-1920x1080.jpg
+PASS Saved 01-overview-5-1920x1080.jpg
+PASS Click on original anchor selects Sharbakty
+PASS Fortress card shows original coordinates
+PASS Fortress card displays illustration
+PASS Fortress card collapses
+PASS Selecting fortress restores card
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid can be shown
+PASS Grid can be hidden
+PASS Layer controls open
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Road toggle hides roads and crossings
+PASS Road toggle restores roads
+PASS Demonstration order can be shown
+PASS Reduced motion reaches animation and camera
+PASS Settlement toggle hides markers and captions
+PASS Settlement toggle restores markers
+PASS Capital button restores Pavlodar
+PASS Capital button focuses the map
+PASS Capture size verified: 02-pavlodar-1920x1080.jpg
+PASS Saved 02-pavlodar-1920x1080.jpg
+PASS Fortress focus selects its cell: atameken
+PASS Original anchor is the camera target: atameken
+PASS Capture size verified: 03-atameken-1920x1080.jpg
+PASS Saved 03-atameken-1920x1080.jpg
+PASS Fortress focus selects its cell: aksu
+PASS Original anchor is the camera target: aksu
+PASS Capture size verified: 04-aksu-1920x1080.jpg
+PASS Saved 04-aksu-1920x1080.jpg
+PASS Fortress focus selects its cell: bayanaul
+PASS Original anchor is the camera target: bayanaul
+PASS Capture size verified: 05-bayanaul-1920x1080.jpg
+PASS Saved 05-bayanaul-1920x1080.jpg
+PASS Home resets the extent
+PASS Land click selects a specific cell
+PASS Demo snapshot updates progress: 40
+PASS Acquisition starts a timed transition: 40
+PASS Capture size verified: 06-state-40-1920x1080.jpg
+PASS Saved 06-state-40-1920x1080.jpg
+PASS Demo snapshot updates progress: 80
+PASS Acquisition starts a timed transition: 80
+PASS Capture size verified: 06-state-80-1920x1080.jpg
+PASS Saved 06-state-80-1920x1080.jpg
+PASS Demo snapshot updates progress: 160
+PASS Acquisition starts a timed transition: 160
+PASS Capture size verified: 06-state-160-1920x1080.jpg
+PASS Saved 06-state-160-1920x1080.jpg
+PASS Complete snapshot owns all eleven settlements
+PASS Retreat removes land via a timed transition
+PASS Retreat feedback appears in the UI
+PASS Capture size verified: 07-retreat-160-to-80-1920x1080.jpg
+PASS Saved 07-retreat-160-to-80-1920x1080.jpg
+PERF steady overview, 48 rendered frames: mean 139.60 ms / 7.2 FPS, median 134.23 ms, p95 182.55 ms
+Godot visual atlas | X11 | window 1920x1080 | 72/72 checks passed
+
+== Captures ==
+Verified all 18 screenshot dimensions. Walkthrough: 1366x768, H.264, 319 frames, 20 seconds. Reviewed stills including the retreat.

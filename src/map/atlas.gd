@@ -8,6 +8,7 @@ const CAPITAL := "kz_pvl_pavlodar"
 @onready var hud := $Interface/HUD
 
 var world := WorldDefinition.new()
+var campaign := CampaignPreview.new()
 var selected_city: Dictionary = {}
 var selected_cell: Dictionary = {}
 var loaded := false
@@ -18,14 +19,21 @@ func _ready() -> void:
 	if not world.load_map():
 		hud.show_error()
 		return
-	layers.configure(world)
+	campaign.configure(world.expansion_order)
+	add_child(campaign)
+	layers.configure(world, campaign)
 	camera.configure(world.bounds)
-	labels.configure(world, camera)
-	hud.configure(world)
+	labels.configure(world, camera, campaign)
+	hud.configure(world, campaign)
 	hud.layer_changed.connect(_on_layer_changed)
 	hud.city_requested.connect(focus_city)
 	hud.fit_requested.connect(camera.fit_region)
 	hud.capital_requested.connect(focus_city.bind(CAPITAL))
+	hud.selection_focus_requested.connect(_focus_selected)
+	hud.snapshot_requested.connect(campaign.set_snapshot)
+	hud.retreat_requested.connect(campaign.retreat)
+	hud.motion_changed.connect(campaign.set_reduced_motion)
+	hud.motion_changed.connect(func(enabled: bool) -> void: camera.reduced_motion = enabled)
 	select_city(world.cities_by_id[CAPITAL])
 	loaded = true
 
@@ -37,6 +45,13 @@ func focus_city(id: String) -> void:
 		camera.focus_on(city["position"])
 
 
+func _focus_selected() -> void:
+	if not selected_city.is_empty():
+		camera.focus_on(selected_city["position"], 3.25)
+	elif not selected_cell.is_empty():
+		camera.focus_on(selected_cell["position"], 2.75)
+
+
 func select_city(city: Dictionary) -> void:
 	_apply_selection(city, world.cells_by_id[city["cell_id"]])
 
@@ -45,7 +60,7 @@ func _apply_selection(city: Dictionary, cell: Dictionary) -> void:
 	selected_city = city
 	selected_cell = cell
 	labels.selected_id = city.get("id", "")
-	layers.select_cell(cell)
+	layers.select_cell(cell, city.get("id", "") != CAPITAL or camera.zoom.x > camera.fit_zoom * 1.3)
 	hud.show_selection(city, cell, world.expansion_order.find(cell.get("id", "")) + 1)
 
 
@@ -53,7 +68,9 @@ func select_at(screen_position: Vector2) -> void:
 	var city: Dictionary = labels.label_at(screen_position)
 	var position_at_cursor := get_viewport().get_canvas_transform().affine_inverse() * screen_position
 	if city.is_empty() and labels.labels_enabled:
-		city = world.city_at(position_at_cursor, 11.0 / camera.zoom.x)
+		city = world.city_at(position_at_cursor, 8.0 / camera.zoom.x)
+		if city.is_empty():
+			city = labels.art_at(screen_position)
 	if city.is_empty():
 		_apply_selection({}, world.cell_at(position_at_cursor))
 	else:
@@ -73,8 +90,6 @@ func _on_layer_changed(id: StringName, enabled: bool) -> void:
 func _process(delta: float) -> void:
 	if not loaded:
 		return
-	var ui: Control = get_viewport().gui_get_hovered_control()
-	hud.show_cursor(get_global_mouse_position(), ui == null)
 	if not get_window().has_focus():
 		drag_button = MOUSE_BUTTON_NONE
 		return

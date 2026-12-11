@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
-import heapq
 import json
 import math
 from pathlib import Path
@@ -17,6 +16,7 @@ from shapely.ops import transform
 ROOT = Path(__file__).resolve().parents[2]
 REGION_ID = "kz_pvl"
 CAPITAL = "kz_pvl_pavlodar"
+PREVIEW_SIZES = (5, 40, 80, 160)
 METERS_PER_UNIT = 500
 PROJECTION = "+proj=tmerc +lat_0=52.3 +lon_0=76.8 +k=1 +datum=WGS84 +units=m +no_defs"
 CRS_LOCAL = CRS.from_proj4(PROJECTION)
@@ -66,7 +66,10 @@ def triangles(geometry):
     result = []
     for polygon in polygons(geometry):
         for triangle in sh.constrained_delaunay_triangles(polygon).geoms:
-            result.append(path(list(triangle.exterior.coords)[:-1]))
+            points = path(list(triangle.exterior.coords)[:-1])
+            # Drop micrometric slivers that collapse in Godot's single-precision canvas.
+            if Polygon(points).area > 0.00005:
+                result.append(points)
     return result
 
 
@@ -91,7 +94,7 @@ def prepared_geography():
         properties = water["properties"]
         kind = properties["kind"]
         geometry = project(shape(water["geometry"]))
-        tolerance = RIVER_TOLERANCE if kind == "river" else LAKE_TOLERANCE
+        tolerance = RIVER_TOLERANCE if kind == "river" else properties.get("simplification_m", LAKE_TOLERANCE)
         geometry = sh.make_valid(geometry).simplify(tolerance, preserve_topology=True).intersection(region)
         valid_parts = parts(geometry, "LineString" if kind == "river" else "Polygon")
         if valid_parts:
@@ -212,22 +215,54 @@ def build_adjacency(geometry_by_id, river):
     return neighbor_ids, crossing_ids
 
 
-def expansion_order(geometry_by_id, neighbors, start_id, capital):
-    frontier = [(0, start_id)]
-    queued = {start_id}
-    ordered = []
+def expansion_order(geometry_by_id, neighbors, start_id, capital, other_fortresses):
+    """Grow a connected five-cell core before considering any other fortress."""
+    order = [start_id]
+    claimed = {start_id}
+    frontier = set(neighbors[start_id])
+    distances = {
+        id_: geometry.representative_point().distance(capital)
+        for id_, geometry in geometry_by_id.items()
+    }
     while frontier:
-        _, current = heapq.heappop(frontier)
-        ordered.append(current)
-        for neighbor in neighbors[current]:
-            if neighbor not in queued:
-                queued.add(neighbor)
-                distance = geometry_by_id[neighbor].representative_point().distance(capital)
-                heapq.heappush(frontier, (distance, neighbor))
-    if len(ordered) != len(geometry_by_id):
-        unreachable = sorted(geometry_by_id.keys() - queued)
-        raise ValueError(f"Disconnected claimable land: {unreachable}")
-    return ordered
+        reachable = frontier - other_fortresses if len(order) < PREVIEW_SIZES[0] else frontier
+        if not reachable:
+            raise ValueError("Five connected starting cells cannot be reached without a second fortress")
+        current = min(reachable, key=lambda id_: (distances[id_], id_))
+        order.append(current)
+        claimed.add(current)
+        frontier.remove(current)
+        frontier.update(set(neighbors[current]) - claimed)
+    if len(order) != len(geometry_by_id):
+        raise ValueError(f"Disconnected claimable land: {sorted(geometry_by_id.keys() - claimed)}")
+    return order
+
+
+def road_features(region):
+    roads = []
+    for feature in source_feature("roads.geojson")["features"]:
+        geometry = project(shape(feature["geometry"])).simplify(100).intersection(region)
+        lines = parts(geometry, "LineString")
+        if lines:
+            roads.append((feature["properties"], sh.union_all(lines)))
+    return roads
+
+
+def crossings_for_display(roads, river):
+    """Display road/river intersections as schematic crossings."""
+    candidates = []
+    for _, geometry in roads:
+        for point in parts(geometry.intersection(river), "Point"):
+            if any(point.distance(known) < 3500 for known, _ in candidates):
+                continue
+            line = min(parts(geometry, "LineString"), key=point.distance)
+            at = line.project(point)
+            first = line.interpolate(max(at - 430, 0))
+            second = line.interpolate(min(at + 430, line.length))
+            heading = math.atan2(first.y - second.y, second.x - first.x)
+            candidates.append((point, heading))
+    return [{"position": to_world(point.x, point.y), "heading": round(heading, 5)}
+            for point, heading in candidates]
 
 
 def geographic_feature(geometry, properties):
@@ -248,8 +283,19 @@ def build(output, radius):
     geometry_by_id, assignments = create_layout(land, points, radius)
     river_union = sh.union_all([geometry for _, geometry in rivers])
     neighbors, crossings = build_adjacency(geometry_by_id, river_union)
-    order = expansion_order(geometry_by_id, neighbors, assignments[CAPITAL], points[CAPITAL])
-    initial = order[:5]
+    other_fortresses = {cell_id for id_, cell_id in assignments.items() if id_ != CAPITAL}
+    order = expansion_order(geometry_by_id, neighbors, assignments[CAPITAL], points[CAPITAL], other_fortresses)
+    initial = order[:PREVIEW_SIZES[0]]
+    roads = road_features(region)
+    lake_references = [
+        {**feature["properties"], "anchor": to_world(*project(shape(feature["geometry"])).coords[0])}
+        for feature in source_feature("bayanaul_lakes.geojson")["features"]
+    ]
+    previews = {}
+    for size in PREVIEW_SIZES:
+        border = sh.union_all([geometry_by_id[id_] for id_ in order[:size]], grid_size=0.1)
+        previews[str(size)] = rings(border.buffer(0.15).buffer(-0.15).simplify(8))
+    crossings_display = crossings_for_display(roads, river_union)
 
     settlements = []
     city_by_cell = {}
@@ -274,9 +320,15 @@ def build(output, radius):
             "terrain_type": "land", "claimable": True, "settlement_id": city_by_cell.get(id_),
             "is_start": id_ in initial,
         })
-    write_json(output / "world/cells.json", {"cells": cells, "start_ids": initial, "expansion_order": order})
+    write_json(output / "world/cells.json", {
+        "cells": cells, "start_ids": initial, "expansion_order": order, "preview_boundaries": previews,
+    })
     write_json(output / "world/geography.json", {
         "land_triangles": triangles(region), "border_rings": rings(region), "settlements": settlements,
+        "roads": [{**properties, "lines": [path(l.coords) for l in parts(geometry, "LineString")]}
+                  for properties, geometry in roads],
+        "crossings": crossings_display,
+        "lake_references": lake_references,
         "rivers": [
             {**properties, "lines": [path(line.coords) for line in parts(geometry, "LineString")],
              "anchors": [to_world(*geometry.interpolate(fraction, normalized=True).coords[0])
@@ -294,16 +346,19 @@ def build(output, radius):
         "type": "FeatureCollection",
         "features": [geographic_feature(geometry, properties) for properties, geometry in rivers + lakes],
     })
+    write_json(output / "geo/roads.geojson", {"type": "FeatureCollection",
+        "features": [geographic_feature(geometry, properties) for properties, geometry in roads],
+    })
     write_json(output / "geo/settlements.json", settlements)
 
     min_x, min_y, max_x, max_y = region.bounds
     bounds = to_world(min_x, max_y) + to_world(max_x - min_x, min_y - max_y)
     checksums = {
         name: sha256(output / name)
-        for name in ("world/geography.json", "world/cells.json", "geo/region.geojson", "geo/water.geojson", "geo/settlements.json")
+        for name in ("world/geography.json", "world/cells.json", "geo/region.geojson", "geo/water.geojson", "geo/settlements.json", "geo/roads.geojson")
     }
     write_json(output / "world/manifest.json", {
-        "schema_version": 1, "map_version": "0.1.0", "region_id": REGION_ID, "attribution": SOURCE_ATTRIBUTION,
+        "schema_version": 1, "map_version": "0.2.0", "region_id": REGION_ID, "attribution": SOURCE_ATTRIBUTION,
         "projection": {
             "datum": "WGS84", "input_crs": "EPSG:4326", "axis_order": ["longitude", "latitude"],
             "projected_crs_proj4": PROJECTION, "meters_per_world_unit": METERS_PER_UNIT,
@@ -314,7 +369,9 @@ def build(output, radius):
         "simplification_m": {"region": BORDER_TOLERANCE, "river": RIVER_TOLERANCE, "lake": LAKE_TOLERANCE},
         "world_bounds": bounds,
         "counts": {"cells": len(cells), "start": len(initial), "settlements": len(settlements),
-                   "rivers": len(rivers), "lakes": len(lakes), "river_links": sum(map(len, crossings.values())) // 2},
+                   "rivers": len(rivers), "lakes": len(lakes), "roads": len(roads),
+                   "drawn_crossings": len(crossings_display), "lake_references": len(lake_references),
+                   "river_links": sum(map(len, crossings.values())) // 2},
         "sources": {
             f"geo/source/{file.name}": sha256(file)
             for file in sorted(SOURCE.iterdir()) if file.suffix in (".geojson", ".json")

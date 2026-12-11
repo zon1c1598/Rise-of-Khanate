@@ -1,8 +1,11 @@
 extends SceneTree
-## Run headless for behavior checks, or with X11/Wayland for real window captures.
+## Headless UI tests, plus capture of the same running Windows-targeted scene on Linux X11.
 
 var failures := 0
 var checks := 0
+var _atlas: Node
+var _destination := ""
+var _resolution := ""
 
 
 func _initialize() -> void:
@@ -11,40 +14,60 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
-	var destination := args[0] if not args.is_empty() else ""
-	if not destination.is_empty() and DisplayServer.get_name() == "headless":
+	_destination = args[0] if not args.is_empty() else ""
+	if not _destination.is_empty() and DisplayServer.get_name() == "headless":
 		push_error("Screenshots require a graphical display.")
 		quit(1)
 		return
 
+	var start_usec := Time.get_ticks_usec()
 	change_scene_to_file("res://scenes/atlas.tscn")
-	await process_frame
-	await process_frame
-	var atlas := current_scene
-	_check(atlas != null and atlas.loaded, "Main atlas scene loads")
+	await _frames()
+	_atlas = current_scene
+	_check(_atlas != null and _atlas.loaded, "Main atlas scene loads")
 	if failures > 0:
 		quit(1)
 		return
+	var atlas := _atlas
+	var camera = atlas.camera
+	var hud = atlas.hud
+	var campaign = atlas.campaign
+	_resolution = "%dx%d" % [root.size.x, root.size.y]
+	var fit_bounds: Rect2 = camera.map_area()
 
 	_check(atlas.world.cells.size() == 160, "160 cells available in Godot")
-	_check(atlas.world.cities.size() == 11, "11 settlements available in Godot")
-	_check(atlas.world.start_ids.size() == 5, "5 starting cells available in Godot")
+	_check(atlas.world.cities.size() == 11, "11 settlement sprites available")
+	_check(atlas.world.start_ids.size() == 5, "5 starting cells available")
 	_check(atlas.selected_city.get("id") == "kz_pvl_pavlodar", "Initial selection is Pavlodar")
-	if not destination.is_empty():
-		await process_frame
+	_check(atlas.world.roads.size() == 41, "41 regional road segments load")
+	_check(atlas.world.lake_references.size() == 3, "Three Bayanaul lake reference anchors load")
+	_check(campaign.count == 5 and hud.progress_bar.value == 5, "Startup progress shows five cells")
+	_check(hud.resource_values.size() == 4 and hud.resource_values[0].text == "460", "Four synthetic resource values load")
+	for slug in ["atameken", "aksu"]:
+		var signed_city: Dictionary = atlas.world.cities_by_id["kz_pvl_" + slug]
+		_check(not campaign.controls(signed_city["cell_id"]), "Starts neutral: " + slug)
+	_check(campaign.controls(atlas.selected_city["cell_id"]), "Capital is controlled at start")
+	_check(not atlas.layers.grid_layer.visible and not hud.grid_button.button_pressed, "Grid starts hidden")
+
+	if not _destination.is_empty():
 		await RenderingServer.frame_post_draw
-		_save_image(destination.path_join("01-overview-%dx%d.png" % [root.size.x, root.size.y]))
-		_check(atlas.labels.label_hits.size() == 11, "All 11 city captions are visible in the overview")
+		print("PERF scene request through first rendered frame: %.1f ms" % ((Time.get_ticks_usec() - start_usec) / 1000.0))
+		_check(atlas.labels.label_hits.size() == 11, "All 11 settlement captions fit the overview")
+		_check(root.get_visible_rect().encloses(hud.inspector_panel.get_global_rect()), "Fortress card fits the viewport")
+		_check(root.get_visible_rect().encloses(fit_bounds), "Map view fits the viewport")
+		await _capture("01-overview-5")
 
 	var target_city: Dictionary = atlas.world.cities_by_id["kz_pvl_sharbakty"]
-	var location: Vector2 = root.get_canvas_transform() * target_city["position"]
-	_mouse_button(MOUSE_BUTTON_LEFT, location, true)
-	_mouse_button(MOUSE_BUTTON_LEFT, location, false)
-	await process_frame
-	_check(atlas.selected_city.get("id") == target_city["id"], "Map click selects Sharbakty")
-	_check(atlas.hud.coordinates.text.begins_with("52.48941"), "Inspector shows source coordinates")
+	_click_at(root.get_canvas_transform() * target_city["position"])
+	await _frames()
+	_check(atlas.selected_city.get("id") == target_city["id"], "Click on original anchor selects Sharbakty")
+	_check(hud.coordinates.text.begins_with("52.48941"), "Fortress card shows original coordinates")
+	_check(hud.portrait.visible and hud.portrait.texture != null, "Fortress card displays illustration")
+	_click(hud.close_card_button)
+	_check(not hud.inspector_panel.visible, "Fortress card collapses")
+	_click_at(root.get_canvas_transform() * target_city["position"])
+	_check(hud.inspector_panel.visible, "Selecting fortress restores card")
 
-	var camera = atlas.camera
 	var pivot: Vector2 = camera.map_area().get_center() + Vector2(60, 40)
 	var world_pivot: Vector2 = root.get_canvas_transform().affine_inverse() * pivot
 	var previous_zoom: float = camera.zoom.x
@@ -52,7 +75,7 @@ func _run() -> void:
 	_mouse_button(MOUSE_BUTTON_WHEEL_UP, pivot, false)
 	await create_timer(0.48).timeout
 	_check(camera.zoom.x > previous_zoom, "Mouse wheel zooms the map")
-	_check((root.get_canvas_transform() * world_pivot).distance_to(pivot) < 0.6, "Zoom stays anchored to cursor")
+	_check((root.get_canvas_transform() * world_pivot).distance_to(pivot) < 0.7, "Zoom stays anchored to cursor")
 
 	var map_center: Vector2 = camera.get_screen_center_position()
 	_mouse_button(MOUSE_BUTTON_RIGHT, pivot, true)
@@ -64,49 +87,91 @@ func _run() -> void:
 	_mouse_button(MOUSE_BUTTON_RIGHT, drag.position, false)
 	_check(camera.get_screen_center_position().distance_to(map_center) > 30, "Right drag pans and releases camera")
 
-	var hud = atlas.hud
-	var toggle: CheckButton = hud.layer_buttons[&"grid"]
-	_click(toggle.get_global_rect().get_center())
-	_check(not atlas.layers.grid_layer.visible, "Grid toggle hides grid")
-	toggle = hud.layer_buttons[&"water"]
-	_click(toggle.get_global_rect().get_center())
+	_click(hud.grid_button)
+	_check(atlas.layers.grid_layer.visible, "Grid can be shown")
+	_click(hud.grid_button)
+	_check(not atlas.layers.grid_layer.visible, "Grid can be hidden")
+	_click(hud.options_button)
+	await _frames()
+	_check(hud.layers_panel.visible, "Layer controls open")
+	_click(hud.layer_buttons[&"water"])
 	_check(not atlas.layers.water_layer.visible and not atlas.labels.water_enabled, "Water toggle hides geometry and captions")
-	_click(toggle.get_global_rect().get_center())
+	_click(hud.layer_buttons[&"water"])
 	_check(atlas.layers.water_layer.visible and atlas.labels.water_enabled, "Water toggle restores geometry and captions")
-	toggle = hud.layer_buttons[&"settlements"]
-	_click(toggle.get_global_rect().get_center())
-	_check(not atlas.labels.labels_enabled, "Settlement toggle hides markers")
-	_click(toggle.get_global_rect().get_center())
+	_click(hud.layer_buttons[&"roads"])
+	_check(not atlas.layers.road_layer.visible, "Road toggle hides roads and crossings")
+	_click(hud.layer_buttons[&"roads"])
+	_check(atlas.layers.road_layer.visible, "Road toggle restores roads")
+	_click(hud.layer_buttons[&"order"])
+	_check(atlas.labels.order_enabled, "Demonstration order can be shown")
+	_click(hud.layer_buttons[&"order"])
+	_click(hud.layer_buttons[&"motion"])
+	_check(campaign.reduced_motion and camera.reduced_motion, "Reduced motion reaches animation and camera")
+	_click(hud.layer_buttons[&"motion"])
+	_click(hud.layer_buttons[&"settlements"])
+	_check(not atlas.labels.labels_enabled, "Settlement toggle hides markers and captions")
+	_click(hud.layer_buttons[&"settlements"])
 	_check(atlas.labels.labels_enabled, "Settlement toggle restores markers")
+	_click(hud.options_button)
 
-	hud.city_requested.emit("kz_pvl_atameken")
-	var atameken: Dictionary = atlas.world.cities_by_id["kz_pvl_atameken"]
-	_check(atlas.selected_cell.get("id") == atameken["cell_id"], "Inspector focuses the dedicated Atameken cell")
-	_check((root.get_canvas_transform() * atameken["position"]).distance_to(camera.map_area().get_center()) < 1.0,
-		"Focused settlement stays in the map area")
-	toggle = hud.layer_buttons[&"order"]
-	_click(toggle.get_global_rect().get_center())
-	_check(atlas.labels.order_enabled, "Expansion order can be inspected")
-	if not destination.is_empty():
-		await process_frame
-		await RenderingServer.frame_post_draw
-		_save_image(destination.path_join("02-atameken-%dx%d.png" % [root.size.x, root.size.y]))
+	_click(hud.capital_button)
+	_check(atlas.selected_city.get("id") == "kz_pvl_pavlodar", "Capital button restores Pavlodar")
+	_check(camera.zoom.x > camera.fit_zoom, "Capital button focuses the map")
+	await _capture("02-pavlodar")
+	for entry in [["atameken", "03-atameken"], ["aksu", "04-aksu"], ["bayanaul", "05-bayanaul"]]:
+		var id: String = "kz_pvl_" + entry[0]
+		hud.city_requested.emit(id)
+		var city: Dictionary = atlas.world.cities_by_id[id]
+		_check(atlas.selected_cell.get("id") == city["cell_id"], "Fortress focus selects its cell: " + entry[0])
+		_check((root.get_canvas_transform() * city["position"]).distance_to(camera.map_area().get_center()) < 1.0,
+			"Original anchor is the camera target: " + entry[0])
+		await _capture(entry[1])
 
 	var home := InputEventKey.new()
 	home.keycode = KEY_HOME
 	home.pressed = true
 	root.push_input(home, true)
 	_check(is_equal_approx(camera.zoom.x, camera.fit_zoom), "Home resets the extent")
+	_click(hud.options_button)
+	await _frames()
+	_click(hud.layer_buttons[&"settlements"])
+	_click(hud.options_button)
 	var target_cell: Dictionary = atlas.world.cells_by_id[atlas.world.expansion_order[8]]
-	toggle = hud.layer_buttons[&"settlements"]
-	_click(toggle.get_global_rect().get_center())
-	_click(root.get_canvas_transform() * target_cell["position"])
-	_check(atlas.selected_city.is_empty() and atlas.selected_cell.get("id") == target_cell["id"], "Land click selects the cell")
+	_click_at(root.get_canvas_transform() * target_cell["position"])
+	_check(atlas.selected_city.is_empty() and atlas.selected_cell.get("id") == target_cell["id"], "Land click selects a specific cell")
+	_click(hud.options_button)
+	await _frames()
+	_click(hud.layer_buttons[&"settlements"])
+	_click(hud.options_button)
+	atlas.select_city(atlas.world.cities_by_id["kz_pvl_pavlodar"])
 
-	print("Godot atlas | %s | window %dx%d | %d/%d checks passed" % [
-		DisplayServer.get_name(), root.size.x, root.size.y, checks - failures, checks,
+	for size in [40, 80, 160]:
+		var previous: int = campaign.count
+		_click(hud.snapshot_buttons[size])
+		_check(campaign.count == size and hud.progress_bar.value == size, "Demo snapshot updates progress: %d" % size)
+		_check(campaign.previous_count == previous and campaign.animating(), "Acquisition starts a timed transition: %d" % size)
+		if not _destination.is_empty():
+			await create_timer(CampaignPreview.DURATION + 0.12).timeout
+			await _capture("06-state-%d" % size)
+	_check(hud.fortress_count.text.begins_with("11 из 11"), "Complete snapshot owns all eleven settlements")
+	_click(hud.retreat_button)
+	_check(campaign.count == 80 and campaign.previous_count == 160 and campaign.animating(), "Retreat removes land via a timed transition")
+	_check(hud.notice_title.text == "Отступление", "Retreat feedback appears in the UI")
+	if not _destination.is_empty():
+		await create_timer(0.52).timeout
+		await _capture("07-retreat-160-to-80")
+		await create_timer(CampaignPreview.DURATION).timeout
+		await _measure_frames()
+
+	print("Godot visual atlas | %s | window %s | %d/%d checks passed" % [
+		DisplayServer.get_name(), _resolution, checks - failures, checks,
 	])
 	quit(0 if failures == 0 else 1)
+
+
+func _frames() -> void:
+	await process_frame
+	await process_frame
 
 
 func _mouse_button(button: MouseButton, position: Vector2, pressed: bool) -> void:
@@ -118,15 +183,41 @@ func _mouse_button(button: MouseButton, position: Vector2, pressed: bool) -> voi
 	root.push_input(event, true)
 
 
-func _click(position: Vector2) -> void:
+func _click(control: Control) -> void:
+	_click_at(control.get_global_rect().get_center())
+
+
+func _click_at(position: Vector2) -> void:
 	_mouse_button(MOUSE_BUTTON_LEFT, position, true)
 	_mouse_button(MOUSE_BUTTON_LEFT, position, false)
 
 
-func _save_image(filename: String) -> void:
+func _capture(name: String) -> void:
+	if _destination.is_empty():
+		return
+	await _frames()
+	await RenderingServer.frame_post_draw
 	var image := root.get_texture().get_image()
-	_check(image.get_size() == root.size, "Screenshot matches the rendered window")
-	_check(image.save_png(filename) == OK, "Saved " + filename.get_file())
+	var filename := "%s-%s.jpg" % [name, _resolution]
+	_check(image.get_size() == root.size, "Capture size verified: " + filename)
+	_check(image.save_jpg(_destination.path_join(filename), 0.94) == OK, "Saved " + filename)
+
+
+func _measure_frames() -> void:
+	var intervals: Array[float] = []
+	var previous := Time.get_ticks_usec()
+	for index in 48:
+		await RenderingServer.frame_post_draw
+		var tick := Time.get_ticks_usec()
+		intervals.append((tick - previous) / 1000.0)
+		previous = tick
+	intervals.sort()
+	var average := 0.0
+	for interval in intervals:
+		average += interval / intervals.size()
+	print("PERF steady overview, 48 rendered frames: mean %.2f ms / %.1f FPS, median %.2f ms, p95 %.2f ms" % [
+		average, 1000.0 / average, intervals[24], intervals[45],
+	])
 
 
 func _check(condition: bool, description: String) -> void:

@@ -4,238 +4,442 @@ signal layer_changed(layer_id: StringName, enabled: bool)
 signal city_requested(id: String)
 signal fit_requested
 signal capital_requested
+signal selection_focus_requested
+signal snapshot_requested(count: int)
+signal retreat_requested
+signal motion_changed(reduced: bool)
 
-const HEADING := preload("res://assets/fonts/alegreya/Alegreya.ttf")
-const BODY := preload("res://assets/fonts/manrope/Manrope.ttf")
-const GOLD := Color("#d4b379")
-const CREAM := Color("#f3e7cc")
-const MUTED := Color("#bbc8bf")
-const PANEL := Color("#132123")
-const BACKGROUND := Color("#101c1e")
-const EDGE := Color("#64583e")
+const STYLES := preload("res://src/ui/visual_style.gd")
+const PORTRAITS := {
+	"capital": preload("res://assets/stage02/portraits/capital.webp"),
+	"fortress": preload("res://assets/stage02/portraits/fortress.webp"),
+	"outpost": preload("res://assets/stage02/portraits/outpost.webp"),
+	"mountain": preload("res://assets/stage02/portraits/mountain.webp"),
+}
+const RESOURCE_ICONS := [
+	preload("res://assets/stage02/ui/gold.png"), preload("res://assets/stage02/ui/grain.png"),
+	preload("res://assets/stage02/ui/force.png"), preload("res://assets/stage02/ui/horse.png"),
+]
+const BANNER := preload("res://assets/stage02/ui/banner.png")
+const CREST := preload("res://assets/stage02/ui/crest.png")
 
+var world: WorldDefinition
+var campaign: CampaignPreview
 var city_picker: OptionButton
-var selection_name: Label
-var selection_role: Label
 var coordinates: Label
-var selection_cell: Label
-var selection_note: Label
-var status: Label
-var candidates: Array[String] = []
+var selected_name: Label
+var card_kind: Label
+var selected_role: Label
+var selected_control: Label
+var selected_id: Label
+var portrait: TextureRect
+var inspector_panel: PanelContainer
+var layers_panel: PanelContainer
+var progress_bar: ProgressBar
+var progress_count: Label
+var fortress_count: Label
+var day_label: Label
+var notice_panel: PanelContainer
+var notice_title: Label
+var notice_delta: Label
+var notice_timer: Timer
+var retreat_button: Button
+var grid_button: Button
+var options_button: Button
+var fit_button: Button
+var capital_button: Button
+var close_card_button: Button
+var focus_button: Button
 var layer_buttons: Dictionary = {}
-var body_font: FontVariation
+var snapshot_buttons: Dictionary = {}
+var resource_values: Array[Label] = []
+var goals: Array[Label] = []
+var candidates: Array[String] = []
+var last_city: Dictionary = {}
+var last_cell: Dictionary = {}
+var last_step := 0
 
 
-func configure(world: WorldDefinition) -> void:
-	body_font = FontVariation.new()
-	body_font.base_font = BODY
-	body_font.variation_opentype = {"wght": 540}
-	theme = _make_theme()
+func configure(data: WorldDefinition, preview: CampaignPreview) -> void:
+	world = data
+	campaign = preview
+	theme = STYLES.make_theme()
 	_build_header()
-	_build_layers(world.start_ids.size(), world.cells.size())
-	_build_inspector(world.cities)
-	_build_footer(String(world.manifest["attribution"]))
+	_build_faction()
+	_build_campaign_control()
+	_build_inspector()
+	_build_progress()
+	_build_nav()
+	_build_layer_picker()
+	_build_notice()
+	_build_credits()
+	_refresh_campaign()
+	campaign.changed.connect(_on_preview_changed)
 
 
 func show_error() -> void:
-	var label := Label.new()
-	label.text = "Данные атласа недоступны. См. docs/STAGE_01_RESULTS.md."
-	label.position = Vector2(30, 30)
-	add_child(label)
+	add_child(_label("Не удалось открыть данные области.", 25, STYLES.CREAM))
 
 
 func show_selection(city: Dictionary, cell: Dictionary, expansion_step: int) -> void:
-	if not city.is_empty():
-		selection_name.text = city["name"]
-		selection_role.text = "%s · %s" % [city["role"], city["rank"]]
-		coordinates.text = "%.5f° с. ш.\n%.5f° в. д." % [city["latitude"], city["longitude"]]
-		city_picker.select(candidates.find(city["id"]) + 1)
-	elif not cell.is_empty():
-		selection_name.text = "Территория"
-		selection_role.text = "Игровая клетка"
-		coordinates.text = "%.5f° с. ш.\n%.5f° в. д." % [cell["latitude"], cell["longitude"]]
-		city_picker.select(0)
-	else:
-		selection_name.text = "Выберите объект"
-		selection_role.text = "Поселение или клетка"
-		coordinates.text = "—"
-		city_picker.select(0)
-	selection_cell.text = cell.get("id", "—")
-	var step_text := "Очередь освоения · %d" % expansion_step if expansion_step > 0 else ""
-	selection_note.text = ("Стартовая · " if cell.get("is_start", false) else "") + step_text
+	last_city = city
+	last_cell = cell
+	last_step = expansion_step
+	_update_card()
+	inspector_panel.visible = not cell.is_empty()
 
 
-func show_cursor(world_position: Vector2, visible_on_map: bool) -> void:
-	status.text = "X %7.1f   Y %7.1f" % [world_position.x, world_position.y] if visible_on_map else ""
+func _update_card() -> void:
+	var city := last_city
+	var cell := last_cell
+	var known_city := not city.is_empty()
+	var owned := campaign.controls(cell.get("id", ""))
+	portrait.visible = known_city
+	portrait.texture = PORTRAITS[STYLES.castle_kind(city)] if known_city else null
+	selected_name.text = city.get("name", "Земли области")
+	selected_role.text = "%s  ·  ранг %s" % [city.get("role", "Территория"), city.get("rank", "—")] if known_city else "Игровая территория"
+	selected_control.text = "Во владении ханства" if owned else "Нейтральные земли"
+	selected_control.add_theme_color_override("font_color", Color("#a6dfce") if owned else STYLES.GOLD)
+	card_kind.text = "КРЕПОСТЬ" if known_city else "ТЕРРИТОРИЯ"
+	selected_id.text = "Очередь освоения · %d" % last_step if last_step > 0 else ""
+	var point_data := city if known_city else cell
+	coordinates.text = "%.5f° с. ш.   %.5f° в. д." % [point_data["latitude"], point_data["longitude"]] if not point_data.is_empty() else "—"
+	city_picker.select(candidates.find(city.get("id", "")) + 1)
 
 
 func _build_header() -> void:
-	var background := Panel.new()
-	background.add_theme_stylebox_override("panel", _style(BACKGROUND, EDGE, 0))
-	_mount(background, Rect2(0, 0, 1, 0), Rect2(0, 0, 0, 70))
-	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 16)
-	_mount(bar, Rect2(0, 0, 1, 0), Rect2(24, 0, -48, 70))
-	var title := _label("Rise of Khanate", 31, GOLD, true)
-	bar.add_child(title)
-	var separator := VSeparator.new()
-	bar.add_child(separator)
-	bar.add_child(_label("Атлас Павлодарской области", 18, CREAM))
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bar.add_child(spacer)
-	var fit := _button("Вся область", "Обзор границ области (Home)")
-	fit.pressed.connect(func() -> void: fit_requested.emit())
-	bar.add_child(fit)
-	var capital := _button("К Павлодару", "Приблизить столицу")
-	capital.pressed.connect(func() -> void: capital_requested.emit())
-	bar.add_child(capital)
+	var header := _shell(Rect2(0, 0, 1, 0), Rect2(10, 8, -20, 70), STYLES.PANEL, 9)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	header.add_child(row)
+	var brand := HBoxContainer.new()
+	brand.custom_minimum_size.x = 235
+	brand.add_theme_constant_override("separation", 12)
+	brand.add_child(_picture(CREST, Vector2(46, 46)))
+	var title := _label("Rise of\nKhanate", 29, STYLES.GOLD, true)
+	title.add_theme_constant_override("line_spacing", -12)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	brand.add_child(title)
+	row.add_child(brand)
+
+	var labels := ["Золото", "Провизия", "Военная мощь", "Логистика"]
+	for index in labels.size():
+		var block := PanelContainer.new()
+		block.add_theme_stylebox_override("panel", STYLES.plate(STYLES.BUTTON, 5))
+		block.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(block)
+		var content := HBoxContainer.new()
+		content.add_theme_constant_override("separation", 11)
+		block.add_child(content)
+		content.add_child(_picture(RESOURCE_ICONS[index], Vector2(38, 38)))
+		var lines := VBoxContainer.new()
+		lines.add_theme_constant_override("separation", -1)
+		lines.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		content.add_child(lines)
+		lines.add_child(_label(labels[index], 14, STYLES.GOLD))
+		var value := _label("", 26, STYLES.CREAM, true)
+		resource_values.append(value)
+		lines.add_child(value)
+	var calendar := VBoxContainer.new()
+	calendar.custom_minimum_size.x = 134
+	calendar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	calendar.add_theme_constant_override("separation", 0)
+	day_label = _label("", 21, STYLES.CREAM, true)
+	day_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var mode := _label("ДЕМО КАМПАНИИ", 12, STYLES.GOLD)
+	mode.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	calendar.add_child(day_label)
+	calendar.add_child(mode)
+	row.add_child(calendar)
 
 
-func _build_layers(start_count: int, cell_count: int) -> void:
-	var content := _panel(Rect2(0, 0, 0, 0), Rect2(24, 96, 220, 339))
-	content.add_child(_label("Слои карты", 24, GOLD, true))
-	content.add_child(HSeparator.new())
-	var layers := {
-		&"boundary": "Граница области",
-		&"water": "Реки и водоёмы",
-		&"settlements": "Поселения",
-		&"grid": "Игровая сетка",
-		&"start": "Стартовые земли",
-		&"order": "Порядок освоения",
-	}
-	for id: StringName in layers:
-		var toggle := CheckButton.new()
-		toggle.name = String(id)
-		toggle.text = layers[id]
-		toggle.set_pressed_no_signal(id != &"order")
-		toggle.toggled.connect(func(enabled: bool) -> void: layer_changed.emit(id, enabled))
-		toggle.focus_mode = Control.FOCUS_NONE
-		layer_buttons[id] = toggle
-		content.add_child(toggle)
-	content.add_child(HSeparator.new())
-	content.add_child(_label("%d стартовых из %d клеток" % [start_count, cell_count], 13, MUTED))
+func _build_faction() -> void:
+	var faction := _column(_shell(Rect2(), Rect2(15, 101, 207, 107)), 4)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
+	head.add_child(_picture(BANNER, Vector2(47, 76)))
+	var names := VBoxContainer.new()
+	names.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	names.add_theme_constant_override("separation", 1)
+	var name := _label("Павлодарское\nханство", 23, STYLES.CREAM, true)
+	name.add_theme_constant_override("line_spacing", -4)
+	names.add_child(name)
+	names.add_child(_label("Кампания в Прииртышье", 11, STYLES.MUTED))
+	head.add_child(names)
+	faction.add_child(head)
 
-	var help := _panel(Rect2(0, 1, 0, 0), Rect2(24, -157, 225, 106))
-	help.add_child(_label("Управление", 18, GOLD, true))
-	help.add_child(_label("Колесо · масштаб\nПКМ / WASD · перемещение", 13, MUTED))
+	var panel := _column(_shell(Rect2(), Rect2(15, 221, 207, 193)), 7)
+	panel.add_child(_label("Цели кампании", 23, STYLES.GOLD, true))
+	panel.add_child(HSeparator.new())
+	for index in 4:
+		var goal := _label("", 13, STYLES.CREAM)
+		goal.custom_minimum_size.y = 23
+		panel.add_child(goal)
+		goals.append(goal)
 
 
-func _build_inspector(cities: Array[Dictionary]) -> void:
-	var info := _panel(Rect2(1, 0, 0, 0), Rect2(-294, 96, 270, 333))
-	info.add_child(_label("Поселения", 24, GOLD, true))
+func _build_campaign_control() -> void:
+	var box := _column(_shell(Rect2(0, 1, 0, 0), Rect2(15, -263, 207, 140)), 6)
+	box.add_child(_label("Ход кампании", 21, STYLES.GOLD, true))
+	var chapters := HBoxContainer.new()
+	chapters.add_theme_constant_override("separation", 4)
+	var names := ["Начало кампании", "Раннее развитие", "Половина области", "Завершение кампании"]
+	for index in CampaignPreview.STATES.size():
+		var count: int = CampaignPreview.STATES[index]
+		var button := _button(str(count), "%s · %d клеток" % [names[index], count], 35)
+		button.toggle_mode = true
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(func() -> void: snapshot_requested.emit(count))
+		snapshot_buttons[count] = button
+		chapters.add_child(button)
+	box.add_child(chapters)
+	retreat_button = _button("Отступление", "Показать потерю земель до предыдущего состояния", 34)
+	retreat_button.pressed.connect(func() -> void: retreat_requested.emit())
+	box.add_child(retreat_button)
+
+	var legend := _column(_shell(Rect2(0, 1, 0, 0), Rect2(15, -108, 207, 77)), 3)
+	legend.add_child(_legend_entry("Владения ханства", Color("#398b90")))
+	legend.add_child(_legend_entry("Нейтральные земли", Color("#947653")))
+
+
+func _build_inspector() -> void:
+	inspector_panel = _shell(Rect2(1, 0, 0, 0), Rect2(-283, 105, 268, 375), STYLES.PANEL, 12)
+	var column := _column(inspector_panel, 6)
+	var head := HBoxContainer.new()
+	card_kind = _label("", 12, STYLES.GOLD)
+	card_kind.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(card_kind)
+	close_card_button = _button("×", "Свернуть карточку", 28)
+	close_card_button.custom_minimum_size.x = 33
+	close_card_button.pressed.connect(func() -> void: inspector_panel.hide())
+	head.add_child(close_card_button)
+	column.add_child(head)
+	portrait = _picture(PORTRAITS["capital"], Vector2(240, 125))
+	portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	column.add_child(portrait)
+	selected_name = _label("", 36, STYLES.CREAM, true)
+	column.add_child(selected_name)
+	selected_role = _label("", 15, STYLES.GOLD)
+	column.add_child(selected_role)
+	column.add_child(HSeparator.new())
+	selected_control = _label("", 15, STYLES.CREAM)
+	column.add_child(selected_control)
+	coordinates = _label("", 13, STYLES.MUTED)
+	column.add_child(coordinates)
+	selected_id = _label("", 13, STYLES.MUTED)
+	column.add_child(selected_id)
+	focus_button = _button("Приблизить на карте", "Показать выбранную точку крупным планом", 37)
+	focus_button.pressed.connect(func() -> void: selection_focus_requested.emit())
+	column.add_child(focus_button)
+
+
+func _build_progress() -> void:
+	var panel := _column(_shell(Rect2(1, 1, 0, 0), Rect2(-283, -143, 268, 112)), 4)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.add_child(_picture(CREST, Vector2(35, 36)))
+	row.add_child(_label("Освоение области", 25, STYLES.GOLD, true))
+	panel.add_child(row)
+	progress_bar = ProgressBar.new()
+	progress_bar.max_value = world.cells.size()
+	progress_bar.show_percentage = false
+	progress_bar.custom_minimum_size.y = 11
+	panel.add_child(progress_bar)
+	var stats := HBoxContainer.new()
+	progress_count = _label("", 13, STYLES.CREAM)
+	progress_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fortress_count = _label("", 12, STYLES.MUTED)
+	stats.add_child(progress_count)
+	stats.add_child(fortress_count)
+	panel.add_child(stats)
+
+
+func _build_nav() -> void:
+	var shell := _shell(Rect2(0.5, 1, 0, 0), Rect2(-265, -81, 530, 52), STYLES.PANEL, 7)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	shell.add_child(row)
+	fit_button = _button("Вся область", "Обзор всей области · Home", 38)
+	fit_button.pressed.connect(func() -> void: fit_requested.emit())
+	row.add_child(fit_button)
+	capital_button = _button("К столице", "Вернуться в Павлодар", 38)
+	capital_button.pressed.connect(func() -> void: capital_requested.emit())
+	row.add_child(capital_button)
 	city_picker = OptionButton.new()
-	city_picker.name = "SettlementPicker"
-	city_picker.custom_minimum_size.y = 36
 	city_picker.fit_to_longest_item = false
-	city_picker.add_item("Выбрать поселение")
-	for city in cities:
+	city_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	city_picker.custom_minimum_size.x = 138
+	city_picker.add_item("Крепости")
+	for city in world.cities:
 		city_picker.add_item(city["display_name"])
 		candidates.append(city["id"])
 	city_picker.item_selected.connect(func(index: int) -> void:
 		if index > 0:
-			city_requested.emit(candidates[index - 1])
-	)
-	info.add_child(city_picker)
-	info.add_child(HSeparator.new())
-	selection_name = _label("", 35, CREAM, true)
-	info.add_child(selection_name)
-	selection_role = _label("", 14, GOLD)
-	info.add_child(selection_role)
-	info.add_child(_label("Координаты WGS 84", 13, MUTED))
-	coordinates = _label("", 17, CREAM)
-	info.add_child(coordinates)
-	var cell_caption := _label("Игровая клетка", 13, MUTED)
-	info.add_child(cell_caption)
-	selection_cell = _label("", 14, CREAM)
-	info.add_child(selection_cell)
-	selection_note = _label("", 13, Color("#9ed1c8"))
-	info.add_child(selection_note)
+			city_requested.emit(candidates[index - 1]))
+	row.add_child(city_picker)
+	grid_button = _button("Сетка", "Показать границы игровых клеток", 38)
+	grid_button.toggle_mode = true
+	grid_button.toggled.connect(func(on: bool) -> void: layer_changed.emit(&"grid", on))
+	row.add_child(grid_button)
+	options_button = _button("Слои", "Видимость слоёв и режим движения", 38)
+	options_button.pressed.connect(func() -> void: layers_panel.visible = not layers_panel.visible)
+	row.add_child(options_button)
 
 
-func _build_footer(attribution: String) -> void:
-	var background := Panel.new()
-	background.add_theme_stylebox_override("panel", _style(BACKGROUND, EDGE, 0))
-	_mount(background, Rect2(0, 1, 1, 0), Rect2(0, -38, 0, 38))
+func _build_layer_picker() -> void:
+	layers_panel = _shell(Rect2(0.5, 1, 0, 0), Rect2(29, -379, 235, 293))
+	var box := _column(layers_panel, 3)
+	box.add_child(_label("Слои и движение", 21, STYLES.GOLD, true))
+	layer_buttons[&"grid"] = grid_button
+	var titles := {
+		&"water": "Водоёмы", &"roads": "Дороги и переправы", &"settlements": "Крепости",
+		&"boundary": "Контур области", &"start": "Владения", &"order": "Номера освоения",
+	}
+	for id: StringName in titles:
+		var toggle := CheckButton.new()
+		toggle.text = titles[id]
+		toggle.set_pressed_no_signal(id != &"order")
+		toggle.toggled.connect(func(on: bool) -> void: layer_changed.emit(id, on))
+		box.add_child(toggle)
+		layer_buttons[id] = toggle
+	var motion := CheckButton.new()
+	motion.text = "Уменьшить движение"
+	motion.toggled.connect(func(on: bool) -> void: motion_changed.emit(on))
+	box.add_child(motion)
+	layer_buttons[&"motion"] = motion
+	layers_panel.hide()
+
+
+func _build_notice() -> void:
+	notice_panel = _shell(Rect2(0.5, 0, 0, 0), Rect2(-147, 90, 294, 74), STYLES.PANEL, 9)
+	notice_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box := _column(notice_panel, 1)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	notice_title = _label("", 22, STYLES.GOLD, true)
+	notice_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	notice_delta = _label("", 13, STYLES.CREAM)
+	notice_delta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(notice_title)
+	box.add_child(notice_delta)
+	notice_timer = Timer.new()
+	notice_timer.one_shot = true
+	notice_timer.timeout.connect(notice_panel.hide)
+	add_child(notice_timer)
+	notice_panel.hide()
+
+
+func _build_credits() -> void:
+	var credits := _label(world.manifest["attribution"], 10, Color("#c7c9ac"))
+	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	credits.add_theme_color_override("font_outline_color", Color("#111a16"))
+	credits.add_theme_constant_override("outline_size", 5)
+	_mount(credits, Rect2(0, 1, 1, 0), Rect2(20, -22, -40, 19))
+
+
+func _refresh_campaign() -> void:
+	var count := campaign.count
+	var values: Array = CampaignPreview.RESOURCES[count]
+	for index in values.size():
+		var n: int = values[index]
+		resource_values[index].text = "%d %03d" % [n / 1000, n % 1000] if n >= 1000 else str(n)
+	var castles := 0
+	for city in world.cities:
+		if campaign.controls(city["cell_id"]):
+			castles += 1
+	var non_capital := maxi(0, castles - 1)
+	var current_goals := [
+		["Удержать Павлодар", true],
+		["Освоить 3 крепости  %d/3" % mini(non_capital, 3), non_capital >= 3],
+		["Освоить 80 клеток  %d/80" % mini(count, 80), count >= 80],
+		["Объединить область", count == 160],
+	]
+	for index in goals.size():
+		goals[index].text = ("✓   " if current_goals[index][1] else "◇   ") + current_goals[index][0]
+		goals[index].add_theme_color_override("font_color", Color("#b9e2cd") if current_goals[index][1] else STYLES.CREAM)
+	progress_bar.value = count
+	progress_count.text = "%d / %d земель" % [count, world.cells.size()]
+	fortress_count.text = "%d из %d крепостей" % [castles, world.cities.size()]
+	day_label.text = "День %d" % [1, 12, 24, 50][CampaignPreview.STATES.find(count)]
+	retreat_button.disabled = count == CampaignPreview.STATES[0]
+	for size in snapshot_buttons:
+		snapshot_buttons[size].set_pressed_no_signal(size == count)
+	_update_card()
+
+
+func _on_preview_changed(previous: int, current: int) -> void:
+	_refresh_campaign()
+	var acquisition := current > previous
+	var color := STYLES.GOLD if acquisition else Color("#eea47f")
+	notice_title.text = "Расширение владений" if acquisition else "Отступление"
+	notice_title.add_theme_color_override("font_color", color)
+	notice_delta.text = "%s%d клеток  ·  %d / 160" % ["+" if acquisition else "−", absi(current - previous), current]
+	notice_panel.show()
+	notice_timer.start(3.4)
+
+
+func _legend_entry(text: String, tint: Color) -> HBoxContainer:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 20)
-	_mount(row, Rect2(0, 1, 1, 0), Rect2(24, -38, -48, 38))
-	row.add_child(_label("Географическая основа", 13, GOLD))
-	var credits := _label(attribution, 13, MUTED)
-	credits.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(credits)
-	status = _label("", 13, MUTED)
-	row.add_child(status)
+	row.add_theme_constant_override("separation", 7)
+	var swatch := Panel.new()
+	swatch.add_theme_stylebox_override("panel", STYLES.solid(tint, STYLES.GOLD))
+	swatch.custom_minimum_size = Vector2(15, 13)
+	swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(swatch)
+	row.add_child(_label(text, 13, STYLES.CREAM))
+	return row
 
 
-func _panel(anchors: Rect2, placement: Rect2) -> VBoxContainer:
-	var shell := PanelContainer.new()
-	shell.add_theme_stylebox_override("panel", _style(PANEL, EDGE))
-	_mount(shell, anchors, placement)
-	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 8)
-	shell.add_child(body)
-	return body
+func _picture(texture: Texture2D, size: Vector2) -> TextureRect:
+	var picture := TextureRect.new()
+	picture.texture = texture
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.custom_minimum_size = size
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return picture
 
 
-func _mount(control: Control, anchors: Rect2, placement: Rect2) -> void:
-	add_child(control)
-	control.anchor_left = anchors.position.x
-	control.anchor_top = anchors.position.y
-	control.anchor_right = anchors.end.x
-	control.anchor_bottom = anchors.end.y
-	control.offset_left = placement.position.x
-	control.offset_top = placement.position.y
-	control.offset_right = placement.end.x
-	control.offset_bottom = placement.end.y
+func _button(text: String, tooltip: String, height: float) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.tooltip_text = tooltip
+	button.custom_minimum_size = Vector2(30, height)
+	return button
 
 
-func _label(value: String, size: int, color: Color, serif := false) -> Label:
+func _label(text: String, size: int, color: Color, heading := false) -> Label:
 	var label := Label.new()
-	label.text = value
-	label.add_theme_font_override("font", HEADING if serif else body_font)
-	label.add_theme_font_size_override("font_size", size)
+	label.text = text
 	label.add_theme_color_override("font_color", color)
+	label.add_theme_font_size_override("font_size", size)
+	if heading:
+		label.add_theme_font_override("font", STYLES.HEADING)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
 
 
-func _button(title: String, tooltip: String) -> Button:
-	var button := Button.new()
-	button.text = title
-	button.tooltip_text = tooltip
-	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	button.custom_minimum_size = Vector2(122, 38)
-	return button
+func _column(parent: Control, spacing: int) -> VBoxContainer:
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", spacing)
+	parent.add_child(content)
+	return content
 
 
-func _style(fill: Color, border: Color, margin := 13) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = fill
-	box.border_color = border
-	box.set_border_width_all(1)
-	box.set_corner_radius_all(4 if margin > 0 else 0)
-	box.content_margin_left = margin
-	box.content_margin_right = margin
-	box.content_margin_top = margin
-	box.content_margin_bottom = margin
-	return box
+func _shell(anchor: Rect2, rect: Rect2, texture := STYLES.PANEL, margin := 12) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", STYLES.frame(texture, margin))
+	_mount(panel, anchor, rect)
+	return panel
 
 
-func _make_theme() -> Theme:
-	var result := Theme.new()
-	result.default_font = body_font
-	result.default_font_size = 14
-	for type in ["Button", "CheckButton", "OptionButton", "PopupMenu"]:
-		result.set_color("font_color", type, CREAM)
-		result.set_color("font_hover_color", type, CREAM)
-		result.set_color("font_pressed_color", type, CREAM)
-		result.set_color("font_hover_pressed_color", type, CREAM)
-		result.set_color("font_focus_color", type, CREAM)
-	for type in ["Button", "OptionButton"]:
-		result.set_stylebox("normal", type, _style(Color("#233132"), EDGE, 8))
-		result.set_stylebox("hover", type, _style(Color("#304344"), GOLD, 8))
-		result.set_stylebox("pressed", type, _style(Color("#253d3d"), GOLD, 8))
-	result.set_stylebox("panel", "PopupMenu", _style(PANEL, EDGE, 6))
-	result.set_stylebox("hover", "PopupMenu", _style(Color("#304344"), EDGE, 5))
-	return result
+func _mount(control: Control, anchor: Rect2, rect: Rect2) -> void:
+	add_child(control)
+	control.anchor_left = anchor.position.x
+	control.anchor_top = anchor.position.y
+	control.anchor_right = anchor.end.x
+	control.anchor_bottom = anchor.end.y
+	control.offset_left = rect.position.x
+	control.offset_top = rect.position.y
+	control.offset_right = rect.end.x
+	control.offset_bottom = rect.end.y

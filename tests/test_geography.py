@@ -1,6 +1,7 @@
 """Automated geography checks for the published atlas snapshot."""
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -53,6 +54,53 @@ class GeographyTest(unittest.TestCase):
         self.assertEqual(len(self.sites), 11)
         self.assertEqual(len({site["source_id"] for site in self.sites.values()}), 11)
         self.assertEqual(len({site["cell_id"] for site in self.sites.values()}), 11)
+
+    def test_identifiers_and_capital_only_start(self):
+        ids = "\n".join(sorted(self.cells)).encode()
+        self.assertEqual(hashlib.sha256(ids).hexdigest(),
+                         "0f6fd26cdc8084d2c81c8d198ee046bf180603c3c42810329d8f4fd1fc0410c0")
+        starting_fortresses = {
+            self.cells[id_]["settlement_id"] for id_ in self.world["start_ids"]
+            if self.cells[id_]["settlement_id"] is not None
+        }
+        self.assertEqual(starting_fortresses, {atlas.CAPITAL})
+        for slug in ("atameken", "aksu"):
+            self.assertNotIn(self.sites[f"kz_pvl_{slug}"]["cell_id"], self.world["start_ids"])
+
+    def test_demo_states_are_connected_with_a_visible_outline(self):
+        for count in (5, 40, 80, 160):
+            owned = set(self.world["expansion_order"][:count])
+            self.assertEqual(len(owned), count)
+            self.assertEqual(connected(self.world["start_ids"][0], self.graph, owned), owned)
+            self.assertTrue(self.world["preview_boundaries"][str(count)])
+        self.assertLessEqual({site["cell_id"] for site in self.sites.values()}, set(self.world["expansion_order"]))
+
+    def test_local_water_references_maintain_source_positions(self):
+        local = load_file("geo/source/bayanaul_lakes.geojson")["features"]
+        output = {item["id"]: item for item in self.geography["lake_references"]}
+        self.assertEqual({item["name"] for item in output.values()}, {"Жасыбай", "Сабындыколь", "Торайгыр"})
+        self.assertEqual(len(local), 3)
+        for feature in local:
+            point = atlas.project(shape(feature["geometry"]))
+            self.assertTrue(self.region.covers(point))
+            props = feature["properties"]
+            self.assertEqual(output[props["id"]]["anchor"], atlas.to_world(*point.coords[0]))
+            self.assertEqual(output[props["id"]]["source_id"], props["source_id"])
+
+    def test_main_roads_and_crossings(self):
+        roads = load_file("geo/roads.geojson")["features"]
+        self.assertEqual(len(roads), 41)
+        self.assertEqual(len({road["properties"]["id"] for road in roads}), len(roads))
+        lines = [atlas.project(shape(road["geometry"])) for road in roads]
+        self.assertTrue(all(line.length > 0 and self.region.buffer(0.01).covers(line) for line in lines))
+        network = sh.union_all(lines)
+        for slug in ("pavlodar", "ekibastuz", "bayanaul", "aksu", "irtyshsk", "sharbakty"):
+            city = self.sites[f"kz_pvl_{slug}"]
+            point = Point(atlas.FORWARD.transform(city["longitude"], city["latitude"]))
+            self.assertLess(network.distance(point), 15_000)
+        crossing = self.geography["crossings"]
+        self.assertEqual(len(crossing), self.manifest["counts"]["drawn_crossings"])
+        self.assertTrue(crossing)
 
     def test_source_coordinates_preserved_and_inside_assigned_cell(self):
         for record in self.source_sites:

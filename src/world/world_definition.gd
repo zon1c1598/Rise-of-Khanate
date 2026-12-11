@@ -10,6 +10,10 @@ var land: Array[PackedVector2Array] = []
 var borders: Array[PackedVector2Array] = []
 var rivers: Array[Dictionary] = []
 var lakes: Array[Dictionary] = []
+var lake_references: Array[Dictionary] = []
+var roads: Array[Dictionary] = []
+var crossings: Array[Dictionary] = []
+var preview_boundaries: Dictionary = {}
 var cities: Array[Dictionary] = []
 var cells: Array[Dictionary] = []
 var cities_by_id: Dictionary = {}
@@ -43,6 +47,15 @@ func load_map() -> bool:
 			"name": lake["name"], "triangles": _paths(lake["triangles"]),
 			"rings": _paths(lake["rings"]), "anchor": point(lake["anchor"]),
 		})
+	for reference in geography["lake_references"]:
+		lake_references.append({"name": reference["name"], "anchor": point(reference["anchor"]),
+			"anchor_kind": reference["anchor_kind"]})
+	for road in geography["roads"]:
+		roads.append({"rank": road["rank"], "lines": _paths(road["lines"])})
+	for crossing in geography["crossings"]:
+		crossings.append({"position": point(crossing["position"]), "heading": crossing["heading"]})
+	for count in territory["preview_boundaries"]:
+		preview_boundaries[int(count)] = _paths(territory["preview_boundaries"][count])
 	for record in geography["settlements"]:
 		var city: Dictionary = record.duplicate()
 		city["position"] = point(record["position"])

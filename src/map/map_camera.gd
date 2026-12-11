@@ -1,8 +1,8 @@
 extends Camera2D
 ## Positions the map inside the free screen area while keeping cursor-anchored zoom.
 
-const MAP_GUTTER := Vector2(256, 85)
-const MAP_TRAILING := Vector2(318, 60)
+const MAP_GUTTER := Vector2(231, 88)
+const MAP_TRAILING := Vector2(291, 80)
 const ZOOM_RESPONSE := 16.0
 
 var world_bounds: Rect2
@@ -12,6 +12,7 @@ var zoom_pivot_screen: Vector2
 var zoom_pivot_world: Vector2
 var following_extent := true
 var active := false
+var reduced_motion := false
 
 
 func configure(bounds: Rect2) -> void:
@@ -32,9 +33,9 @@ func fit_region() -> void:
 	_frame(world_bounds.get_center(), fit_zoom)
 
 
-func focus_on(world_position: Vector2) -> void:
+func focus_on(world_position: Vector2, ratio: float = 2.75) -> void:
 	following_extent = false
-	_frame(world_position, minf(fit_zoom * 2.35, 3.0))
+	_frame(world_position, minf(fit_zoom * ratio, 4.1))
 
 
 func _frame(world_position: Vector2, scale: float) -> void:
@@ -69,7 +70,9 @@ func zoom_at(screen_point: Vector2, factor: float) -> void:
 	following_extent = false
 	zoom_pivot_screen = screen_point
 	zoom_pivot_world = get_viewport().get_canvas_transform().affine_inverse() * screen_point
-	desired_zoom = clampf(desired_zoom * factor, fit_zoom * 0.75, maxf(fit_zoom * 5.0, 3.0))
+	desired_zoom = clampf(desired_zoom * factor, fit_zoom * 0.75, maxf(fit_zoom * 5.8, 3.0))
+	if reduced_motion:
+		_apply_zoom(desired_zoom)
 
 
 func _process(delta: float) -> void:
@@ -78,6 +81,10 @@ func _process(delta: float) -> void:
 	var scale := lerpf(zoom.x, desired_zoom, 1.0 - exp(-ZOOM_RESPONSE * delta))
 	if absf(scale - desired_zoom) < 0.001:
 		scale = desired_zoom
+	_apply_zoom(scale)
+
+
+func _apply_zoom(scale: float) -> void:
 	zoom = Vector2.ONE * scale
 	global_position = zoom_pivot_world - (zoom_pivot_screen - get_viewport_rect().size * 0.5) / scale
 	_clamp_position()
