@@ -1,0 +1,996 @@
+[
+	{
+		"bought": 155,
+		"checkpoints": [
+			{
+				"day": 30,
+				"holdings": 160,
+				"resources": {
+					"gold": 1553,
+					"logistics": 237,
+					"power": 909,
+					"provisions": 2200
+				}
+			}
+		],
+		"closing": {
+			"gold": 1553,
+			"logistics": 237,
+			"power": 909,
+			"provisions": 2200
+		},
+		"fortresses": {
+			"kz_pvl_akku": {
+				"date": "2027-01-02",
+				"day": 2
+			},
+			"kz_pvl_aksu": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_aktogay": {
+				"date": "2027-01-02",
+				"day": 2
+			},
+			"kz_pvl_atameken": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_bayanaul": {
+				"date": "2027-01-15",
+				"day": 15
+			},
+			"kz_pvl_ekibastuz": {
+				"date": "2027-01-07",
+				"day": 7
+			},
+			"kz_pvl_irtyshsk": {
+				"date": "2027-01-10",
+				"day": 10
+			},
+			"kz_pvl_sharbakty": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_terenkol": {
+				"date": "2027-01-06",
+				"day": 6
+			},
+			"kz_pvl_zhelezinka": {
+				"date": "2027-01-13",
+				"day": 13
+			}
+		},
+		"game_days_processed": 30,
+		"holdings": 160,
+		"horizon_days": 30,
+		"milestones": {
+			"160": {
+				"date": "2027-01-23",
+				"day": 23
+			},
+			"40": {
+				"date": "2027-01-03",
+				"day": 3
+			},
+			"80": {
+				"date": "2027-01-10",
+				"day": 10
+			}
+		},
+		"opening": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"peak": 160,
+		"profile": "ideal",
+		"recaptured": 0,
+		"retreats": [],
+		"scenario": "ideal_30",
+		"spent_power": 2790
+	},
+	{
+		"bought": 155,
+		"checkpoints": [
+			{
+				"day": 30,
+				"holdings": 160,
+				"resources": {
+					"gold": 1384,
+					"logistics": 198,
+					"power": 262,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 45,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 307,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		],
+		"closing": {
+			"gold": 1600,
+			"logistics": 307,
+			"power": 1200,
+			"provisions": 2200
+		},
+		"fortresses": {
+			"kz_pvl_akku": {
+				"date": "2027-01-03",
+				"day": 3
+			},
+			"kz_pvl_aksu": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_aktogay": {
+				"date": "2027-01-03",
+				"day": 3
+			},
+			"kz_pvl_atameken": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_bayanaul": {
+				"date": "2027-01-19",
+				"day": 19
+			},
+			"kz_pvl_ekibastuz": {
+				"date": "2027-01-09",
+				"day": 9
+			},
+			"kz_pvl_irtyshsk": {
+				"date": "2027-01-13",
+				"day": 13
+			},
+			"kz_pvl_sharbakty": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_terenkol": {
+				"date": "2027-01-08",
+				"day": 8
+			},
+			"kz_pvl_zhelezinka": {
+				"date": "2027-01-16",
+				"day": 16
+			}
+		},
+		"game_days_processed": 45,
+		"holdings": 160,
+		"horizon_days": 45,
+		"milestones": {
+			"160": {
+				"date": "2027-01-27",
+				"day": 27
+			},
+			"40": {
+				"date": "2027-01-04",
+				"day": 4
+			},
+			"80": {
+				"date": "2027-01-12",
+				"day": 12
+			}
+		},
+		"opening": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"peak": 160,
+		"profile": "stable",
+		"recaptured": 0,
+		"retreats": [],
+		"scenario": "stable_45",
+		"spent_power": 2790
+	},
+	{
+		"bought": 155,
+		"checkpoints": [
+			{
+				"day": 30,
+				"holdings": 120,
+				"resources": {
+					"gold": 1104,
+					"logistics": 144,
+					"power": 0,
+					"provisions": 1824
+				}
+			},
+			{
+				"day": 60,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 231,
+					"power": 945,
+					"provisions": 2200
+				}
+			}
+		],
+		"closing": {
+			"gold": 1600,
+			"logistics": 231,
+			"power": 945,
+			"provisions": 2200
+		},
+		"fortresses": {
+			"kz_pvl_akku": {
+				"date": "2027-01-05",
+				"day": 5
+			},
+			"kz_pvl_aksu": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_aktogay": {
+				"date": "2027-01-05",
+				"day": 5
+			},
+			"kz_pvl_atameken": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_bayanaul": {
+				"date": "2027-01-30",
+				"day": 30
+			},
+			"kz_pvl_ekibastuz": {
+				"date": "2027-01-13",
+				"day": 13
+			},
+			"kz_pvl_irtyshsk": {
+				"date": "2027-01-19",
+				"day": 19
+			},
+			"kz_pvl_sharbakty": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_terenkol": {
+				"date": "2027-01-12",
+				"day": 12
+			},
+			"kz_pvl_zhelezinka": {
+				"date": "2027-01-26",
+				"day": 26
+			}
+		},
+		"game_days_processed": 60,
+		"holdings": 160,
+		"horizon_days": 60,
+		"milestones": {
+			"160": {
+				"date": "2027-02-13",
+				"day": 44
+			},
+			"40": {
+				"date": "2027-01-05",
+				"day": 5
+			},
+			"80": {
+				"date": "2027-01-19",
+				"day": 19
+			}
+		},
+		"opening": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"peak": 160,
+		"profile": "average",
+		"recaptured": 0,
+		"retreats": [],
+		"scenario": "average_60",
+		"spent_power": 2790
+	},
+	{
+		"bought": 164,
+		"checkpoints": [
+			{
+				"day": 30,
+				"holdings": 101,
+				"resources": {
+					"gold": 1010,
+					"logistics": 155,
+					"power": 4,
+					"provisions": 1670
+				}
+			},
+			{
+				"day": 60,
+				"holdings": 160,
+				"resources": {
+					"gold": 1519,
+					"logistics": 218,
+					"power": 321,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 90,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 342,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		],
+		"closing": {
+			"gold": 1600,
+			"logistics": 342,
+			"power": 1200,
+			"provisions": 2200
+		},
+		"fortresses": {
+			"kz_pvl_akku": {
+				"date": "2027-01-05",
+				"day": 5
+			},
+			"kz_pvl_aksu": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_aktogay": {
+				"date": "2027-01-05",
+				"day": 5
+			},
+			"kz_pvl_atameken": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_bayanaul": {
+				"date": "2027-02-03",
+				"day": 34
+			},
+			"kz_pvl_ekibastuz": {
+				"date": "2027-01-19",
+				"day": 19
+			},
+			"kz_pvl_irtyshsk": {
+				"date": "2027-01-26",
+				"day": 26
+			},
+			"kz_pvl_sharbakty": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_terenkol": {
+				"date": "2027-01-13",
+				"day": 13
+			},
+			"kz_pvl_zhelezinka": {
+				"date": "2027-02-01",
+				"day": 32
+			}
+		},
+		"game_days_processed": 90,
+		"holdings": 160,
+		"horizon_days": 90,
+		"milestones": {
+			"160": {
+				"date": "2027-02-23",
+				"day": 54
+			},
+			"40": {
+				"date": "2027-01-05",
+				"day": 5
+			},
+			"80": {
+				"date": "2027-01-23",
+				"day": 23
+			}
+		},
+		"opening": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"peak": 160,
+		"profile": "interruptions",
+		"recaptured": 9,
+		"retreats": [
+			{
+				"cells": 3,
+				"date": "2027-01-24",
+				"day": 24
+			},
+			{
+				"cells": 3,
+				"date": "2027-02-21",
+				"day": 52
+			},
+			{
+				"cells": 3,
+				"date": "2027-03-14",
+				"day": 73
+			}
+		],
+		"scenario": "interruptions_90",
+		"spent_power": 2952
+	},
+	{
+		"bought": 0,
+		"checkpoints": [],
+		"closing": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"fortresses": {},
+		"game_days_processed": 0,
+		"holdings": 5,
+		"horizon_days": 180,
+		"milestones": {},
+		"opening": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"peak": 5,
+		"profile": "inactive",
+		"recaptured": 0,
+		"retreats": [],
+		"scenario": "inactivity_180",
+		"spent_power": 0
+	},
+	{
+		"bought": 155,
+		"checkpoints": [
+			{
+				"day": 30,
+				"holdings": 91,
+				"resources": {
+					"gold": 932,
+					"logistics": 156,
+					"power": 12,
+					"provisions": 1559
+				}
+			},
+			{
+				"day": 45,
+				"holdings": 160,
+				"resources": {
+					"gold": 1369,
+					"logistics": 197,
+					"power": 157,
+					"provisions": 2200
+				}
+			}
+		],
+		"closing": {
+			"gold": 1369,
+			"logistics": 197,
+			"power": 157,
+			"provisions": 2200
+		},
+		"fortresses": {
+			"kz_pvl_akku": {
+				"date": "2027-01-03",
+				"day": 3
+			},
+			"kz_pvl_aksu": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_aktogay": {
+				"date": "2027-01-03",
+				"day": 3
+			},
+			"kz_pvl_atameken": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_bayanaul": {
+				"date": "2027-02-03",
+				"day": 34
+			},
+			"kz_pvl_ekibastuz": {
+				"date": "2027-01-16",
+				"day": 16
+			},
+			"kz_pvl_irtyshsk": {
+				"date": "2027-01-20",
+				"day": 20
+			},
+			"kz_pvl_sharbakty": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_terenkol": {
+				"date": "2027-01-15",
+				"day": 15
+			},
+			"kz_pvl_zhelezinka": {
+				"date": "2027-02-01",
+				"day": 32
+			}
+		},
+		"game_days_processed": 45,
+		"holdings": 160,
+		"horizon_days": 45,
+		"milestones": {
+			"160": {
+				"date": "2027-02-13",
+				"day": 44
+			},
+			"40": {
+				"date": "2027-01-04",
+				"day": 4
+			},
+			"80": {
+				"date": "2027-01-19",
+				"day": 19
+			}
+		},
+		"opening": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"peak": 160,
+		"profile": "health_pause",
+		"recaptured": 0,
+		"retreats": [],
+		"scenario": "illness_and_leave_45",
+		"spent_power": 2790
+	},
+	{
+		"bought": 0,
+		"checkpoints": [
+			{
+				"day": 30,
+				"holdings": 5,
+				"resources": {
+					"gold": 492,
+					"logistics": 120,
+					"power": 310,
+					"provisions": 836
+				}
+			},
+			{
+				"day": 60,
+				"holdings": 5,
+				"resources": {
+					"gold": 524,
+					"logistics": 120,
+					"power": 310,
+					"provisions": 892
+				}
+			},
+			{
+				"day": 90,
+				"holdings": 5,
+				"resources": {
+					"gold": 556,
+					"logistics": 120,
+					"power": 310,
+					"provisions": 948
+				}
+			}
+		],
+		"closing": {
+			"gold": 556,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 948
+		},
+		"fortresses": {},
+		"game_days_processed": 90,
+		"holdings": 5,
+		"horizon_days": 90,
+		"milestones": {},
+		"opening": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"peak": 5,
+		"profile": "missing",
+		"recaptured": 0,
+		"retreats": [],
+		"scenario": "missing_90",
+		"spent_power": 0
+	},
+	{
+		"bought": 161,
+		"checkpoints": [
+			{
+				"day": 30,
+				"holdings": 160,
+				"resources": {
+					"gold": 1384,
+					"logistics": 192,
+					"power": 154,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 45,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 301,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		],
+		"closing": {
+			"gold": 1600,
+			"logistics": 301,
+			"power": 1200,
+			"provisions": 2200
+		},
+		"fortresses": {
+			"kz_pvl_akku": {
+				"date": "2027-01-03",
+				"day": 3
+			},
+			"kz_pvl_aksu": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_aktogay": {
+				"date": "2027-01-03",
+				"day": 3
+			},
+			"kz_pvl_atameken": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_bayanaul": {
+				"date": "2027-01-20",
+				"day": 20
+			},
+			"kz_pvl_ekibastuz": {
+				"date": "2027-01-10",
+				"day": 10
+			},
+			"kz_pvl_irtyshsk": {
+				"date": "2027-01-13",
+				"day": 13
+			},
+			"kz_pvl_sharbakty": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_terenkol": {
+				"date": "2027-01-08",
+				"day": 8
+			},
+			"kz_pvl_zhelezinka": {
+				"date": "2027-01-18",
+				"day": 18
+			}
+		},
+		"game_days_processed": 45,
+		"holdings": 160,
+		"horizon_days": 45,
+		"milestones": {
+			"160": {
+				"date": "2027-01-29",
+				"day": 29
+			},
+			"40": {
+				"date": "2027-01-04",
+				"day": 4
+			},
+			"80": {
+				"date": "2027-01-12",
+				"day": 12
+			}
+		},
+		"opening": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"peak": 160,
+		"profile": "stable",
+		"recaptured": 6,
+		"retreats": [
+			{
+				"cells": 3,
+				"date": "2027-01-07",
+				"day": 7
+			},
+			{
+				"cells": 3,
+				"date": "2027-01-15",
+				"day": 15
+			}
+		],
+		"scenario": "recapture_45",
+		"spent_power": 2898
+	},
+	{
+		"bought": 0,
+		"checkpoints": [
+			{
+				"day": 30,
+				"holdings": 5,
+				"resources": {
+					"gold": 1412,
+					"logistics": 346,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 60,
+				"holdings": 5,
+				"resources": {
+					"gold": 1600,
+					"logistics": 572,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 90,
+				"holdings": 5,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		],
+		"closing": {
+			"gold": 1600,
+			"logistics": 650,
+			"power": 1200,
+			"provisions": 2200
+		},
+		"fortresses": {},
+		"game_days_processed": 90,
+		"holdings": 5,
+		"horizon_days": 90,
+		"milestones": {},
+		"opening": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"peak": 5,
+		"profile": "ideal",
+		"recaptured": 0,
+		"retreats": [],
+		"scenario": "hoard_90",
+		"spent_power": 0
+	},
+	{
+		"bought": 155,
+		"checkpoints": [
+			{
+				"day": 30,
+				"holdings": 160,
+				"resources": {
+					"gold": 1384,
+					"logistics": 198,
+					"power": 262,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 60,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 417,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 90,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 120,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 150,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 180,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 210,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 240,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 270,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 300,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 330,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 360,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			},
+			{
+				"day": 365,
+				"holdings": 160,
+				"resources": {
+					"gold": 1600,
+					"logistics": 650,
+					"power": 1200,
+					"provisions": 2200
+				}
+			}
+		],
+		"closing": {
+			"gold": 1600,
+			"logistics": 650,
+			"power": 1200,
+			"provisions": 2200
+		},
+		"fortresses": {
+			"kz_pvl_akku": {
+				"date": "2027-01-03",
+				"day": 3
+			},
+			"kz_pvl_aksu": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_aktogay": {
+				"date": "2027-01-03",
+				"day": 3
+			},
+			"kz_pvl_atameken": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_bayanaul": {
+				"date": "2027-01-19",
+				"day": 19
+			},
+			"kz_pvl_ekibastuz": {
+				"date": "2027-01-09",
+				"day": 9
+			},
+			"kz_pvl_irtyshsk": {
+				"date": "2027-01-13",
+				"day": 13
+			},
+			"kz_pvl_sharbakty": {
+				"date": "2027-01-01",
+				"day": 1
+			},
+			"kz_pvl_terenkol": {
+				"date": "2027-01-08",
+				"day": 8
+			},
+			"kz_pvl_zhelezinka": {
+				"date": "2027-01-16",
+				"day": 16
+			}
+		},
+		"game_days_processed": 365,
+		"holdings": 160,
+		"horizon_days": 365,
+		"milestones": {
+			"160": {
+				"date": "2027-01-27",
+				"day": 27
+			},
+			"40": {
+				"date": "2027-01-04",
+				"day": 4
+			},
+			"80": {
+				"date": "2027-01-12",
+				"day": 12
+			}
+		},
+		"opening": {
+			"gold": 460,
+			"logistics": 120,
+			"power": 310,
+			"provisions": 780
+		},
+		"peak": 160,
+		"profile": "stable",
+		"recaptured": 0,
+		"retreats": [],
+		"scenario": "year_365",
+		"spent_power": 2790
+	}
+]

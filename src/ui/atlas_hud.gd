@@ -13,6 +13,8 @@ signal expansion_requested
 signal supply_requested
 signal menu_requested
 signal menu_action(action: StringName)
+signal economy_opened
+signal economy_intent(action: String, payload: Dictionary)
 
 const STYLES := preload("res://src/ui/visual_style.gd")
 const PORTRAITS := {
@@ -83,6 +85,9 @@ var focus_button: Button
 var layer_buttons: Dictionary = {}
 var snapshot_buttons: Dictionary = {}
 var resource_values: Array[Label] = []
+var resource_deltas: Array[Label] = []
+var treasury_button: Button
+var economy_panel: EconomyPanel
 var goals: Array[Label] = []
 var candidates: Array[String] = []
 var last_city: Dictionary = {}
@@ -112,6 +117,7 @@ func configure(data: WorldDefinition, presentation: CampaignVisual, sandbox: boo
 		campaign.changed.connect(_on_preview_changed)
 	else:
 		_build_journal()
+		_build_economy(sandbox)
 	_build_campaign_menu()
 
 
@@ -170,6 +176,8 @@ func _build_header() -> void:
 		var block := PanelContainer.new()
 		block.add_theme_stylebox_override("panel", STYLES.plate(STYLES.BUTTON, 5))
 		block.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if not campaign is CampaignPreview:
+			block.tooltip_text = EconomyPanel.tool_hint(EconomyRules.RESOURCES[index])
 		row.add_child(block)
 		var content := HBoxContainer.new()
 		content.add_theme_constant_override("separation", 11)
@@ -182,7 +190,14 @@ func _build_header() -> void:
 		lines.add_child(_label(labels[index], 16, STYLES.GOLD, true))
 		var value := _label("", 33, STYLES.CREAM, true)
 		resource_values.append(value)
-		lines.add_child(value)
+		var figures := HBoxContainer.new()
+		figures.add_theme_constant_override("separation", 8)
+		figures.add_child(value)
+		var delta := _label("", 13, STYLES.GOLD)
+		delta.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		resource_deltas.append(delta)
+		figures.add_child(delta)
+		lines.add_child(figures)
 	var calendar := VBoxContainer.new()
 	calendar.custom_minimum_size.x = 117
 	calendar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -520,7 +535,15 @@ func _mount(control: Control, anchor: Rect2, rect: Rect2) -> void:
 func _build_territory_control(sandbox: bool) -> void:
 	var shell := _shell(Rect2(0, 1, 0, 0), Rect2(13, -365, 209, 280), STYLES.PANEL, 14)
 	var box := _column(shell, 4)
-	box.add_child(_label("Ход кампании", 21, STYLES.GOLD, true))
+	var heading := HBoxContainer.new()
+	var subtitle := _label("Кампания", 19, STYLES.GOLD, true)
+	subtitle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.add_child(subtitle)
+	treasury_button = _button("Экономика", "Казна и экономический журнал", 27)
+	treasury_button.add_theme_font_size_override("font_size", 16)
+	treasury_button.pressed.connect(_toggle_economy)
+	heading.add_child(treasury_button)
+	box.add_child(heading)
 	var quantity := HBoxContainer.new()
 	var caption := _label("Клеток за ход", 14, STYLES.CREAM)
 	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -583,13 +606,30 @@ func refresh_live(state: Dictionary, plan: Dictionary, area: float, locked: bool
 		expand_button.disabled = true
 		quantity_picker.disabled = true
 		journal_button.disabled = true
+		treasury_button.disabled = true
 		return
 	var resources: Dictionary = state["resources"]
 	_refresh_totals(count, [resources["gold"], resources["provisions"], resources["power"], resources["logistics"]])
 	day_label.text = "Ход %d" % (state["operation_ids"].size() + 1)
+	treasury_button.disabled = not state.has("economy")
+	if state.has("economy"):
+		mode_label.text = "%s · Д%d" % [mode_label.text, state["economy"]["day"]]
+		var remaining := EconomyRules.RESOURCES.duplicate()
+		for index in range(state["economy"]["ledger"].size() - 1, -1, -1):
+			var delta: Dictionary = state["economy"]["ledger"][index]["delta"]
+			for key: String in remaining.duplicate():
+				if delta[key] != 0:
+					var value: Label = resource_deltas[EconomyRules.RESOURCES.find(key)]
+					value.text = "%+d" % delta[key]
+					remaining.erase(key)
+			if remaining.is_empty():
+				break
 	historical_max.text = "%.0f км²  ·  рекорд %d" % [area, state["historical_max"]]
-	plan_details.text = "На границе  %d\nЦена  %d мощи  ·  +%d → %d" % [
-		plan["frontier"], plan["cost"], plan["cells"].size(), plan["result_count"],
+	var expense := "%d мощи" % plan["cost"]
+	if plan["logistics_cost"] > 0:
+		expense += " + %d лог." % plan["logistics_cost"]
+	plan_details.text = "Граница %d  ·  +%d → %d\nЦена  %s" % [
+		plan["frontier"], plan["cells"].size(), plan["result_count"], expense,
 	]
 	var names := _fortress_names(plan["fortresses"])
 	plan_target.text = "Крепости · " + names if not names.is_empty() else "Предпросмотр на карте"
@@ -686,6 +726,8 @@ func reset_journal() -> void:
 func _open_journal() -> void:
 	journal_panel.visible = not journal_panel.visible
 	if journal_panel.visible:
+		if economy_panel != null:
+			economy_panel.hide()
 		notice_panel.hide()
 		_sync_journal()
 
@@ -785,6 +827,8 @@ func show_campaign_menu(can_resume: bool, can_recover: bool, active: bool, messa
 		in_live: bool, confirming: bool) -> void:
 	if journal_panel != null:
 		journal_panel.hide()
+	if economy_panel != null:
+		economy_panel.hide()
 	menu_status.text = message
 	resume_button.visible = in_live and can_resume and not confirming
 	new_button.visible = in_live
@@ -793,3 +837,17 @@ func show_campaign_menu(can_resume: bool, can_recover: bool, active: bool, messa
 	menu_close_button.visible = active or confirming
 	menu_close_button.text = "Отмена" if confirming else "Закрыть меню"
 	menu_overlay.show()
+
+func _build_economy(sandbox: bool) -> void:
+	economy_panel = EconomyPanel.new()
+	_mount(economy_panel, Rect2(0.5, 0.5, 0, 0), Rect2(-496, -282, 992, 564))
+	economy_panel.configure(world, sandbox)
+	economy_panel.intent.connect(func(action: String, payload: Dictionary) -> void: economy_intent.emit(action, payload))
+
+
+func _toggle_economy() -> void:
+	economy_panel.visible = not economy_panel.visible
+	if economy_panel.visible:
+		journal_panel.hide()
+		notice_panel.hide()
+		economy_opened.emit()

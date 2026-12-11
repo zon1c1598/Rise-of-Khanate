@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "capture": {"power": 20, "discount": 2, "logistics_per_cell": 1},
+  "caps": {"gold": 1600, "provisions": 2200, "power": 1200, "logistics": 650},
+  "nutrition_daily": {"gold": 20, "provisions": 44, "power": 72, "logistics": 2},
+  "nutrition_percent": {
+    "goal": 90, "protein": 100, "partial": 45, "missed": 0, "flex": 0,
+    "incomplete": 0, "missing": 0, "pending": 0, "below_range": 0, "above_range": 0
+  },
+  "strength_weekly": {"gold": 56, "provisions": 56, "power": 231, "logistics": 7},
+  "cardio_weekly": {"gold": 14, "provisions": 14, "power": 35, "logistics": 35},
+  "passive_weekly": {"gold": 8, "provisions": 14},
+  "convoy": {"gold": -30, "provisions": -40, "logistics": 8},
+  "sandbox_grants": {"gold": 100, "provisions": 120, "power": 200, "logistics": 30},
+  "fortresses": {
+    "kz_pvl_pavlodar": {"specialty": "Управление", "first": {}, "weekly": {"gold": 8}},
+    "kz_pvl_atameken": {"specialty": "Снабжение", "first": {"provisions": 30}, "weekly": {"provisions": 12}},
+    "kz_pvl_aksu": {"specialty": "Военная мощь", "first": {"power": 24}, "weekly": {"power": 8}},
+    "kz_pvl_ekibastuz": {"specialty": "Экономика", "first": {"gold": 50}, "weekly": {"gold": 14}},
+    "kz_pvl_bayanaul": {"specialty": "Оборона", "first": {"power": 12}, "weekly": {"power": 4}},
+    "kz_pvl_aktogay": {"specialty": "Провизия", "first": {"provisions": 30}, "weekly": {"provisions": 12}},
+    "kz_pvl_irtyshsk": {"specialty": "Торговые пути", "first": {"gold": 25, "logistics": 5}, "weekly": {"gold": 8, "logistics": 3}},
+    "kz_pvl_zhelezinka": {"specialty": "Оборона", "first": {"power": 12}, "weekly": {"power": 4}},
+    "kz_pvl_terenkol": {"specialty": "Провизия", "first": {"provisions": 30}, "weekly": {"provisions": 12}},
+    "kz_pvl_sharbakty": {"specialty": "Логистика", "first": {"logistics": 12}, "weekly": {"logistics": 5}},
+    "kz_pvl_akku": {"specialty": "Оборона", "first": {"power": 12}, "weekly": {"power": 4}}
+  }
+}

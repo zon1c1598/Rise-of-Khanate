@@ -25,7 +25,7 @@ func _run() -> void:
 
 
 func _test_rules() -> void:
-	var game := CampaignSession.new(world, true)
+	var game := CampaignSession.new(world, true, CampaignStore.PATH, false)
 	_check(game.begin()["ok"], "Found a new campaign with a unique ID and opening record")
 	_check(game.state["holdings"].size() == 5 and game.rules.connected_to_core(game.state),
 		"Five connected territories and protected capital")
@@ -62,7 +62,7 @@ func _test_rules() -> void:
 		"Aksu control and journal entry are recorded")
 	_check(game.state["resources"]["power"] == 190, "Batch charges exactly five cells")
 
-	var expensive := CampaignSession.new(world, true)
+	var expensive := CampaignSession.new(world, true, CampaignStore.PATH, false)
 	expensive.begin(400)
 	var no_money := expensive.state.duplicate(true)
 	var quote := expensive.rules.capture_plan(expensive.state, 1)
@@ -70,7 +70,7 @@ func _test_rules() -> void:
 	_check(expensive.execute(_command("capture"))["code"] == "funds" and expensive.state == no_money,
 		"Insufficient resources cause no charge or ownership change")
 
-	var loss := CampaignSession.new(world, true)
+	var loss := CampaignSession.new(world, true, CampaignStore.PATH, false)
 	loss.begin()
 	loss.execute(_command("capture"))
 	var first: Dictionary = loss.state["fortress_records"]["kz_pvl_atameken"].duplicate(true)
@@ -87,7 +87,7 @@ func _test_rules() -> void:
 
 
 func _test_full_region() -> void:
-	var game := CampaignSession.new(world, true)
+	var game := CampaignSession.new(world, true, CampaignStore.PATH, false)
 	game.begin()
 	var ok := true
 	var rounds := 0
@@ -114,7 +114,7 @@ func _test_full_region() -> void:
 
 func _test_save() -> void:
 	var path := _directory + "/active.json"
-	var game := CampaignSession.new(world, false, path)
+	var game := CampaignSession.new(world, false, path, false)
 	_check(not game.store.inspect()["primary"]["exists"] and game.begin()["ok"], "Create a local slot")
 	if game.state.is_empty():
 		return
@@ -125,14 +125,14 @@ func _test_save() -> void:
 	var first := _command("capture")
 	_check(game.execute(first)["ok"], "Persist acquisition and payment together")
 	var before_race := game.state.duplicate(true)
-	var concurrent := CampaignSession.new(world, false, path)
+	var concurrent := CampaignSession.new(world, false, path, false)
 	_check(concurrent.resume()["ok"] and concurrent.state == before_race, "New session resumes exact saved state")
 	_check(concurrent.execute(first)["code"] == "duplicate", "Operation ID survives restart")
 	_check(game.execute(_command("capture"))["ok"], "Commit a second revision and keep the previous revision")
 	var snapshot := game.state.duplicate(true)
 	_check(not concurrent.execute(_command("capture"))["ok"] and concurrent.state == before_race,
 		"Stale loaded session cannot overwrite newer revision")
-	var loaded := CampaignSession.new(world, false, path)
+	var loaded := CampaignSession.new(world, false, path, false)
 	_check(loaded.resume()["ok"] and loaded.state == snapshot, "Reopen after the second commit")
 	var verified := FileAccess.get_file_as_string(path)
 	var wrapper: Dictionary = JSON.parse_string(verified)
@@ -150,12 +150,12 @@ func _test_save() -> void:
 	_check(not loaded.resume()["ok"] and not loaded.store.inspect()["primary"]["ok"],
 		"Reject interrupted JSON cleanly")
 	_check(loaded.restore_backup()["ok"] and loaded.state == before_race, "Restore the previous verified revision")
-	var restored := CampaignSession.new(world, false, path)
+	var restored := CampaignSession.new(world, false, path, false)
 	_check(restored.resume()["ok"] and restored.state == before_race, "Restored revision can be reopened again")
 	_check(restored.execute(first)["code"] == "duplicate", "Restoring preserves IDs present in the backup")
 	_check(restored.execute(_command("retreat"))["ok"] and restored.state["lost"] == [_cell("atameken")],
 		"An accepted retreat persists loss in the ordinary slot")
-	var after_loss := CampaignSession.new(world, false, path)
+	var after_loss := CampaignSession.new(world, false, path, false)
 	_check(after_loss.resume()["ok"] and after_loss.state == restored.state and after_loss.state["historical_max"] == 6,
 		"Restart after retreat retains the peak and loss history")
 	_check(after_loss.execute(_command("capture"))["ok"] and _history_has(after_loss, "reclaimed", "kz_pvl_atameken"),
@@ -163,7 +163,7 @@ func _test_save() -> void:
 	_check(restored.begin(25, true)["ok"] and restored.state["campaign_id"] != snapshot["campaign_id"]
 		and restored.state["settings"]["capture_power_cost"] == 25, "Confirmed new game gets a new ID and configured cost")
 
-	var fault := CampaignSession.new(world, false, _directory + "/fault.json")
+	var fault := CampaignSession.new(world, false, _directory + "/fault.json", false)
 	fault.begin()
 	var disk := FileAccess.get_file_as_string(_directory + "/fault.json")
 	var memory := fault.state.duplicate(true)
@@ -174,7 +174,7 @@ func _test_save() -> void:
 
 
 func _test_stress() -> void:
-	var game := CampaignSession.new(world, true)
+	var game := CampaignSession.new(world, true, CampaignStore.PATH, false)
 	game.begin()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 802121

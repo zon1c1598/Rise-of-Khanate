@@ -18,6 +18,19 @@ func inspect() -> Dictionary:
 	return {"primary": _read(path), "backup": _read(path + ".bak")}
 
 
+func archive_legacy(source: Dictionary) -> bool:
+	if not source["ok"] or source["state"]["format_version"] != 1:
+		return false
+	var destination := "%s.v1-%s.json" % [path, source["token"]]
+	if FileAccess.file_exists(destination):
+		return _file_token(destination) == source["token"]
+	var temporary := destination + "." + Crypto.new().generate_random_bytes(8).hex_encode() + ".tmp"
+	if _write_verified(temporary, source["content"], false) and _replace(temporary, destination):
+		return true
+	_remove(temporary)
+	return false
+
+
 func save(state: Dictionary, expected_token: String, allow_replacement := false) -> Dictionary:
 	var primary := _read(path)
 	if primary["token"] != expected_token:
@@ -36,12 +49,12 @@ func save(state: Dictionary, expected_token: String, allow_replacement := false)
 		return _failure("Запись или проверка нового сохранения не удалась.")
 	if primary["ok"]:
 		var backup_temp := path + ".bak." + nonce + ".tmp"
-		if not _write_verified(backup_temp, primary["content"]) or not _replace(backup_temp, path + ".bak"):
+		if not _write_verified(backup_temp, primary["content"], false) or not _replace(backup_temp, path + ".bak"):
 			_remove(backup_temp)
 			_remove(temporary)
 			return _failure("Не удалось обновить резервную копию. Ход отменён.")
 	# An already loaded instance must not overwrite a known newer disk revision.
-	if _read(path)["token"] != expected_token or not _replace(temporary, path):
+	if _file_token(path) != expected_token or not _replace(temporary, path):
 		_remove(temporary)
 		return _failure("Рабочее сохранение изменилось или недоступно. Ход отменён.")
 	return {"ok": true, "token": content.sha256_text()}
@@ -68,7 +81,7 @@ func _read(location: String) -> Dictionary:
 	return {"ok": true, "exists": true, "token": broken["token"], "content": content, "state": state}
 
 
-func _write_verified(location: String, contents: String) -> bool:
+func _write_verified(location: String, contents: String, replay := true) -> bool:
 	var file := FileAccess.open(location, FileAccess.WRITE)
 	if file == null:
 		return false
@@ -76,11 +89,24 @@ func _write_verified(location: String, contents: String) -> bool:
 	file.flush()
 	var error := file.get_error()
 	file.close()
-	var result := _read(location)
-	if written and error == OK and result["ok"] and result["token"] == contents.sha256_text():
-		return true
+	if written and error == OK:
+		if replay:
+			var result := _read(location)
+			if result["ok"] and result["token"] == contents.sha256_text():
+				return true
+		elif _file_token(location) == contents.sha256_text():
+			return true
 	_remove(location)
 	return false
+
+
+static func _file_token(location: String) -> String:
+	if not FileAccess.file_exists(location):
+		return ""
+	var file := FileAccess.open(location, FileAccess.READ)
+	if file == null or file.get_length() > MAX_FILE_BYTES:
+		return "unreadable"
+	return file.get_as_text().sha256_text()
 
 
 static func _replace(source: String, destination: String) -> bool:

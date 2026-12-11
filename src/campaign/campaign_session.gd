@@ -6,13 +6,15 @@ var rules := TerritoryCampaign.new()
 var store: CampaignStore
 var state: Dictionary = {}
 var sandbox: bool
+var economy_enabled: bool
 var _token := ""
 var _busy := false
 
 
-func _init(world: WorldDefinition, test_mode := false, path := CampaignStore.PATH) -> void:
+func _init(world: WorldDefinition, test_mode := false, path := CampaignStore.PATH, with_economy := true) -> void:
 	rules.configure(world)
 	sandbox = test_mode
+	economy_enabled = with_economy
 	if not sandbox:
 		store = CampaignStore.new(rules, path)
 
@@ -21,6 +23,10 @@ func begin(cost := TerritoryCampaign.DEFAULT_COST, confirmed := false) -> Dictio
 	if not TerritoryCampaign.bounded_integer(cost, 1, 10_000):
 		return _failure("Некорректная стоимость освоения.")
 	var founded := rules.found(new_id(), now(), cost, sandbox)
+	if economy_enabled:
+		if rules.economy.registry.get_version(EconomyRules.DEFAULT_VERSION).is_empty():
+			return _failure("Конфигурация экономики недоступна.")
+		founded = rules.upgrade_economy(founded)
 	if sandbox:
 		state = founded
 		return {"ok": true}
@@ -36,6 +42,8 @@ func resume() -> Dictionary:
 	var primary: Dictionary = store.inspect()["primary"]
 	if not primary["ok"]:
 		return _failure("Рабочее сохранение отсутствует, повреждено или несовместимо.")
+	if economy_enabled and primary["state"]["format_version"] == 1:
+		return _migrate(primary, primary["token"])
 	state = primary["state"]
 	_token = primary["token"]
 	return {"ok": true}
@@ -47,7 +55,17 @@ func restore_backup() -> Dictionary:
 	var slot := store.inspect()
 	if slot["primary"]["ok"] or not slot["backup"]["ok"]:
 		return _failure("Нет подходящей резервной копии для восстановления.")
+	if economy_enabled and slot["backup"]["state"]["format_version"] == 1:
+		return _migrate(slot["backup"], slot["primary"]["token"], true)
 	return _install(slot["backup"]["state"], slot["primary"]["token"], true)
+
+
+func _migrate(source: Dictionary, expect: String, replace_invalid := false) -> Dictionary:
+	if rules.economy.registry.get_version(EconomyRules.DEFAULT_VERSION).is_empty():
+		return _failure("Конфигурация экономики недоступна. Сохранение осталось на диске.")
+	if not store.archive_legacy(source):
+		return _failure("Не удалось сохранить оригинал кампании. Миграция отменена.")
+	return _install(rules.upgrade_economy(source["state"]), expect, replace_invalid)
 
 
 func execute(command: Dictionary) -> Dictionary:

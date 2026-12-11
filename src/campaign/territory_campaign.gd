@@ -12,6 +12,7 @@ const MAX_POWER := 2_000_000
 const INITIAL_RESOURCES := {"gold": 460, "provisions": 780, "power": 310, "logistics": 120}
 
 var world: WorldDefinition
+var economy := EconomyEngine.new()
 var _priority: Array[String] = []
 var _protected: Dictionary = {}
 var _areas: Dictionary = {}
@@ -97,7 +98,7 @@ func connected_to_core(state: Dictionary) -> bool:
 	return connected(owned)
 
 
-func capture_plan(state: Dictionary, quantity: int) -> Dictionary:
+func capture_plan(state: Dictionary, quantity: int, use_logistics := false) -> Dictionary:
 	if quantity < 1 or quantity > MAX_BATCH:
 		return _error("quantity", "За один ход можно присоединить от 1 до 5 клеток.")
 	var owned := holdings_set(state)
@@ -109,14 +110,17 @@ func capture_plan(state: Dictionary, quantity: int) -> Dictionary:
 		cells.append(id)
 		owned[id] = true
 		available = frontier(owned)
-	var cost: int = cells.size() * int(state["settings"]["capture_power_cost"])
+	var price := {"power": cells.size() * int(state["settings"]["capture_power_cost"]), "logistics": 0}
+	if state.has("economy"):
+		price = economy.quote(state, cells.size(), use_logistics)
+	var missing := economy.affordable(state["resources"], {"power": -price["power"], "logistics": -price["logistics"]})
 	var error := ""
 	if cells.is_empty():
 		error = "Павлодарская область уже освоена."
-	elif cost > int(state["resources"]["power"]):
-		error = "Недостаточно военной мощи."
-	return {"ok": error.is_empty(), "message": error, "cells": cells, "cost": cost,
-		"frontier": frontier_count, "fortresses": _fortresses(cells),
+	elif not missing.is_empty():
+		error = "Не хватает: " + EconomyRules.describe(missing, false)
+	return {"ok": error.is_empty(), "message": error, "cells": cells, "cost": price["power"],
+		"logistics_cost": price["logistics"], "frontier": frontier_count, "fortresses": _fortresses(cells),
 		"result_count": owned.size(), "revision": state["operation_ids"].size()}
 
 
@@ -133,6 +137,19 @@ func retreat_plan(state: Dictionary, quantity: int) -> Array[String]:
 
 
 func apply(state: Dictionary, command: Dictionary) -> Dictionary:
+	var invalid := _validate_command(state, command)
+	if not invalid.is_empty():
+		return invalid
+	var candidate := state.duplicate(true)
+	var plan := _apply_v2(candidate, command) if state.has("economy") else _apply_command(candidate, command)
+	if not plan["ok"]:
+		return plan
+	plan["state"] = candidate
+	plan["events"] = candidate["history"].slice(state["history"].size())
+	return plan
+
+
+func _validate_command(state: Dictionary, command: Dictionary) -> Dictionary:
 	var operation_id: Variant = command.get("id")
 	if not valid_id(operation_id) or operation_id == state["campaign_id"]:
 		return _error("id", "Требуется уникальный идентификатор операции.")
@@ -145,16 +162,71 @@ func apply(state: Dictionary, command: Dictionary) -> Dictionary:
 		return _error("metadata", "Укажите краткую причину операции.")
 	if not command.get("kind") is String or not bounded_integer(command.get("quantity", 1), 1, MAX_BATCH):
 		return _error("quantity", "Некорректный тип операции или число клеток.")
-	var candidate := state.duplicate(true)
-	var plan := _apply_command(candidate, command)
-	if not plan["ok"]:
-		return plan
-	plan["state"] = candidate
-	plan["events"] = candidate["history"].slice(state["history"].size())
-	return plan
+	return {}
 
 
-func _apply_command(state: Dictionary, command: Dictionary) -> Dictionary:
+func upgrade_economy(legacy: Dictionary) -> Dictionary:
+	return economy.upgrade(legacy, INITIAL_RESOURCES, SUPPLY)
+
+
+func _apply_v2(state: Dictionary, supplied: Dictionary) -> Dictionary:
+	var version: int = state["economy"]["active_version"]
+	if supplied.get("version", version) != version:
+		return _error("version", "Экономические правила изменились. Обновите предпросмотр.")
+	var kind: String = supplied["kind"]
+	var command := {"id": supplied["id"], "kind": kind, "at": supplied["at"],
+		"reason": supplied["reason"], "version": version}
+	var result: Dictionary
+	if kind == "capture":
+		var revision: int = state["operation_ids"].size()
+		if supplied.get("revision", revision) != revision:
+			return _error("stale", "Владения или казна изменились. Проверьте новый предпросмотр.")
+		var logistics: Variant = supplied.get("use_logistics", false)
+		if not logistics is bool:
+			return _error("input", "Некорректный выбор логистики.")
+		var quantity: int = supplied.get("quantity", 1)
+		var selected: Variant = supplied.get("cells") if supplied.has("cells") else capture_plan(state, quantity, logistics)["cells"]
+		if not selected is Array or selected.is_empty() or selected.size() > quantity:
+			return _error("cells", "Некорректный маршрут освоения.")
+		for id: Variant in selected:
+			if not id is String or not world.cells_by_id.has(id):
+				return _error("adjacency", "Маршрут содержит неизвестную клетку.")
+		var first_fortresses: Array[String] = []
+		for id in _fortresses(selected):
+			if not state["fortress_records"].has(id):
+				first_fortresses.append(id)
+		command.merge({"cells": selected.duplicate(), "quantity": quantity, "use_logistics": logistics})
+		var price := economy.quote(state, selected.size(), logistics)
+		var missing := economy.affordable(state["resources"], {"power": -price["power"], "logistics": -price["logistics"]})
+		if not missing.is_empty():
+			return _error("funds", "Не хватает: " + EconomyRules.describe(missing, false))
+		result = _apply_command(state, command, price["power"])
+		if result["ok"]:
+			economy.settle_capture(state, command, price, first_fortresses)
+	elif kind == "retreat":
+		command["quantity"] = int(supplied.get("quantity", 1))
+		result = _apply_command(state, command)
+	else:
+		match kind:
+			"development":
+				for key in ["synthetic", "day", "status", "nutrition", "strength_pct", "cardio", "confirmed"]:
+					command[key] = supplied.get(key)
+			"test_supply":
+				command["resource"] = supplied.get("resource", "power")
+			"change_economy":
+				command["next_version"] = supplied.get("next_version")
+		result = economy.apply_operation(state, command, _fortresses(state["holdings"]))
+	if result["ok"]:
+		for key in ["day", "strength_pct", "next_version"]:
+			if command.has(key):
+				command[key] = int(command[key])
+		if not state["operation_ids"].has(command["id"]):
+			state["operation_ids"][command["id"]] = state["operation_ids"].size() + 1
+		state["economy"]["commands"].append(command)
+	return result
+
+
+func _apply_command(state: Dictionary, command: Dictionary, quoted_power := -1) -> Dictionary:
 	var owned := holdings_set(state)
 	var cells: Array = []
 	var kind: String = command.get("kind", "")
@@ -176,10 +248,11 @@ func _apply_command(state: Dictionary, command: Dictionary) -> Dictionary:
 			if not id is String or not _can_add(id, owned):
 				return _error("adjacency", "Клетка уже принадлежит ханству или не смежна с владениями.")
 			owned[id] = true
-		var cost := cells.size() * int(state["settings"]["capture_power_cost"])
+		var cost := quoted_power if quoted_power >= 0 else cells.size() * int(state["settings"]["capture_power_cost"])
 		if cost > int(state["resources"]["power"]):
 			return _error("funds", "Недостаточно военной мощи.")
-		state["resources"]["power"] -= cost
+		if quoted_power < 0:
+			state["resources"]["power"] -= cost
 		_acquisition_events(state, command, cells, owned.size(), cost)
 	elif kind == "retreat":
 		cells = retreat_plan(state, quantity)
@@ -281,36 +354,54 @@ func _event(state: Dictionary, command: Dictionary, kind: String, cells: Array, 
 
 
 func validate(state: Dictionary, allow_sandbox := false) -> bool:
-	# Replay the versioned rules and verify the materialized snapshot, including the journal.
-	if state.get("format_version") != FORMAT_VERSION or state.get("rules_version") != RULES_VERSION:
+	if state.get("map_version") != world.manifest["map_version"] or not state.get("history") is Array:
 		return false
-	if state.get("map_version") != world.manifest["map_version"]:
+	var history: Array = state["history"]
+	if state.get("format_version") == 1 and state.get("rules_version") == 1:
+		return _replay_legacy(state, history, allow_sandbox) == state
+	if state.get("format_version") != 2 or state.get("rules_version") != 2:
 		return false
+	var data: Variant = state.get("economy")
+	if not data is Dictionary or not data.get("commands") is Array \
+			or not bounded_integer(data.get("legacy_events"), 1, history.size()):
+		return false
+	var legacy := _replay_legacy(state, history.slice(0, data["legacy_events"]), allow_sandbox)
+	if legacy.is_empty() or economy.registry.get_version(EconomyRules.DEFAULT_VERSION).is_empty():
+		return false
+	var reconstructed := upgrade_economy(legacy)
+	for row: Variant in data["commands"]:
+		if not row is Dictionary or not _validate_command(reconstructed, row).is_empty():
+			return false
+		if not _apply_v2(reconstructed, row)["ok"]:
+			return false
+	return reconstructed == state
+
+
+func _replay_legacy(state: Dictionary, history: Array, allow_sandbox: bool) -> Dictionary:
 	var id: Variant = state.get("campaign_id")
 	var created: Variant = state.get("created_at")
 	var settings: Variant = state.get("settings")
-	var history: Variant = state.get("history")
-	if not valid_id(id) or not valid_date(created) or not settings is Dictionary or not history is Array:
-		return false
+	if not valid_id(id) or not valid_date(created) or not settings is Dictionary:
+		return {}
 	var cost: Variant = settings.get("capture_power_cost")
 	var sandbox: Variant = settings.get("sandbox")
 	if not bounded_integer(cost, 1, 10_000) or not sandbox is bool or (sandbox and not allow_sandbox):
-		return false
+		return {}
 	var replay := found(id, created, int(cost), sandbox)
 	var cursor := 1
 	if history.is_empty() or history[0] != replay["history"][0]:
-		return false
+		return {}
 	while cursor < history.size():
 		var entry: Variant = history[cursor]
 		if not entry is Dictionary or not entry.get("cells") is Array:
-			return false
+			return {}
 		var original_size: int = replay["history"].size()
 		var operation_id: Variant = entry.get("operation_id")
 		var reason: Variant = entry.get("reason")
 		if not valid_id(operation_id) or operation_id == id or replay["operation_ids"].has(operation_id):
-			return false
+			return {}
 		if not valid_date(entry.get("date")) or not reason is String or reason.strip_edges().is_empty() or reason.length() > 160:
-			return false
+			return {}
 		var command := {"id": operation_id, "at": entry["date"], "reason": reason}
 		match entry.get("kind"):
 			"captured":
@@ -320,14 +411,14 @@ func validate(state: Dictionary, allow_sandbox := false) -> bool:
 			"test_supply":
 				command["kind"] = "test_supply"
 			_:
-				return false
+				return {}
 		if not _apply_command(replay, command)["ok"]:
-			return false
+			return {}
 		for index in range(original_size, replay["history"].size()):
 			if cursor >= history.size() or history[cursor] != replay["history"][index]:
-				return false
+				return {}
 			cursor += 1
-	return replay == state
+	return replay
 
 
 static func bounded_integer(value: Variant, low: int, high: int) -> bool:

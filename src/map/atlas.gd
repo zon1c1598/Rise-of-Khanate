@@ -22,6 +22,7 @@ var session: CampaignSession
 var slot_path := CampaignStore.PATH
 var expansion_plan: Dictionary = {}
 var _quantity := 1
+var _use_logistics := false
 var _input_locked := false
 var _unlock_at := 0
 var _confirming_new := false
@@ -66,6 +67,8 @@ func _ready() -> void:
 		return
 	hud.quantity_changed.connect(_set_quantity)
 	hud.expansion_requested.connect(_expand)
+	hud.economy_opened.connect(_refresh_campaign)
+	hud.economy_intent.connect(_on_economy_intent)
 	hud.supply_requested.connect(_test_event.bind("test_supply", "Пополнение в тестовой песочнице"))
 	hud.retreat_requested.connect(_test_event.bind("retreat", "Учебное отступление в песочнице"))
 	if mode == Mode.SANDBOX:
@@ -84,9 +87,10 @@ func _set_quantity(quantity: int) -> void:
 
 func _refresh_campaign() -> void:
 	var state := session.state
-	expansion_plan = {} if state.is_empty() else session.rules.capture_plan(state, _quantity)
+	expansion_plan = {} if state.is_empty() else session.rules.capture_plan(state, _quantity, _use_logistics)
 	var area := 0.0 if state.is_empty() else session.rules.area_km2(state["holdings"])
 	hud.refresh_live(state, expansion_plan, area, _input_locked, mode == Mode.SANDBOX)
+	hud.economy_panel.show_data(state, session.rules.economy, _input_locked, _use_logistics)
 	layers.show_plan([] if _input_locked else expansion_plan.get("cells", []), expansion_plan.get("ok", false))
 
 
@@ -96,8 +100,65 @@ func _expand() -> void:
 	_execute({
 		"id": CampaignSession.new_id(), "at": CampaignSession.now(), "kind": "capture",
 		"reason": "Расширение по решению игрока", "revision": expansion_plan["revision"],
-		"quantity": _quantity, "cells": expansion_plan["cells"],
+		"quantity": _quantity, "cells": expansion_plan["cells"], "use_logistics": _use_logistics,
 	})
+
+
+func _on_economy_intent(action: String, payload: Dictionary) -> void:
+	if _input_locked or not session.state.has("economy") or hud.menu_overlay.visible:
+		return
+	if action == "logistics":
+		_use_logistics = payload["enabled"]
+		_refresh_campaign()
+		return
+	if action == "convoy":
+		_economic_command({"id": CampaignSession.new_id(), "at": CampaignSession.now(),
+			"kind": "convoy", "reason": "Внутриигровое снабжение"})
+		return
+	if mode != Mode.SANDBOX:
+		return
+	match action:
+		"test_supply":
+			_economic_command({"id": CampaignSession.new_id(), "at": CampaignSession.now(),
+				"kind": action, "reason": "Учебная казна", "resource": payload["resource"]})
+		"advance":
+			var count: int = payload["days"]
+			if count in [1, 7, 30]:
+				_advance_sandbox(count, payload["profile"])
+		"replay":
+			var commands: Array = session.state["economy"]["commands"]
+			for index in range(commands.size() - 1, -1, -1):
+				if commands[index]["kind"] == "development":
+					_economic_command(commands[index])
+					return
+
+
+func _economic_command(command: Dictionary) -> void:
+	_input_locked = true
+	var result := session.execute(command)
+	if result["ok"]:
+		_unlock_at = Time.get_ticks_msec() + INPUT_LOCK_MS
+		hud.economy_panel.status.text = "Операция отражена в журнале."
+	else:
+		_input_locked = false
+		hud.economy_panel.status.text = result["message"]
+	_refresh_campaign()
+
+
+func _advance_sandbox(days: int, profile: String) -> void:
+	_input_locked = true
+	var accepted := 0
+	var reason := ""
+	for index in days:
+		var day: int = session.state["economy"]["day"] + 1
+		var result := session.execute(EconomyFixtures.event(day, profile))
+		if not result["ok"]:
+			reason = result["message"]
+			break
+		accepted += 1
+	_unlock_at = Time.get_ticks_msec() + INPUT_LOCK_MS
+	hud.economy_panel.status.text = "Игровых дней обработано: %d. %s" % [accepted, reason]
+	_refresh_campaign()
 
 
 func _test_event(kind: String, reason: String) -> void:
@@ -184,6 +245,8 @@ func _activate_session() -> void:
 	_confirming_new = false
 	hud.menu_overlay.hide()
 	hud.reset_journal()
+	hud.economy_panel.status.text = ""
+	_use_logistics = false
 	hud.notice_panel.hide()
 	_quantity = 1
 	hud.quantity_picker.select(0)

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "inherits": 2,
+  "capture": {"power": 22, "discount": 2, "logistics_per_cell": 1},
+  "passive_weekly": {"gold": 10, "provisions": 14}
+}
