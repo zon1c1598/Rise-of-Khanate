@@ -15,6 +15,10 @@ const PORTRAITS := {
 	"fortress": preload("res://assets/stage02/portraits/fortress.webp"),
 	"outpost": preload("res://assets/stage02/portraits/outpost.webp"),
 	"mountain": preload("res://assets/stage02/portraits/mountain.webp"),
+	"aksu": preload("res://assets/polish/portraits/aksu.webp"),
+	"ekibastuz": preload("res://assets/polish/portraits/ekibastuz.webp"),
+	"atameken": preload("res://assets/polish/portraits/atameken.webp"),
+	"watch": preload("res://assets/polish/portraits/watch.webp"),
 }
 const RESOURCE_ICONS := [
 	preload("res://assets/stage02/ui/gold.png"), preload("res://assets/stage02/ui/grain.png"),
@@ -95,11 +99,13 @@ func _update_card() -> void:
 	var known_city := not city.is_empty()
 	var owned := campaign.controls(cell.get("id", ""))
 	portrait.visible = known_city
-	portrait.texture = PORTRAITS[STYLES.castle_kind(city)] if known_city else null
+	portrait.texture = PORTRAITS.get(STYLES.castle_kind(city), PORTRAITS["outpost"]) if known_city else null
 	selected_name.text = city.get("name", "Земли области")
 	selected_role.text = "%s  ·  ранг %s" % [city.get("role", "Территория"), city.get("rank", "—")] if known_city else "Игровая территория"
-	selected_control.text = "Во владении ханства" if owned else "Нейтральные земли"
-	selected_control.add_theme_color_override("font_color", Color("#a6dfce") if owned else STYLES.GOLD)
+	selected_control.text = "◆  Под знаменем ханства" if owned else "◇  Нейтральная крепость"
+	if not known_city:
+		selected_control.text = "◆  Земли ханства" if owned else "◇  Нейтральная территория"
+	selected_control.add_theme_color_override("font_color", Color("#96e4d2") if owned else STYLES.GOLD)
 	card_kind.text = "КРЕПОСТЬ" if known_city else "ТЕРРИТОРИЯ"
 	selected_id.text = "Очередь освоения · %d" % last_step if last_step > 0 else ""
 	var point_data := city if known_city else cell
@@ -108,16 +114,15 @@ func _update_card() -> void:
 
 
 func _build_header() -> void:
-	var header := _shell(Rect2(0, 0, 1, 0), Rect2(10, 8, -20, 70), STYLES.PANEL, 9)
+	var header := _shell(Rect2(0, 0, 1, 0), Rect2(10, 6, -20, 62), STYLES.PANEL, 6)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	header.add_child(row)
 	var brand := HBoxContainer.new()
-	brand.custom_minimum_size.x = 235
+	brand.custom_minimum_size.x = 201
 	brand.add_theme_constant_override("separation", 12)
-	brand.add_child(_picture(CREST, Vector2(46, 46)))
-	var title := _label("Rise of\nKhanate", 29, STYLES.GOLD, true)
-	title.add_theme_constant_override("line_spacing", -12)
+	brand.add_child(_picture(CREST, Vector2(48, 48)))
+	var title := _label("Rise of Khanate", 25, STYLES.GOLD, true)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	brand.add_child(title)
 	row.add_child(brand)
@@ -131,22 +136,22 @@ func _build_header() -> void:
 		var content := HBoxContainer.new()
 		content.add_theme_constant_override("separation", 11)
 		block.add_child(content)
-		content.add_child(_picture(RESOURCE_ICONS[index], Vector2(38, 38)))
+		content.add_child(_picture(RESOURCE_ICONS[index], Vector2(43, 43)))
 		var lines := VBoxContainer.new()
-		lines.add_theme_constant_override("separation", -1)
+		lines.add_theme_constant_override("separation", -7)
 		lines.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		content.add_child(lines)
-		lines.add_child(_label(labels[index], 14, STYLES.GOLD))
-		var value := _label("", 26, STYLES.CREAM, true)
+		lines.add_child(_label(labels[index], 16, STYLES.GOLD, true))
+		var value := _label("", 33, STYLES.CREAM, true)
 		resource_values.append(value)
 		lines.add_child(value)
 	var calendar := VBoxContainer.new()
-	calendar.custom_minimum_size.x = 134
+	calendar.custom_minimum_size.x = 117
 	calendar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	calendar.add_theme_constant_override("separation", 0)
-	day_label = _label("", 21, STYLES.CREAM, true)
+	day_label = _label("", 23, STYLES.CREAM, true)
 	day_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var mode := _label("ДЕМО КАМПАНИИ", 12, STYLES.GOLD)
+	var mode := _label("Демо кампании", 13, STYLES.MUTED)
 	mode.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	calendar.add_child(day_label)
 	calendar.add_child(mode)
@@ -154,7 +159,7 @@ func _build_header() -> void:
 
 
 func _build_faction() -> void:
-	var faction := _column(_shell(Rect2(), Rect2(15, 101, 207, 107)), 4)
+	var faction := _column(_shell(Rect2(), Rect2(13, 83, 209, 107), STYLES.PANEL, 15), 4)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
 	head.add_child(_picture(BANNER, Vector2(47, 76)))
@@ -164,22 +169,22 @@ func _build_faction() -> void:
 	var name := _label("Павлодарское\nханство", 23, STYLES.CREAM, true)
 	name.add_theme_constant_override("line_spacing", -4)
 	names.add_child(name)
-	names.add_child(_label("Кампания в Прииртышье", 11, STYLES.MUTED))
+	names.add_child(_label("Прииртышье", 14, STYLES.MUTED))
 	head.add_child(names)
 	faction.add_child(head)
 
-	var panel := _column(_shell(Rect2(), Rect2(15, 221, 207, 193)), 7)
+	var panel := _column(_shell(Rect2(), Rect2(13, 203, 209, 192), STYLES.PANEL, 15), 6)
 	panel.add_child(_label("Цели кампании", 23, STYLES.GOLD, true))
 	panel.add_child(HSeparator.new())
 	for index in 4:
-		var goal := _label("", 13, STYLES.CREAM)
+		var goal := _label("", 15, STYLES.CREAM)
 		goal.custom_minimum_size.y = 23
 		panel.add_child(goal)
 		goals.append(goal)
 
 
 func _build_campaign_control() -> void:
-	var box := _column(_shell(Rect2(0, 1, 0, 0), Rect2(15, -263, 207, 140)), 6)
+	var box := _column(_shell(Rect2(0, 1, 0, 0), Rect2(13, -228, 209, 140), STYLES.PANEL, 14), 6)
 	box.add_child(_label("Ход кампании", 21, STYLES.GOLD, true))
 	var chapters := HBoxContainer.new()
 	chapters.add_theme_constant_override("separation", 4)
@@ -197,16 +202,16 @@ func _build_campaign_control() -> void:
 	retreat_button.pressed.connect(func() -> void: retreat_requested.emit())
 	box.add_child(retreat_button)
 
-	var legend := _column(_shell(Rect2(0, 1, 0, 0), Rect2(15, -108, 207, 77)), 3)
+	var legend := _column(_shell(Rect2(0, 1, 0, 0), Rect2(13, -76, 209, 66), STYLES.PANEL, 12), 3)
 	legend.add_child(_legend_entry("Владения ханства", Color("#398b90")))
 	legend.add_child(_legend_entry("Нейтральные земли", Color("#947653")))
 
 
 func _build_inspector() -> void:
-	inspector_panel = _shell(Rect2(1, 0, 0, 0), Rect2(-283, 105, 268, 375), STYLES.PANEL, 12)
+	inspector_panel = _shell(Rect2(1, 0, 0, 0), Rect2(-273, 84, 260, 421), STYLES.PANEL, 15)
 	var column := _column(inspector_panel, 6)
 	var head := HBoxContainer.new()
-	card_kind = _label("", 12, STYLES.GOLD)
+	card_kind = _label("", 15, STYLES.GOLD)
 	card_kind.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(card_kind)
 	close_card_button = _button("×", "Свернуть карточку", 28)
@@ -214,20 +219,20 @@ func _build_inspector() -> void:
 	close_card_button.pressed.connect(func() -> void: inspector_panel.hide())
 	head.add_child(close_card_button)
 	column.add_child(head)
-	portrait = _picture(PORTRAITS["capital"], Vector2(240, 125))
+	portrait = _picture(PORTRAITS["capital"], Vector2(227, 134))
 	portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	column.add_child(portrait)
-	selected_name = _label("", 36, STYLES.CREAM, true)
+	selected_name = _label("", 39, STYLES.CREAM, true)
 	column.add_child(selected_name)
-	selected_role = _label("", 15, STYLES.GOLD)
+	selected_role = _label("", 17, STYLES.GOLD, true)
 	column.add_child(selected_role)
 	column.add_child(HSeparator.new())
 	selected_control = _label("", 15, STYLES.CREAM)
 	column.add_child(selected_control)
-	coordinates = _label("", 13, STYLES.MUTED)
+	coordinates = _label("", 14, STYLES.MUTED)
 	column.add_child(coordinates)
-	selected_id = _label("", 13, STYLES.MUTED)
+	selected_id = _label("", 14, STYLES.MUTED)
 	column.add_child(selected_id)
 	focus_button = _button("Приблизить на карте", "Показать выбранную точку крупным планом", 37)
 	focus_button.pressed.connect(func() -> void: selection_focus_requested.emit())
@@ -235,11 +240,11 @@ func _build_inspector() -> void:
 
 
 func _build_progress() -> void:
-	var panel := _column(_shell(Rect2(1, 1, 0, 0), Rect2(-283, -143, 268, 112)), 4)
+	var panel := _column(_shell(Rect2(1, 1, 0, 0), Rect2(-273, -125, 260, 115), STYLES.PANEL, 15), 4)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	row.add_child(_picture(CREST, Vector2(35, 36)))
-	row.add_child(_label("Освоение области", 25, STYLES.GOLD, true))
+	row.add_child(_picture(CREST, Vector2(33, 34)))
+	row.add_child(_label("Освоение области", 23, STYLES.GOLD, true))
 	panel.add_child(row)
 	progress_bar = ProgressBar.new()
 	progress_bar.max_value = world.cells.size()
@@ -247,16 +252,16 @@ func _build_progress() -> void:
 	progress_bar.custom_minimum_size.y = 11
 	panel.add_child(progress_bar)
 	var stats := HBoxContainer.new()
-	progress_count = _label("", 13, STYLES.CREAM)
+	progress_count = _label("", 14, STYLES.CREAM)
 	progress_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	fortress_count = _label("", 12, STYLES.MUTED)
+	fortress_count = _label("", 14, STYLES.MUTED)
 	stats.add_child(progress_count)
 	stats.add_child(fortress_count)
 	panel.add_child(stats)
 
 
 func _build_nav() -> void:
-	var shell := _shell(Rect2(0.5, 1, 0, 0), Rect2(-265, -81, 530, 52), STYLES.PANEL, 7)
+	var shell := _shell(Rect2(0.5, 1, 0, 0), Rect2(-292, -60, 584, 49), STYLES.PANEL, 6)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	shell.add_child(row)
@@ -268,6 +273,7 @@ func _build_nav() -> void:
 	row.add_child(capital_button)
 	city_picker = OptionButton.new()
 	city_picker.fit_to_longest_item = false
+	city_picker.tooltip_text = "Перейти к выбранному поселению"
 	city_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	city_picker.custom_minimum_size.x = 138
 	city_picker.add_item("Крепости")
@@ -288,7 +294,7 @@ func _build_nav() -> void:
 
 
 func _build_layer_picker() -> void:
-	layers_panel = _shell(Rect2(0.5, 1, 0, 0), Rect2(29, -379, 235, 293))
+	layers_panel = _shell(Rect2(0.5, 1, 0, 0), Rect2(40, -368, 255, 300), STYLES.PANEL, 15)
 	var box := _column(layers_panel, 3)
 	box.add_child(_label("Слои и движение", 21, STYLES.GOLD, true))
 	layer_buttons[&"grid"] = grid_button
@@ -312,13 +318,13 @@ func _build_layer_picker() -> void:
 
 
 func _build_notice() -> void:
-	notice_panel = _shell(Rect2(0.5, 0, 0, 0), Rect2(-147, 90, 294, 74), STYLES.PANEL, 9)
+	notice_panel = _shell(Rect2(0.5, 0, 0, 0), Rect2(-155, 75, 310, 72), STYLES.PANEL, 9)
 	notice_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var box := _column(notice_panel, 1)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	notice_title = _label("", 22, STYLES.GOLD, true)
 	notice_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	notice_delta = _label("", 13, STYLES.CREAM)
+	notice_delta = _label("", 14, STYLES.CREAM)
 	notice_delta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(notice_title)
 	box.add_child(notice_delta)
@@ -334,7 +340,7 @@ func _build_credits() -> void:
 	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	credits.add_theme_color_override("font_outline_color", Color("#111a16"))
 	credits.add_theme_constant_override("outline_size", 5)
-	_mount(credits, Rect2(0, 1, 1, 0), Rect2(20, -22, -40, 19))
+	_mount(credits, Rect2(0, 1, 1, 0), Rect2(20, -80, -40, 19))
 
 
 func _refresh_campaign() -> void:
@@ -350,8 +356,8 @@ func _refresh_campaign() -> void:
 	var non_capital := maxi(0, castles - 1)
 	var current_goals := [
 		["Удержать Павлодар", true],
-		["Освоить 3 крепости  %d/3" % mini(non_capital, 3), non_capital >= 3],
-		["Освоить 80 клеток  %d/80" % mini(count, 80), count >= 80],
+		["Крепости  %d / 3" % mini(non_capital, 3), non_capital >= 3],
+		["Земли  %d / 80" % mini(count, 80), count >= 80],
 		["Объединить область", count == 160],
 	]
 	for index in goals.size():
@@ -386,7 +392,7 @@ func _legend_entry(text: String, tint: Color) -> HBoxContainer:
 	swatch.custom_minimum_size = Vector2(15, 13)
 	swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(swatch)
-	row.add_child(_label(text, 13, STYLES.CREAM))
+	row.add_child(_label(text, 14, STYLES.CREAM))
 	return row
 
 
@@ -403,6 +409,8 @@ func _picture(texture: Texture2D, size: Vector2) -> TextureRect:
 func _button(text: String, tooltip: String, height: float) -> Button:
 	var button := Button.new()
 	button.text = text
+	button.add_theme_font_override("font", STYLES.HEADING)
+	button.add_theme_font_size_override("font_size", 19)
 	button.tooltip_text = tooltip
 	button.custom_minimum_size = Vector2(30, height)
 	return button

@@ -24,6 +24,7 @@ func _ready() -> void:
 	layers.configure(world, campaign)
 	camera.configure(world.bounds)
 	labels.configure(world, camera, campaign)
+	labels.surroundings = layers.surroundings
 	hud.configure(world, campaign)
 	hud.layer_changed.connect(_on_layer_changed)
 	hud.city_requested.connect(focus_city)
@@ -65,10 +66,12 @@ func _apply_selection(city: Dictionary, cell: Dictionary) -> void:
 
 
 func select_at(screen_position: Vector2) -> void:
-	var city: Dictionary = labels.label_at(screen_position)
 	var position_at_cursor := get_viewport().get_canvas_transform().affine_inverse() * screen_position
-	if city.is_empty() and labels.labels_enabled:
-		city = world.city_at(position_at_cursor, 8.0 / camera.zoom.x)
+	var city: Dictionary = {}
+	if labels.labels_enabled:
+		city = world.city_at(position_at_cursor, 7.0 / camera.zoom.x)
+		if city.is_empty():
+			city = labels.label_at(screen_position)
 		if city.is_empty():
 			city = labels.art_at(screen_position)
 	if city.is_empty():
@@ -90,6 +93,7 @@ func _on_layer_changed(id: StringName, enabled: bool) -> void:
 func _process(delta: float) -> void:
 	if not loaded:
 		return
+	layers.update_water_motion(camera.zoom.x / camera.fit_zoom, camera.reduced_motion)
 	if not get_window().has_focus():
 		drag_button = MOUSE_BUTTON_NONE
 		return

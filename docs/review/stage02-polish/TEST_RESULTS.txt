@@ -1,0 +1,573 @@
+Rise of Khanate / Stage 02.1 / automated evidence
+Reference: dc6f2afb1e451e33f44af0ef9d04c85d07a15a0a
+Branch: codex/stage-02-visual-polish
+Godot 4.7.2 Standard; X11/Xvfb; Linux Mesa llvmpipe; quota of two CPU cores.
+LIBGL_ALWAYS_SOFTWARE=1; LP_NUM_THREADS=2; --disable-vsync; no parallel atlas renderer during benchmarks.
+80 cells at overview; three trials per condition; 12 warmup frames; 48 measured frames.
+
+[Geography]
+test_byte_for_byte_offline_rebuild (test_geography.GeographyTest.test_byte_for_byte_offline_rebuild) ... ok
+test_cells_cover_land_excluding_water (test_geography.GeographyTest.test_cells_cover_land_excluding_water) ... ok
+test_crossings (test_geography.GeographyTest.test_crossings) ... ok
+test_demo_states_are_connected_with_a_visible_outline (test_geography.GeographyTest.test_demo_states_are_connected_with_a_visible_outline) ... ok
+test_exact_counts_and_unique_ids (test_geography.GeographyTest.test_exact_counts_and_unique_ids) ... ok
+test_hydrography_and_reference_boundary (test_geography.GeographyTest.test_hydrography_and_reference_boundary) ... ok
+test_identifiers_and_capital_only_start (test_geography.GeographyTest.test_identifiers_and_capital_only_start) ... ok
+test_links_have_shared_edge_and_are_symmetric (test_geography.GeographyTest.test_links_have_shared_edge_and_are_symmetric) ... ok
+test_local_water_references_maintain_source_positions (test_geography.GeographyTest.test_local_water_references_maintain_source_positions) ... ok
+test_main_roads_and_crossings (test_geography.GeographyTest.test_main_roads_and_crossings) ... ok
+test_projection_round_trip_and_published_checksums (test_geography.GeographyTest.test_projection_round_trip_and_published_checksums) ... ok
+test_same_named_places_and_capital_cluster (test_geography.GeographyTest.test_same_named_places_and_capital_cluster) ... ok
+test_source_coordinates_preserved_and_inside_assigned_cell (test_geography.GeographyTest.test_source_coordinates_preserved_and_inside_assigned_cell) ... ok
+test_start_and_expansion_graph (test_geography.GeographyTest.test_start_and_expansion_graph) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.783s
+
+OK
+
+[Decorative context reproducibility]
+Natural Earth context reproduced byte for byte
+
+[Godot headless]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlement sprites available
+PASS 5 starting cells available
+PASS Initial selection is Pavlodar
+PASS 41 regional road segments load
+PASS Three Bayanaul lake reference anchors load
+PASS Startup progress shows five cells
+PASS Four synthetic resource values load
+PASS Starts neutral: atameken
+PASS Starts neutral: aksu
+PASS Capital is controlled at start
+PASS Grid starts hidden
+PASS Capital and Atameken art do not overlap in overview
+PASS Unmoved anchor for kz_pvl_pavlodar in overview
+PASS Select true anchor for kz_pvl_pavlodar in overview
+PASS Select artwork for kz_pvl_pavlodar in overview
+PASS Unmoved anchor for kz_pvl_atameken in overview
+PASS Select true anchor for kz_pvl_atameken in overview
+PASS Select artwork for kz_pvl_atameken in overview
+PASS Baked landscape loads visible tiles
+PASS Ground and relief are separate layers
+PASS Neighbouring label has no claimable cell: Северо-Казахстанская область
+PASS Neighbouring label has no claimable cell: Россия
+PASS Neighbouring label has no claimable cell: Акмолинская область
+PASS Neighbouring label has no claimable cell: Карагандинская область
+PASS Navigation button has distinct interaction states
+PASS Click on original anchor selects Sharbakty
+PASS Fortress card shows original coordinates
+PASS Fortress card displays illustration
+PASS Fortress card collapses
+PASS Selecting fortress restores card
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid can be shown
+PASS Grid can be hidden
+PASS Layer controls open
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Road toggle hides roads and crossings
+PASS Road toggle restores roads
+PASS Demonstration order can be shown
+PASS Reduced motion reaches animation and camera
+PASS Settlement toggle hides markers and captions
+PASS Settlement toggle restores markers
+PASS Capital button restores Pavlodar
+PASS Capital button focuses the map
+PASS Capital and Atameken art do not overlap in close-up
+PASS Unmoved anchor for kz_pvl_pavlodar in close-up
+PASS Select true anchor for kz_pvl_pavlodar in close-up
+PASS Select artwork for kz_pvl_pavlodar in close-up
+PASS Unmoved anchor for kz_pvl_atameken in close-up
+PASS Select true anchor for kz_pvl_atameken in close-up
+PASS Select artwork for kz_pvl_atameken in close-up
+PASS Fortress artwork grows on zoom
+PASS Close-up culls distant tiles
+PASS Close-up enables lightweight river motion
+PASS Reduced motion disables the river animation
+PASS Atameken, Aksu and Ekibastuz have distinct portraits
+PASS Fortress focus selects its cell: atameken
+PASS Original anchor is the camera target: atameken
+PASS Fortress focus selects its cell: aksu
+PASS Original anchor is the camera target: aksu
+PASS Fortress focus selects its cell: bayanaul
+PASS Original anchor is the camera target: bayanaul
+PASS Home resets the extent
+PASS Land click selects a specific cell
+PASS Demo snapshot updates progress: 40
+PASS Acquisition starts a timed transition: 40
+PASS Demo snapshot updates progress: 80
+PASS Acquisition starts a timed transition: 80
+PASS Demo snapshot updates progress: 160
+PASS Acquisition starts a timed transition: 160
+PASS Banner test uses an acquisition at the last snapshot
+PASS New fortress banner starts hidden
+PASS Fortress banner fades in during acquisition
+PASS After acquisition, cells remain highlighted and the fortress is controlled
+PASS Complete snapshot owns all eleven settlements
+PASS Retreat removes land via a timed transition
+PASS Retreat feedback appears in the UI
+PASS Retreat initially preserves the departing banner
+PASS Lost fortress returns to neutral and receives no acquisition highlight
+Godot visual atlas | headless | window 64x64 | 83/83 checks passed
+
+[Godot X11 1366x768]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlement sprites available
+PASS 5 starting cells available
+PASS Initial selection is Pavlodar
+PASS 41 regional road segments load
+PASS Three Bayanaul lake reference anchors load
+PASS Startup progress shows five cells
+PASS Four synthetic resource values load
+PASS Starts neutral: atameken
+PASS Starts neutral: aksu
+PASS Capital is controlled at start
+PASS Grid starts hidden
+PASS Capital and Atameken art do not overlap in overview
+PASS Unmoved anchor for kz_pvl_pavlodar in overview
+PASS Select true anchor for kz_pvl_pavlodar in overview
+PASS Select artwork for kz_pvl_pavlodar in overview
+PASS Unmoved anchor for kz_pvl_atameken in overview
+PASS Select true anchor for kz_pvl_atameken in overview
+PASS Select artwork for kz_pvl_atameken in overview
+PASS Baked landscape loads visible tiles
+PASS Ground and relief are separate layers
+PASS Neighbouring label has no claimable cell: Северо-Казахстанская область
+PASS Neighbouring label has no claimable cell: Россия
+PASS Neighbouring label has no claimable cell: Акмолинская область
+PASS Neighbouring label has no claimable cell: Карагандинская область
+PASS Navigation button has distinct interaction states
+PERF scene request through first rendered frame: 1296.0 ms
+PASS All 11 settlement captions fit the overview
+PASS Fortress card fits the viewport
+PASS Map view fits the viewport
+PASS Capture size verified: 01-overview-5-1366x768.jpg
+PASS Saved 01-overview-5-1366x768.jpg
+PASS Click on original anchor selects Sharbakty
+PASS Fortress card shows original coordinates
+PASS Fortress card displays illustration
+PASS Fortress card collapses
+PASS Selecting fortress restores card
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid can be shown
+PASS Grid can be hidden
+PASS Layer controls open
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Road toggle hides roads and crossings
+PASS Road toggle restores roads
+PASS Demonstration order can be shown
+PASS Reduced motion reaches animation and camera
+PASS Settlement toggle hides markers and captions
+PASS Settlement toggle restores markers
+PASS Capital button restores Pavlodar
+PASS Capital button focuses the map
+PASS Capital and Atameken art do not overlap in close-up
+PASS Unmoved anchor for kz_pvl_pavlodar in close-up
+PASS Select true anchor for kz_pvl_pavlodar in close-up
+PASS Select artwork for kz_pvl_pavlodar in close-up
+PASS Unmoved anchor for kz_pvl_atameken in close-up
+PASS Select true anchor for kz_pvl_atameken in close-up
+PASS Select artwork for kz_pvl_atameken in close-up
+PASS Fortress artwork grows on zoom
+PASS Close-up culls distant tiles
+PASS Close-up enables lightweight river motion
+PASS Reduced motion disables the river animation
+PASS Atameken, Aksu and Ekibastuz have distinct portraits
+PASS Capture size verified: 02-pavlodar-1366x768.jpg
+PASS Saved 02-pavlodar-1366x768.jpg
+PASS Fortress focus selects its cell: atameken
+PASS Original anchor is the camera target: atameken
+PASS Capture size verified: 03-atameken-1366x768.jpg
+PASS Saved 03-atameken-1366x768.jpg
+PASS Fortress focus selects its cell: aksu
+PASS Original anchor is the camera target: aksu
+PASS Capture size verified: 04-aksu-1366x768.jpg
+PASS Saved 04-aksu-1366x768.jpg
+PASS Fortress focus selects its cell: bayanaul
+PASS Original anchor is the camera target: bayanaul
+PASS Capture size verified: 05-bayanaul-1366x768.jpg
+PASS Saved 05-bayanaul-1366x768.jpg
+PASS Home resets the extent
+PASS Land click selects a specific cell
+PASS Demo snapshot updates progress: 40
+PASS Acquisition starts a timed transition: 40
+PASS Capture size verified: 06-state-40-1366x768.jpg
+PASS Saved 06-state-40-1366x768.jpg
+PASS Demo snapshot updates progress: 80
+PASS Acquisition starts a timed transition: 80
+PASS Capture size verified: 06-state-80-1366x768.jpg
+PASS Saved 06-state-80-1366x768.jpg
+PASS Demo snapshot updates progress: 160
+PASS Acquisition starts a timed transition: 160
+PASS Capture size verified: 06-state-160-1366x768.jpg
+PASS Saved 06-state-160-1366x768.jpg
+PASS Banner test uses an acquisition at the last snapshot
+PASS New fortress banner starts hidden
+PASS Fortress banner fades in during acquisition
+PASS After acquisition, cells remain highlighted and the fortress is controlled
+PASS Complete snapshot owns all eleven settlements
+PASS Retreat removes land via a timed transition
+PASS Retreat feedback appears in the UI
+PASS Retreat initially preserves the departing banner
+PASS Capture size verified: 07-retreat-160-to-80-1366x768.jpg
+PASS Saved 07-retreat-160-to-80-1366x768.jpg
+PERF steady overview, 48 rendered frames: mean 130.89 ms / 7.6 FPS, median 122.17 ms, p95 191.88 ms
+PASS Lost fortress returns to neutral and receives no acquisition highlight
+Godot visual atlas | X11 | window 1366x768 | 104/104 checks passed
+
+[Reference isolation 1366x768]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 567.0
+BENCH {"canvas_draw_calls":961.0,"canvas_objects":1843.0,"canvas_primitives":55720.0,"fps":20.4,"frames":48,"height":768,"mean_ms":49.02,"p95_ms":68.7,"scenario":"overview_80","width":1366}
+BENCH {"canvas_draw_calls":956.0,"canvas_objects":1806.0,"canvas_primitives":54849.0,"fps":32.6,"frames":24,"height":768,"mean_ms":30.65,"p95_ms":39.99,"scenario":"without_terrain","width":1366}
+BENCH {"canvas_draw_calls":779.0,"canvas_objects":1587.0,"canvas_primitives":55208.0,"fps":23.9,"frames":24,"height":768,"mean_ms":41.87,"p95_ms":55.15,"scenario":"without_scenery","width":1366}
+BENCH {"canvas_draw_calls":819.0,"canvas_objects":1669.0,"canvas_primitives":35000.0,"fps":25.1,"frames":24,"height":768,"mean_ms":39.76,"p95_ms":50.09,"scenario":"without_water","width":1366}
+
+[Benchmark before 1366x768, trial 1]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 576.2
+BENCH {"canvas_draw_calls":961.0,"canvas_objects":1843.0,"canvas_primitives":55720.0,"fps":18.0,"frames":48,"height":768,"mean_ms":55.51,"p95_ms":85.33,"scenario":"overview_80","width":1366}
+
+[Benchmark before 1366x768, trial 2]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 542.1
+BENCH {"canvas_draw_calls":961.0,"canvas_objects":1843.0,"canvas_primitives":55720.0,"fps":20.1,"frames":48,"height":768,"mean_ms":49.79,"p95_ms":82.82,"scenario":"overview_80","width":1366}
+
+[Benchmark before 1366x768, trial 3]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 503.7
+BENCH {"canvas_draw_calls":960.8,"canvas_objects":1840.8,"canvas_primitives":55715.6,"fps":16.8,"frames":48,"height":768,"mean_ms":59.65,"p95_ms":87.71,"scenario":"overview_80","width":1366}
+
+[Native capture before 1366x768]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE 01-overview-5-1366x768.jpg
+CAPTURE 02-pavlodar-1366x768.jpg
+CAPTURE 03-pavlodar-atameken-1366x768.jpg
+CAPTURE 04-aksu-1366x768.jpg
+CAPTURE 05-ekibastuz-1366x768.jpg
+CAPTURE 06-bayanaul-1366x768.jpg
+CAPTURE 07-ownership-40-1366x768.jpg
+CAPTURE 07-ownership-80-1366x768.jpg
+CAPTURE 07-ownership-160-1366x768.jpg
+CAPTURE 08-retreat-1366x768.jpg
+
+[Benchmark after 1366x768, trial 1]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 1212.9
+BENCH {"canvas_draw_calls":460.9,"canvas_objects":1801.5,"canvas_primitives":41428.1,"fps":18.1,"frames":48,"height":768,"mean_ms":55.11,"p95_ms":68.74,"scenario":"overview_80","width":1366}
+
+[Benchmark after 1366x768, trial 2]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 936.5
+BENCH {"canvas_draw_calls":461.0,"canvas_objects":1803.0,"canvas_primitives":41431.0,"fps":20.7,"frames":48,"height":768,"mean_ms":48.37,"p95_ms":63.32,"scenario":"overview_80","width":1366}
+
+[Benchmark after 1366x768, trial 3]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 1010.1
+BENCH {"canvas_draw_calls":461.0,"canvas_objects":1803.0,"canvas_primitives":41431.0,"fps":19.9,"frames":48,"height":768,"mean_ms":50.25,"p95_ms":60.28,"scenario":"overview_80","width":1366}
+
+[Native capture after 1366x768]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE 01-overview-5-1366x768.jpg
+CAPTURE 02-pavlodar-1366x768.jpg
+CAPTURE 03-pavlodar-atameken-1366x768.jpg
+CAPTURE 04-aksu-1366x768.jpg
+CAPTURE 05-ekibastuz-1366x768.jpg
+CAPTURE 06-bayanaul-1366x768.jpg
+CAPTURE 07-ownership-40-1366x768.jpg
+CAPTURE 07-ownership-80-1366x768.jpg
+CAPTURE 07-ownership-160-1366x768.jpg
+CAPTURE 08-retreat-1366x768.jpg
+
+[Godot X11 1920x1080]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Main atlas scene loads
+PASS 160 cells available in Godot
+PASS 11 settlement sprites available
+PASS 5 starting cells available
+PASS Initial selection is Pavlodar
+PASS 41 regional road segments load
+PASS Three Bayanaul lake reference anchors load
+PASS Startup progress shows five cells
+PASS Four synthetic resource values load
+PASS Starts neutral: atameken
+PASS Starts neutral: aksu
+PASS Capital is controlled at start
+PASS Grid starts hidden
+PASS Capital and Atameken art do not overlap in overview
+PASS Unmoved anchor for kz_pvl_pavlodar in overview
+PASS Select true anchor for kz_pvl_pavlodar in overview
+PASS Select artwork for kz_pvl_pavlodar in overview
+PASS Unmoved anchor for kz_pvl_atameken in overview
+PASS Select true anchor for kz_pvl_atameken in overview
+PASS Select artwork for kz_pvl_atameken in overview
+PASS Baked landscape loads visible tiles
+PASS Ground and relief are separate layers
+PASS Neighbouring label has no claimable cell: Северо-Казахстанская область
+PASS Neighbouring label has no claimable cell: Россия
+PASS Neighbouring label has no claimable cell: Акмолинская область
+PASS Neighbouring label has no claimable cell: Карагандинская область
+PASS Navigation button has distinct interaction states
+PERF scene request through first rendered frame: 1610.3 ms
+PASS All 11 settlement captions fit the overview
+PASS Fortress card fits the viewport
+PASS Map view fits the viewport
+PASS Capture size verified: 01-overview-5-1920x1080.jpg
+PASS Saved 01-overview-5-1920x1080.jpg
+PASS Click on original anchor selects Sharbakty
+PASS Fortress card shows original coordinates
+PASS Fortress card displays illustration
+PASS Fortress card collapses
+PASS Selecting fortress restores card
+PASS Mouse wheel zooms the map
+PASS Zoom stays anchored to cursor
+PASS Right drag pans and releases camera
+PASS Grid can be shown
+PASS Grid can be hidden
+PASS Layer controls open
+PASS Water toggle hides geometry and captions
+PASS Water toggle restores geometry and captions
+PASS Road toggle hides roads and crossings
+PASS Road toggle restores roads
+PASS Demonstration order can be shown
+PASS Reduced motion reaches animation and camera
+PASS Settlement toggle hides markers and captions
+PASS Settlement toggle restores markers
+PASS Capital button restores Pavlodar
+PASS Capital button focuses the map
+PASS Capital and Atameken art do not overlap in close-up
+PASS Unmoved anchor for kz_pvl_pavlodar in close-up
+PASS Select true anchor for kz_pvl_pavlodar in close-up
+PASS Select artwork for kz_pvl_pavlodar in close-up
+PASS Unmoved anchor for kz_pvl_atameken in close-up
+PASS Select true anchor for kz_pvl_atameken in close-up
+PASS Select artwork for kz_pvl_atameken in close-up
+PASS Fortress artwork grows on zoom
+PASS Close-up culls distant tiles
+PASS Close-up enables lightweight river motion
+PASS Reduced motion disables the river animation
+PASS Atameken, Aksu and Ekibastuz have distinct portraits
+PASS Capture size verified: 02-pavlodar-1920x1080.jpg
+PASS Saved 02-pavlodar-1920x1080.jpg
+PASS Fortress focus selects its cell: atameken
+PASS Original anchor is the camera target: atameken
+PASS Capture size verified: 03-atameken-1920x1080.jpg
+PASS Saved 03-atameken-1920x1080.jpg
+PASS Fortress focus selects its cell: aksu
+PASS Original anchor is the camera target: aksu
+PASS Capture size verified: 04-aksu-1920x1080.jpg
+PASS Saved 04-aksu-1920x1080.jpg
+PASS Fortress focus selects its cell: bayanaul
+PASS Original anchor is the camera target: bayanaul
+PASS Capture size verified: 05-bayanaul-1920x1080.jpg
+PASS Saved 05-bayanaul-1920x1080.jpg
+PASS Home resets the extent
+PASS Land click selects a specific cell
+PASS Demo snapshot updates progress: 40
+PASS Acquisition starts a timed transition: 40
+PASS Capture size verified: 06-state-40-1920x1080.jpg
+PASS Saved 06-state-40-1920x1080.jpg
+PASS Demo snapshot updates progress: 80
+PASS Acquisition starts a timed transition: 80
+PASS Capture size verified: 06-state-80-1920x1080.jpg
+PASS Saved 06-state-80-1920x1080.jpg
+PASS Demo snapshot updates progress: 160
+PASS Acquisition starts a timed transition: 160
+PASS Capture size verified: 06-state-160-1920x1080.jpg
+PASS Saved 06-state-160-1920x1080.jpg
+PASS Banner test uses an acquisition at the last snapshot
+PASS New fortress banner starts hidden
+PASS Fortress banner fades in during acquisition
+PASS After acquisition, cells remain highlighted and the fortress is controlled
+PASS Complete snapshot owns all eleven settlements
+PASS Retreat removes land via a timed transition
+PASS Retreat feedback appears in the UI
+PASS Retreat initially preserves the departing banner
+PASS Capture size verified: 07-retreat-160-to-80-1920x1080.jpg
+PASS Saved 07-retreat-160-to-80-1920x1080.jpg
+PERF steady overview, 48 rendered frames: mean 136.27 ms / 7.3 FPS, median 126.61 ms, p95 174.62 ms
+PASS Lost fortress returns to neutral and receives no acquisition highlight
+Godot visual atlas | X11 | window 1920x1080 | 104/104 checks passed
+
+[Reference isolation 1920x1080]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 607.5
+BENCH {"canvas_draw_calls":959.8,"canvas_objects":1828.4,"canvas_primitives":55690.8,"fps":12.0,"frames":48,"height":1080,"mean_ms":83.2,"p95_ms":111.76,"scenario":"overview_80","width":1920}
+BENCH {"canvas_draw_calls":956.0,"canvas_objects":1806.0,"canvas_primitives":54849.0,"fps":18.5,"frames":24,"height":1080,"mean_ms":53.94,"p95_ms":69.28,"scenario":"without_terrain","width":1920}
+BENCH {"canvas_draw_calls":779.0,"canvas_objects":1587.0,"canvas_primitives":55208.0,"fps":12.8,"frames":24,"height":1080,"mean_ms":77.92,"p95_ms":100.5,"scenario":"without_scenery","width":1920}
+BENCH {"canvas_draw_calls":819.0,"canvas_objects":1669.0,"canvas_primitives":35000.0,"fps":13.9,"frames":24,"height":1080,"mean_ms":71.83,"p95_ms":94.29,"scenario":"without_water","width":1920}
+
+[Benchmark before 1920x1080, trial 1]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 677.4
+BENCH {"canvas_draw_calls":959.6,"canvas_objects":1826.2,"canvas_primitives":55686.5,"fps":12.0,"frames":48,"height":1080,"mean_ms":83.06,"p95_ms":109.31,"scenario":"overview_80","width":1920}
+
+[Benchmark before 1920x1080, trial 2]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 698.6
+BENCH {"canvas_draw_calls":959.7,"canvas_objects":1827.7,"canvas_primitives":55689.4,"fps":11.8,"frames":48,"height":1080,"mean_ms":84.83,"p95_ms":131.69,"scenario":"overview_80","width":1920}
+
+[Benchmark before 1920x1080, trial 3]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 566.7
+BENCH {"canvas_draw_calls":959.4,"canvas_objects":1824.8,"canvas_primitives":55683.5,"fps":11.2,"frames":48,"height":1080,"mean_ms":89.33,"p95_ms":144.03,"scenario":"overview_80","width":1920}
+
+[Native capture before 1920x1080]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE 01-overview-5-1920x1080.jpg
+CAPTURE 02-pavlodar-1920x1080.jpg
+CAPTURE 03-pavlodar-atameken-1920x1080.jpg
+CAPTURE 04-aksu-1920x1080.jpg
+CAPTURE 05-ekibastuz-1920x1080.jpg
+CAPTURE 06-bayanaul-1920x1080.jpg
+CAPTURE 07-ownership-40-1920x1080.jpg
+CAPTURE 07-ownership-80-1920x1080.jpg
+CAPTURE 07-ownership-160-1920x1080.jpg
+CAPTURE 08-retreat-1920x1080.jpg
+
+[Benchmark after 1920x1080, trial 1]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 1237.7
+BENCH {"canvas_draw_calls":459.8,"canvas_objects":1788.4,"canvas_primitives":41401.8,"fps":12.5,"frames":48,"height":1080,"mean_ms":79.93,"p95_ms":92.12,"scenario":"overview_80","width":1920}
+
+[Benchmark after 1920x1080, trial 2]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 1031.0
+BENCH {"canvas_draw_calls":459.9,"canvas_objects":1790.6,"canvas_primitives":41406.2,"fps":13.2,"frames":48,"height":1080,"mean_ms":75.83,"p95_ms":91.92,"scenario":"overview_80","width":1920}
+
+[Benchmark after 1920x1080, trial 3]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FIRST_FRAME 1008.4
+BENCH {"canvas_draw_calls":460.0,"canvas_objects":1791.3,"canvas_primitives":41407.7,"fps":13.0,"frames":48,"height":1080,"mean_ms":76.84,"p95_ms":103.82,"scenario":"overview_80","width":1920}
+
+[Native capture after 1920x1080]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE 01-overview-5-1920x1080.jpg
+CAPTURE 02-pavlodar-1920x1080.jpg
+CAPTURE 03-pavlodar-atameken-1920x1080.jpg
+CAPTURE 04-aksu-1920x1080.jpg
+CAPTURE 05-ekibastuz-1920x1080.jpg
+CAPTURE 06-bayanaul-1920x1080.jpg
+CAPTURE 07-ownership-40-1920x1080.jpg
+CAPTURE 07-ownership-80-1920x1080.jpg
+CAPTURE 07-ownership-160-1920x1080.jpg
+CAPTURE 08-retreat-1920x1080.jpg
+
+[X11 walkthrough]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+WALKTHROUGH READY
+
+[Video metadata]
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1366,
+      "height": 768,
+      "r_frame_rate": "16/1",
+      "nb_frames": "367"
+    }
+  ],
+  "format": {
+    "duration": "23.000000",
+    "size": "2556243"
+  }
+}

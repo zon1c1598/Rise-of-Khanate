@@ -1,8 +1,8 @@
 extends Camera2D
 ## Positions the map inside the free screen area while keeping cursor-anchored zoom.
 
-const MAP_GUTTER := Vector2(231, 88)
-const MAP_TRAILING := Vector2(291, 80)
+const MAP_GUTTER := Vector2(207, 88)
+const MAP_TRAILING := Vector2(273, 55)
 const ZOOM_RESPONSE := 16.0
 
 var world_bounds: Rect2
@@ -46,7 +46,7 @@ func _frame(world_position: Vector2, scale: float) -> void:
 
 
 func _on_fit_scale_changed() -> void:
-	var ratio := (map_area().size - Vector2(36, 21)) / world_bounds.size
+	var ratio := (map_area().size - Vector2(31, 10)) / world_bounds.size
 	fit_zoom = minf(ratio.x, ratio.y)
 
 

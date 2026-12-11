@@ -28,6 +28,7 @@ func _run() -> void:
 	if failures > 0:
 		quit(1)
 		return
+	await _frames()
 	var atlas := _atlas
 	var camera = atlas.camera
 	var hud = atlas.hud
@@ -48,6 +49,20 @@ func _run() -> void:
 		_check(not campaign.controls(signed_city["cell_id"]), "Starts neutral: " + slug)
 	_check(campaign.controls(atlas.selected_city["cell_id"]), "Capital is controlled at start")
 	_check(not atlas.layers.grid_layer.visible and not hud.grid_button.button_pressed, "Grid starts hidden")
+	var capital: SettlementMarker = atlas.labels.markers["kz_pvl_pavlodar"]
+	var suburb: SettlementMarker = atlas.labels.markers["kz_pvl_atameken"]
+	var capital_fit_width := capital.shape_at_screen.size.x
+	_check_capital_pair(atlas, capital, suburb, "overview")
+	var scenery: SceneryTiles = atlas.layers.scenery
+	var tiles_at_fit := scenery.visible_tiles
+	_check(tiles_at_fit > 0 and tiles_at_fit <= scenery.tile_count, "Baked landscape loads visible tiles")
+	_check(scenery.ground != scenery.relief, "Ground and relief are separate layers")
+	for label in atlas.layers.surroundings["labels"]:
+		_check(atlas.world.cell_at(WorldDefinition.point(label["position"])).is_empty(),
+			"Neighbouring label has no claimable cell: " + label["name"])
+	var nav_style: StyleBox = hud.fit_button.get_theme_stylebox("normal")
+	_check(nav_style != hud.fit_button.get_theme_stylebox("hover")
+		and nav_style != hud.fit_button.get_theme_stylebox("pressed"), "Navigation button has distinct interaction states")
 
 	if not _destination.is_empty():
 		await RenderingServer.frame_post_draw
@@ -117,6 +132,23 @@ func _run() -> void:
 	_click(hud.capital_button)
 	_check(atlas.selected_city.get("id") == "kz_pvl_pavlodar", "Capital button restores Pavlodar")
 	_check(camera.zoom.x > camera.fit_zoom, "Capital button focuses the map")
+	await _frames()
+	_check_capital_pair(atlas, capital, suburb, "close-up")
+	_check(capital.shape_at_screen.size.x > capital_fit_width, "Fortress artwork grows on zoom")
+	_check(scenery.visible_tiles < tiles_at_fit, "Close-up culls distant tiles")
+	var water: ShaderMaterial = atlas.layers.water_layer.material
+	_check(water.get_shader_parameter("flow_amount") > 0.0, "Close-up enables lightweight river motion")
+	camera.reduced_motion = true
+	await _frames()
+	_check(is_zero_approx(water.get_shader_parameter("flow_amount")), "Reduced motion disables the river animation")
+	camera.reduced_motion = false
+
+	var unique_portraits := {}
+	for slug in ["atameken", "aksu", "ekibastuz"]:
+		atlas.select_city(atlas.world.cities_by_id["kz_pvl_" + slug])
+		unique_portraits[hud.portrait.texture.resource_path] = true
+	_check(unique_portraits.size() == 3, "Atameken, Aksu and Ekibastuz have distinct portraits")
+	atlas.select_city(atlas.world.cities_by_id[capital.id])
 	await _capture("02-pavlodar")
 	for entry in [["atameken", "03-atameken"], ["aksu", "04-aksu"], ["bayanaul", "05-bayanaul"]]:
 		var id: String = "kz_pvl_" + entry[0]
@@ -153,20 +185,49 @@ func _run() -> void:
 		if not _destination.is_empty():
 			await create_timer(CampaignPreview.DURATION + 0.12).timeout
 			await _capture("06-state-%d" % size)
+	var late_city: Dictionary = atlas.world.cities_by_id["kz_pvl_zhelezinka"]
+	var late_cell: String = late_city["cell_id"]
+	var late_rank: int = atlas.world.expansion_order.find(late_cell)
+	_check(late_rank >= 80 and late_rank < 160, "Banner test uses an acquisition at the last snapshot")
+	campaign.elapsed = 0.0
+	_check(is_zero_approx(campaign.visual_control(late_cell)), "New fortress banner starts hidden")
+	campaign.elapsed = CampaignPreview.DURATION * 0.55
+	var reveal: float = campaign.visual_control(late_cell)
+	_check(reveal > 0.0 and reveal < 1.0, "Fortress banner fades in during acquisition")
+	campaign.elapsed = CampaignPreview.DURATION
+	_check(campaign.showing_recent() and is_equal_approx(campaign.visual_control(late_cell), 1.0),
+		"After acquisition, cells remain highlighted and the fortress is controlled")
 	_check(hud.fortress_count.text.begins_with("11 из 11"), "Complete snapshot owns all eleven settlements")
 	_click(hud.retreat_button)
 	_check(campaign.count == 80 and campaign.previous_count == 160 and campaign.animating(), "Retreat removes land via a timed transition")
 	_check(hud.notice_title.text == "Отступление", "Retreat feedback appears in the UI")
+	_check(is_equal_approx(campaign.visual_control(late_cell), 1.0), "Retreat initially preserves the departing banner")
 	if not _destination.is_empty():
 		await create_timer(0.52).timeout
 		await _capture("07-retreat-160-to-80")
 		await create_timer(CampaignPreview.DURATION).timeout
 		await _measure_frames()
+	campaign.elapsed = CampaignPreview.DURATION
+	_check(is_zero_approx(campaign.visual_control(late_cell)) and not campaign.showing_recent(),
+		"Lost fortress returns to neutral and receives no acquisition highlight")
 
 	print("Godot visual atlas | %s | window %s | %d/%d checks passed" % [
 		DisplayServer.get_name(), _resolution, checks - failures, checks,
 	])
 	quit(0 if failures == 0 else 1)
+
+
+func _check_capital_pair(atlas: Node, capital: SettlementMarker, suburb: SettlementMarker, view: String) -> void:
+	_check(capital.visible and suburb.visible and not capital.shape_at_screen.intersects(suburb.shape_at_screen),
+		"Capital and Atameken art do not overlap in " + view)
+	for marker in [capital, suburb]:
+		var true_anchor: Vector2 = root.get_canvas_transform() * atlas.world.cities_by_id[marker.id]["position"]
+		_check(marker.geographic_screen.is_equal_approx(true_anchor), "Unmoved anchor for %s in %s" % [marker.id, view])
+		_click_at(true_anchor)
+		_check(atlas.selected_city.get("id") == marker.id, "Select true anchor for %s in %s" % [marker.id, view])
+		_click_at(marker.shape_at_screen.get_center())
+		_check(atlas.selected_city.get("id") == marker.id, "Select artwork for %s in %s" % [marker.id, view])
+	atlas.select_city(atlas.world.cities_by_id[capital.id])
 
 
 func _frames() -> void:

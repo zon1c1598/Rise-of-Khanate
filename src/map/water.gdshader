@@ -1,6 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+uniform float flow_amount = 0.0;
 varying vec2 world_point;
 
 void vertex() {
@@ -8,9 +9,11 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 p = world_point;
-	float a = sin(p.x * 1.65 + p.y * 1.04 + 1.2 * sin(p.y * 0.34));
-	float b = sin(p.y * 3.8 + p.x * 0.35 + sin(p.x * 0.18));
-	float fleck = pow(max(0.0, a * 0.66 + b * 0.34), 6.0);
-	COLOR.rgb = COLOR.rgb + vec3(0.23, 0.34, 0.34) * fleck * 0.29;
+	if (flow_amount > 0.01) {
+		vec2 p = world_point;
+		float swell = sin(p.x * 0.83 + p.y * 1.67 - TIME * 1.65);
+		float bank_break = sin(p.x * 2.40 - p.y * 0.47 + TIME * 0.65);
+		float glint = max(0.0, swell * 0.64 + bank_break * 0.36 - 0.58);
+		COLOR.rgb += vec3(0.22, 0.41, 0.39) * glint * flow_amount;
+	}
 }

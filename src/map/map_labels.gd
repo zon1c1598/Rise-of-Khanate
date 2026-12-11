@@ -1,6 +1,8 @@
 extends Node2D
 
 const MARKER := preload("res://scenes/settlement_marker.tscn")
+const RIDGE_SCOUT := preload("res://assets/polish/ui/ridge_banner.png")
+const CAPITAL := "kz_pvl_pavlodar"
 const GOLD := Color("#e3be7b")
 const CREAM := Color("#f8edce")
 const RIVER := Color("#b9dae4")
@@ -12,11 +14,18 @@ var selected_id := ""
 var labels_enabled := true
 var water_enabled := true
 var order_enabled := false
+var surroundings: Dictionary = {}
 var label_hits: Dictionary = {}
 var placements: Array[Rect2] = []
 var markers: Dictionary = {}
 var _label_plate: StyleBoxTexture
 var _selected_plate: StyleBoxTexture
+var _owned_plate: StyleBoxTexture
+var _scout := Sprite2D.new()
+var _previous_transform := Transform2D()
+var _previous_area := Rect2()
+var _previous_state := ""
+var _model_dirty := true
 
 
 func configure(data: WorldDefinition, map_camera: Camera2D, preview: CampaignPreview) -> void:
@@ -25,6 +34,13 @@ func configure(data: WorldDefinition, map_camera: Camera2D, preview: CampaignPre
 	campaign = preview
 	_label_plate = VisualStyle.plate(VisualStyle.BUTTON, 4.0)
 	_selected_plate = VisualStyle.plate(VisualStyle.HOVER, 4.0)
+	_owned_plate = VisualStyle.plate(VisualStyle.PRESSED, 4.0)
+	_scout.texture = RIDGE_SCOUT
+	_scout.centered = false
+	_scout.z_index = -3
+	_scout.modulate = Color(0.93, 0.86, 0.73, 0.90)
+	add_child(_scout)
+	campaign.animation_changed.connect(_update_allegiance)
 	var painter_order := world.cities.duplicate()
 	painter_order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return a["position"].y < b["position"].y)
@@ -40,15 +56,68 @@ func _process(_delta: float) -> void:
 		return
 	var transform := get_viewport().get_canvas_transform()
 	var area: Rect2 = camera.map_area()
+	var state := "%s/%s/%s/%s/%d" % [selected_id, labels_enabled, water_enabled, order_enabled, campaign.count]
+	var view_changed := not _previous_transform.is_equal_approx(transform) or not _previous_area.is_equal_approx(area)
+	if not view_changed and _previous_state == state and not _model_dirty:
+		return
+	_previous_transform = transform
+	_previous_area = area
+	_previous_state = state
+	_model_dirty = false
+	_layout_markers(transform, area)
+	_update_allegiance()
+	queue_redraw()
+
+
+func _update_allegiance() -> void:
+	for city in world.cities:
+		var marker: SettlementMarker = markers[city["id"]]
+		marker.update_allegiance(campaign.visual_control(city["cell_id"]), city["id"] == selected_id)
+
+
+func _layout_markers(transform: Transform2D, area: Rect2) -> void:
 	var ratio: float = camera.zoom.x / camera.fit_zoom
+	_scout.visible = ratio <= 1.14
+	var scout_scale := minf(298.0 / RIDGE_SCOUT.get_width(), 242.0 / RIDGE_SCOUT.get_height())
+	_scout.scale = Vector2.ONE * scout_scale
+	_scout.position = Vector2(111, get_viewport_rect().size.y - 108 - RIDGE_SCOUT.get_height() * scout_scale)
+	var reserved: Array[Rect2] = []
+	# The source order starts with the capital and then Atameken. The capital keeps first choice.
 	for city in world.cities:
 		var marker: SettlementMarker = markers[city["id"]]
 		var anchor: Vector2 = transform * city["position"]
-		var visible_in_view := labels_enabled and area.grow(29).has_point(anchor)
-		marker.visible = visible_in_view
-		if visible_in_view:
-			marker.update_frame(anchor, ratio, campaign.controls(city["cell_id"]), city["id"] == selected_id)
-	queue_redraw()
+		marker.visible = labels_enabled and area.grow(29).has_point(anchor)
+		if not marker.visible:
+			continue
+		var width := marker.preferred_width(ratio)
+		var visual := _available_sprite_anchor(marker, anchor, width, reserved, area)
+		if not visual.is_finite():
+			width *= 0.74
+			visual = _available_sprite_anchor(marker, anchor, width, reserved, area)
+		if not visual.is_finite():
+			marker.hide()
+			continue
+		marker.place(anchor, visual, width)
+		reserved.append(marker.shape_at_screen.grow(5.0))
+
+
+func _available_sprite_anchor(marker: SettlementMarker, anchor: Vector2, width: float,
+		reserved: Array[Rect2], area: Rect2) -> Vector2:
+	var sign_x := -1.0 if marker.id == "kz_pvl_atameken" else 1.0
+	var offsets := [Vector2.ZERO,
+		Vector2(sign_x * 0.80, 0.11), Vector2(-sign_x * 0.92, 0.14),
+		Vector2(sign_x * 1.19, 0.2), Vector2(-sign_x * 1.22, 0.21),
+		Vector2(sign_x * 0.76, -0.62), Vector2(-sign_x * 0.76, -0.62),
+		Vector2(-sign_x * 0.82, 0.66), Vector2(sign_x * 0.86, 0.70),
+		Vector2(0.0, -1.04), Vector2(0.0, 1.01)]
+	for offset: Vector2 in offsets:
+		var candidate := anchor + offset * width
+		var footprint := marker.art_rect(candidate, width)
+		if not area.grow(31).encloses(footprint):
+			continue
+		if not reserved.any(func(rect: Rect2) -> bool: return rect.intersects(footprint)):
+			return candidate
+	return Vector2.INF
 
 
 func label_at(position: Vector2) -> Dictionary:
@@ -83,16 +152,19 @@ func _draw() -> void:
 	label_hits.clear()
 	_draw_compass(area)
 	_draw_scale(area)
-	if camera.zoom.x < camera.fit_zoom * 1.1:
+	if camera.zoom.x < camera.fit_zoom * 1.14:
 		_draw_region_title(area)
+		_draw_context_titles(transform, area)
+	if labels_enabled:
+		_draw_geographic_pins()
 	if water_enabled and camera.zoom.x / camera.fit_zoom >= 1.48:
 		_draw_lake_references(transform, area)
 	if labels_enabled:
 		if not selected_id.is_empty():
-			_draw_city(world.cities_by_id[selected_id], transform, area)
+			_draw_city(world.cities_by_id[selected_id], area)
 		for city in world.cities:
 			if city["id"] != selected_id:
-				_draw_city(city, transform, area)
+				_draw_city(city, area)
 	if water_enabled:
 		_draw_water(transform, area)
 	if order_enabled:
@@ -101,36 +173,60 @@ func _draw() -> void:
 			_note(str(index + 1), transform * cell["position"], area, CREAM, 15)
 
 
-func _draw_city(city: Dictionary, transform: Transform2D, area: Rect2) -> void:
-	var anchor: Vector2 = transform * city["position"]
-	if not area.grow(22).has_point(anchor):
-		return
+func _draw_geographic_pins() -> void:
+	for marker: SettlementMarker in markers.values():
+		if not marker.visible:
+			continue
+		placements.append(marker.shape_at_screen.grow(1.0))
+		var origin := marker.geographic_screen
+		var destination := marker.position
+		if origin.distance_to(destination) <= 2.0:
+			continue
+		var elbow := origin.lerp(destination, 0.68) + Vector2(0.0, 7.5)
+		draw_polyline(PackedVector2Array([origin, elbow, destination]), Color(0.08, 0.14, 0.13, 0.87), 3.8, true)
+		draw_polyline(PackedVector2Array([origin, elbow, destination]), Color("#e3c483"), 1.5, true)
+		draw_circle(origin, 4.4, Color("#253838"), true, -1.0, true)
+		draw_arc(origin, 3.8, 0.0, TAU, 24, GOLD, 1.3, true)
+
+
+func _draw_city(city: Dictionary, area: Rect2) -> void:
 	var id: String = city["id"]
-	var capital := id == "kz_pvl_pavlodar"
+	var marker: SettlementMarker = markers[id]
+	if not marker.visible:
+		return
+	var capital := id == CAPITAL
 	var selected := id == selected_id
-	var font_size := 23 if capital else (20 if selected else 17)
+	var font_size := 24 if capital else (21 if selected else 18)
 	var title: String = city["name"]
-	var size := Vector2(VisualStyle.HEADING.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 23, font_size + 10)
-	var down := Vector2(-size.x * 0.5, 10)
-	var left := Vector2(-size.x - 13, 9)
-	var right := Vector2(13, 7)
-	var candidates := [down, right, left, Vector2(-size.x - 13, -size.y - 8), Vector2(13, -size.y-8)]
-	match id:
-		"kz_pvl_atameken", "kz_pvl_aktogay":
-			candidates = [left, down, right, Vector2(-size.x - 17, -size.y-12)]
-		"kz_pvl_pavlodar", "kz_pvl_terenkol":
-			candidates = [right, down, left, Vector2(15, -size.y-4)]
-		"kz_pvl_aksu":
-			candidates = [down + Vector2(10, 13), right, left, down]
-	for offset: Vector2 in candidates:
-		var rect := Rect2(anchor + offset, size)
-		if not area.grow(15).encloses(rect) or _overlaps(rect):
+	var size := Vector2(VisualStyle.HEADING.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 24, font_size + 8)
+	var art := marker.shape_at_screen
+	var anchor := marker.position
+	var below := Vector2(anchor.x - size.x * .5, art.end.y + 4.0)
+	var right := Vector2(art.end.x + 8, anchor.y - 7)
+	var left := Vector2(art.position.x - size.x - 8, anchor.y - 7)
+	var choices: Array[Vector2] = [below, right, left, below + Vector2(-size.x * 0.53, size.y + 3.0),
+		below + Vector2(size.x * 0.53, size.y + 3.0), left - Vector2(0, size.y + 5), right - Vector2(0, size.y + 5),
+		Vector2(anchor.x - size.x * .5, art.position.y - size.y - 6),
+		left - Vector2(0, (size.y + 5) * 2), left + Vector2(-8, size.y + 6), right + Vector2(8, size.y + 6),
+		below + Vector2(-size.x, size.y + 12), below + Vector2(size.x, size.y + 12)]
+	if id == "kz_pvl_atameken":
+		choices[0] = left
+		choices[1] = below
+		choices[2] = right
+	for candidate: Vector2 in choices:
+		var rect := Rect2(candidate, size)
+		if not area.grow(21).encloses(rect) or _overlaps(rect):
 			continue
 		placements.append(rect)
 		label_hits[id] = rect
-		draw_style_box(_selected_plate if selected else _label_plate, rect)
-		var color := CREAM if selected or capital else Color("#ecdfbd")
-		var baseline := rect.position + Vector2(11.5, size.y * 0.5 - VisualStyle.HEADING.get_height(font_size) * 0.5
+		var label_edge := art.get_center().clamp(rect.position, rect.end)
+		var art_edge := label_edge.clamp(art.position, art.end)
+		if art_edge.distance_to(label_edge) > 12.0:
+			draw_line(art_edge, label_edge, Color(0.96, 0.79, 0.52, 0.70), 1.25, true)
+		var controlled := campaign.controls(city["cell_id"])
+		draw_style_box(_selected_plate if selected else (_owned_plate if controlled else _label_plate), rect)
+		var color := Color("#fff3d2") if selected or capital else Color("#f1e8ce")
+		var baseline := rect.position + Vector2(12.0, size.y * .5 - VisualStyle.HEADING.get_height(font_size) * .5
 			+ VisualStyle.HEADING.get_ascent(font_size))
 		draw_string(VisualStyle.HEADING, baseline, title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 		return
@@ -157,9 +253,9 @@ func _draw_water(transform: Transform2D, area: Rect2) -> void:
 
 func _draw_lake_references(transform: Transform2D, area: Rect2) -> void:
 	var offsets := {
-		"Жасыбай": Vector2(-93, -4),
+		"Жасыбай": Vector2(-146, -12),
 		"Сабындыколь": Vector2(21, 29),
-		"Торайгыр": Vector2(17, -20),
+		"Торайгыр": Vector2(97, -29),
 	}
 	var targets := []
 	for reference in world.lake_references:
@@ -173,7 +269,8 @@ func _draw_lake_references(transform: Transform2D, area: Rect2) -> void:
 		draw_circle(at, 6.2, Color("#18363b"), true, -1.0, true)
 		draw_arc(at, 5.3, 0.0, TAU, 22, Color("#a9d5cf"), 1.25, true)
 		draw_line(at + Vector2(-3, 1), at + Vector2(3, 1), RIVER, 1.1, true)
-		for shift: Vector2 in [offsets[label], Vector2(23, -14), Vector2(-103, -17), Vector2(17, 36), Vector2(-90, 42)]:
+		for shift: Vector2 in [offsets[label], Vector2(23, -14), Vector2(-103, -17),
+				Vector2(17, 36), Vector2(-90, 42), Vector2(98, 10), Vector2(-151, -35)]:
 			if _note(label, at + shift, area, RIVER, 16, at):
 				break
 
@@ -193,17 +290,27 @@ func _note(title: String, at: Vector2, area: Rect2, color: Color, size: int, lea
 
 
 func _draw_region_title(area: Rect2) -> void:
-	var at := area.position + Vector2(22, 63)
-	for row in [["Павлодарская", 0.0], ["область", 35.0]]:
+	var at := area.position + Vector2(43, 36)
+	for row in [["Павлодарская", 10.0], ["область", 44.0]]:
 		var baseline := at + Vector2(0, row[1])
 		draw_string_outline(VisualStyle.HEADING, baseline, row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 31, 5, Color("#283726"))
 		draw_string(VisualStyle.HEADING, baseline, row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 31, Color("#dcca9d"))
-	var divider := at + Vector2(0, 52)
+	placements.append(Rect2(at - Vector2(0, 34), Vector2(232, 85)))
+	var divider := at + Vector2(0, 57)
 	draw_line(divider, divider + Vector2(124, 0), Color(0.83, 0.64, 0.36, 0.52), 1, true)
 
 
+func _draw_context_titles(transform: Transform2D, area: Rect2) -> void:
+	var ink := Color("#b4b59a")
+	for label in surroundings.get("labels", []):
+		var center: Vector2 = transform * WorldDefinition.point(label["position"])
+		var title := String(label["name"]).replace(" область", " обл.")
+		var size := VisualStyle.HEADING.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 18)
+		_note(title, center - Vector2(size.x * 0.5, 0), area, ink, 18)
+
+
 func _draw_compass(area: Rect2) -> void:
-	var center := Vector2(area.end.x - 48, area.position.y + 76)
+	var center := Vector2(area.end.x - 54, area.position.y + 85)
 	placements.append(Rect2(center - Vector2(56, 58), Vector2(112, 115)))
 	draw_circle(center, 27, Color(0.04, 0.08, 0.06, 0.39), true, -1.0, true)
 	draw_arc(center, 27, 0, TAU, 60, Color(0.87, 0.69, 0.36, 0.69), 1.4, true)
