@@ -1,5 +1,8 @@
 extends SceneTree
 
+const KILL_CHECKPOINT := "verified temporary save; killing writer before replacement"
+const KILL_FALLBACK := 4
+
 class FaultStore extends CampaignStore:
 	var failure := ""
 	var gate: Semaphore
@@ -19,6 +22,7 @@ class FaultStore extends CampaignStore:
 	func _replace(source: String, destination: String) -> bool:
 		if destination == path and not failure.is_empty():
 			if failure == "kill":
+				print(KILL_CHECKPOINT)
 				OS.kill(OS.get_process_id())
 			return false
 		return super._replace(source, destination)
@@ -262,7 +266,12 @@ func _crash() -> void:
 	for file in leftover:
 		if file.begins_with("active.json.") and file.ends_with(".tmp"):
 			reached_rename = true
-	check(exit_code != 0 and reached_rename and FileAccess.get_file_as_bytes(game.store.path) == original, "killed writer leaves the previous save intact and temporary data ignored")
+	# Godot's Windows OS.kill calls TerminateProcess with exit status zero.
+	# The child can reach a normal exit only through KILL_FALLBACK.
+	var killed := exit_code == 0 if OS.get_name() == "Windows" else exit_code != 0 and exit_code != KILL_FALLBACK
+	check(killed and not output.is_empty() and String(output[0]).contains(KILL_CHECKPOINT) and reached_rename
+		and FileAccess.get_file_as_bytes(game.store.path) == original,
+		"killed writer leaves the previous save intact and temporary data ignored (exit %d)" % exit_code)
 	var recovered := session("process")
 	check(recovered.resume()["ok"] and recovered.execute(command("capture"))["ok"], "fresh process resumes and can commit after crash")
 
@@ -273,7 +282,7 @@ func _crash_child(path: String) -> void:
 	if game.resume()["ok"]:
 		game.store.failure = "kill"
 		game.execute(command("capture"))
-	quit(4)
+	quit(KILL_FALLBACK)
 
 
 func _graceful_exit() -> void:

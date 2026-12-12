@@ -218,8 +218,11 @@ func _run() -> void:
 
 
 func _check_capital_pair(atlas: Node, capital: SettlementMarker, suburb: SettlementMarker, view: String) -> void:
-	_check(capital.visible and suburb.visible and not capital.shape_at_screen.intersects(suburb.shape_at_screen),
-		"Capital and Atameken art do not overlap in " + view)
+	_check(capital.visible and suburb.visible and capital.shape_at_screen.size.x >= 18.0
+		and suburb.shape_at_screen.size.x >= 14.0, "Both geographic markers are legible in " + view)
+	var disjoint := not capital.shape_at_screen.intersects(suburb.shape_at_screen)
+	var suburb_above_capital := is_zero_approx(suburb._art_opacity) and suburb.z_index > capital.z_index
+	_check(disjoint or suburb_above_capital, "Artwork is disjoint or the compact suburb remains in front in " + view)
 	for marker in [capital, suburb]:
 		var true_anchor: Vector2 = root.get_canvas_transform() * atlas.world.cities_by_id[marker.id]["position"]
 		_check(marker.geographic_screen.is_equal_approx(true_anchor), "Unmoved anchor for %s in %s" % [marker.id, view])

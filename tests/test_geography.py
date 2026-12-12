@@ -213,8 +213,9 @@ class GeographyTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
             atlas.build(output, self.manifest["grid"]["radius_m"])
-            for filename in self.manifest["generated_sha256"].keys() | {"world/manifest.json"}:
-                self.assertEqual((output / filename).read_bytes(), (DATA / filename).read_bytes(), filename)
+            for filename in sorted(self.manifest["generated_sha256"].keys() | {"world/manifest.json"}):
+                with self.subTest(filename=filename):
+                    self.assertEqual((output / filename).read_bytes(), (DATA / filename).read_bytes())
 
 
 if __name__ == "__main__":

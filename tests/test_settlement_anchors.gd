@@ -50,7 +50,12 @@ func _run() -> void:
 		_audit()
 	if DisplayServer.get_name() != "headless":
 		for size in [Vector2i(1366, 768), Vector2i(1920, 1080), Vector2i(1440, 900)]:
-			root.size = size
+			if OS.get_name() == "Windows" and size == DisplayServer.screen_get_size(root.current_screen):
+				root.mode = Window.MODE_FULLSCREEN
+			else:
+				root.mode = Window.MODE_WINDOWED
+				root.size = size
+			await _tick(5)
 			atlas.camera.fit_region()
 			await _tick(5)
 			if root.size != size:

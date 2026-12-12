@@ -6,6 +6,22 @@ const CAPITAL := "kz_pvl_pavlodar"
 const GOLD := Color("#e3be7b")
 const CREAM := Color("#f8edce")
 const RIVER := Color("#b9dae4")
+const CITY_FONT_SIZE := 20
+const CITY_PLATE_HEIGHT := 28.0
+const CITY_PLATE_PADDING := 12.0
+const CITY_LABEL_GAP := 16.0
+const CAPITAL_ART_MIN := 54.0
+# The x offsets are measured to the near edge of the plate. The two
+# clusters keep their assigned sides at every zoom and camera position.
+const CITY_LABEL_OFFSETS := {
+	"kz_pvl_pavlodar": Vector2(40, 28),
+	"kz_pvl_atameken": Vector2(-20, -29),
+	"kz_pvl_aksu": Vector2(0, 18),
+	"kz_pvl_aktogay": Vector2(-18, 12),
+	"kz_pvl_terenkol": Vector2(18, 12),
+	"kz_pvl_irtyshsk": Vector2(-21, 12),
+	"kz_pvl_zhelezinka": Vector2(27, 12),
+}
 
 var world: WorldDefinition
 var camera: Camera2D
@@ -82,52 +98,52 @@ func _layout_markers(transform: Transform2D, area: Rect2) -> void:
 	var scout_scale := minf(298.0 / RIDGE_SCOUT.get_width(), 242.0 / RIDGE_SCOUT.get_height())
 	_scout.scale = Vector2.ONE * scout_scale
 	_scout.position = Vector2(111, get_viewport_rect().size.y - 108 - RIDGE_SCOUT.get_height() * scout_scale)
-	var visible_markers: Array[SettlementMarker] = []
 	var anchors: Dictionary = {}
+	var preferred: Dictionary = {}
 	var widths: Dictionary = {}
-	for city in world.cities:
-		var marker: SettlementMarker = markers[city["id"]]
-		var anchor: Vector2 = transform * city["position"]
-		anchors[marker] = anchor
-		widths[marker] = marker.preferred_width(ratio)
-		marker.visible = labels_enabled and area.grow(29).has_point(anchor)
-		if marker.visible:
-			visible_markers.append(marker)
-	# The source order gives the capital priority. Shrinking never introduces a
-	# new overlap, so a single pass over the pairs is enough.
-	for i in visible_markers.size():
-		var first := visible_markers[i]
-		for j in range(i + 1, visible_markers.size()):
-			var second := visible_markers[j]
-			var a := first.art_rect(anchors[first], widths[first])
-			var b := second.art_rect(anchors[second], widths[second])
-			if not a.grow(1.0).intersects(b):
-				continue
-			_fit_pair(first, second, anchors, widths)
+	var settlements := world.cities
+	for city in settlements:
+		var id: String = city["id"]
+		var marker: SettlementMarker = markers[id]
+		anchors[id] = transform * city["position"]
+		preferred[id] = marker.preferred_width(ratio)
+		widths[id] = preferred[id]
+	# Resolve artwork for every pair from the preferred sizes. Entering or
+	# leaving the screen never changes a neighboring fortress.
+	for i in settlements.size():
+		var first: String = settlements[i]["id"]
+		for j in range(i + 1, settlements.size()):
+			var second: String = settlements[j]["id"]
+			var delta: Vector2 = (settlements[j]["position"] - settlements[i]["position"]) * camera.zoom.x
+			var limit := _art_limit(first, second, delta, preferred[first], preferred[second])
+			widths[first] = minf(widths[first], limit.x)
+			widths[second] = minf(widths[second], limit.y)
 	for marker: SettlementMarker in markers.values():
-		marker.place(anchors[marker], widths[marker])
+		var anchor: Vector2 = anchors[marker.id]
+		var width: float = widths[marker.id]
+		if marker.id == CAPITAL:
+			# Compact neighbors draw in front of the capital's foundation.
+			width = maxf(width, CAPITAL_ART_MIN)
+		marker.place(anchor, width, area)
+		marker.visible = labels_enabled and (area.has_point(anchor) or area.intersects(marker.shape_at_screen))
 
 
-func _fit_pair(first: SettlementMarker, second: SettlementMarker, anchors: Dictionary, widths: Dictionary) -> void:
-	var anchor_a: Vector2 = anchors[first]
-	var anchor_b: Vector2 = anchors[second]
-	var width_a: float = widths[first]
-	var width_b: float = widths[second]
-	# A smaller neighboring tower is preferable to scaling down the capital.
-	var shrink_first := first.art_rect(anchor_a, width_a).grow(1.0).intersects(second.art_rect(anchor_b, minf(width_b, 12.0)))
-	var low := 0.0
-	var high := 1.0
-	for step in 10:
-		var scale := (low + high) * 0.5
-		var a := first.art_rect(anchor_a, width_a * scale if shrink_first else width_a)
-		var b := second.art_rect(anchor_b, width_b * scale)
-		if a.grow(1.0).intersects(b):
-			high = scale
-		else:
-			low = scale
-	widths[second] = maxf(width_b * low, 2.0)
-	if shrink_first:
-		widths[first] = maxf(width_a * low, 2.0)
+func _art_limit(first: String, second: String, delta: Vector2, width_a: float, width_b: float) -> Vector2:
+	var a: Rect2 = markers[first].art_rect(Vector2.ZERO, width_a)
+	var b: Rect2 = markers[second].art_rect(Vector2.ZERO, width_b)
+	var horizontal := Vector2(a.size.x, b.size.x) * 0.5
+	var vertical := Vector2(a.end.y, -b.position.y) if delta.y >= 0.0 else Vector2(-a.position.y, b.end.y)
+	var distance := delta.abs()
+	var use_x := distance.x / (horizontal.x + horizontal.y) >= distance.y / (vertical.x + vertical.y)
+	var extents := horizontal if use_x else vertical
+	var available := maxf(0.0, (distance.x if use_x else distance.y) - 2.0)
+	var total := extents.x + extents.y
+	if available >= total:
+		return Vector2(width_a, width_b)
+	var weights := extents * Vector2(1.0 if first == CAPITAL else 1.6, 1.0 if second == CAPITAL else 1.6)
+	var share_a := clampf(extents.x - (total - available) * weights.x / (weights.x + weights.y),
+		maxf(0.0, available - extents.y), minf(extents.x, available))
+	return Vector2(width_a * share_a / extents.x, width_b * (available - share_a) / extents.y)
 
 
 func label_at(position: Vector2) -> Dictionary:
@@ -162,19 +178,15 @@ func _draw() -> void:
 	label_hits.clear()
 	_draw_compass(area)
 	_draw_scale(area)
+	if labels_enabled:
+		_reserve_art()
+		for city in world.cities:
+			_draw_city(city, area)
 	if camera.zoom.x < camera.fit_zoom * 1.14:
 		_draw_region_title(area)
 		_draw_context_titles(transform, area)
-	if labels_enabled:
-		_reserve_art()
 	if water_enabled and camera.zoom.x / camera.fit_zoom >= 1.48:
 		_draw_lake_references(transform, area)
-	if labels_enabled:
-		if not selected_id.is_empty():
-			_draw_city(world.cities_by_id[selected_id], area)
-		for city in world.cities:
-			if city["id"] != selected_id:
-				_draw_city(city, area)
 	if water_enabled:
 		_draw_water(transform, area)
 	if order_enabled:
@@ -197,48 +209,28 @@ func _draw_city(city: Dictionary, area: Rect2) -> void:
 		return
 	var capital := id == CAPITAL
 	var selected := id == selected_id
-	var font_size := 24 if capital else (21 if selected else 18)
 	var title: String = city["name"]
-	var size := Vector2(VisualStyle.HEADING.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 24, font_size + 8)
-	var art := marker.shape_at_screen
-	var anchor := marker.position
-	var below := Vector2(anchor.x - size.x * .5, art.end.y + 4.0)
-	var right := Vector2(art.end.x + 8, anchor.y - 7)
-	var left := Vector2(art.position.x - size.x - 8, anchor.y - 7)
-	var choices: Array[Vector2] = [below, right, left, below + Vector2(-size.x * 0.53, size.y + 3.0),
-		below + Vector2(size.x * 0.53, size.y + 3.0), left - Vector2(0, size.y + 5), right - Vector2(0, size.y + 5),
-		Vector2(anchor.x - size.x * .5, art.position.y - size.y - 6),
-		left - Vector2(0, (size.y + 5) * 2), left + Vector2(-8, size.y + 6), right + Vector2(8, size.y + 6),
-		below + Vector2(-size.x, size.y + 12), below + Vector2(size.x, size.y + 12),
-		right - Vector2(0, (size.y + 5) * 2), left - Vector2(22, size.y + 12),
-		right + Vector2(22, 0), left - Vector2(25, 0)]
-	if id == "kz_pvl_atameken":
-		choices[0] = left
-		choices[1] = below
-		choices[2] = right
-	# In a dense cluster the title may need a longer leader. Keep the artwork
-	# fixed and try a few additional text locations in the open space.
-	for distance: float in [62.0, 85.0, 108.0]:
-		for direction: Vector2 in [Vector2.UP, Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN,
-				Vector2(0.7, -0.7), Vector2(-0.7, -0.7), Vector2(0.7, 0.7), Vector2(-0.7, 0.7)]:
-			choices.append(anchor + direction * distance - size * 0.5)
-	for candidate: Vector2 in choices:
-		var rect := Rect2(candidate, size)
-		if not area.grow(21).encloses(rect) or _overlaps(rect):
-			continue
-		placements.append(rect)
-		label_hits[id] = rect
-		var label_edge := art.get_center().clamp(rect.position, rect.end)
-		var art_edge := label_edge.clamp(art.position, art.end)
-		if art_edge.distance_to(label_edge) > 12.0:
-			draw_line(art_edge, label_edge, Color(0.96, 0.79, 0.52, 0.70), 1.25, true)
-		var controlled := campaign.controls(city["cell_id"])
-		draw_style_box(_selected_plate if selected else (_owned_plate if controlled else _label_plate), rect)
-		var color := Color("#fff3d2") if selected or capital else Color("#f1e8ce")
-		var baseline := rect.position + Vector2(12.0, size.y * .5 - VisualStyle.HEADING.get_height(font_size) * .5
-			+ VisualStyle.HEADING.get_ascent(font_size))
-		draw_string(VisualStyle.HEADING, baseline, title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+	var font := VisualStyle.HEADING
+	var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, CITY_FONT_SIZE).x + CITY_PLATE_PADDING * 2.0
+	var offset: Vector2 = CITY_LABEL_OFFSETS.get(id, Vector2(0, CITY_LABEL_GAP))
+	var x := offset.x - width * (1.0 - signf(offset.x)) * 0.5
+	var anchor := marker.geographic_screen
+	var rect := Rect2(anchor + Vector2(x, offset.y), Vector2(width, CITY_PLATE_HEIGHT))
+	# Keep the plate attached to its anchor as it passes behind the HUD.
+	if not area.grow(16.0).encloses(rect):
 		return
+	placements.append(rect)
+	label_hits[id] = rect
+	var label_edge := anchor.clamp(rect.position, rect.end)
+	var start := anchor + anchor.direction_to(label_edge) * 6.0
+	draw_line(start, label_edge, Color(0.96, 0.79, 0.52, 0.72), 1.25, true)
+	var controlled := campaign.controls(city["cell_id"])
+	draw_style_box(_selected_plate if selected else (_owned_plate if controlled else _label_plate), rect)
+	var color := Color("#fff3d2") if selected or capital else Color("#f1e8ce")
+	var baseline := rect.position + Vector2(CITY_PLATE_PADDING,
+		(CITY_PLATE_HEIGHT - font.get_height(CITY_FONT_SIZE)) * 0.5 + font.get_ascent(CITY_FONT_SIZE))
+	draw_string_outline(font, baseline, title, HORIZONTAL_ALIGNMENT_LEFT, -1, CITY_FONT_SIZE, 2, Color("#231d17"))
+	draw_string(font, baseline, title, HORIZONTAL_ALIGNMENT_LEFT, -1, CITY_FONT_SIZE, color)
 
 
 func _overlaps(rect: Rect2) -> bool:
@@ -300,11 +292,14 @@ func _note(title: String, at: Vector2, area: Rect2, color: Color, size: int, lea
 
 func _draw_region_title(area: Rect2) -> void:
 	var at := area.position + Vector2(43, 36)
+	var rect := Rect2(at - Vector2(0, 34), Vector2(232, 85))
+	if _overlaps(rect):
+		return
 	for row in [["Павлодарская", 10.0], ["область", 44.0]]:
 		var baseline := at + Vector2(0, row[1])
 		draw_string_outline(VisualStyle.HEADING, baseline, row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 31, 5, Color("#283726"))
 		draw_string(VisualStyle.HEADING, baseline, row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 31, Color("#dcca9d"))
-	placements.append(Rect2(at - Vector2(0, 34), Vector2(232, 85)))
+	placements.append(rect)
 	var divider := at + Vector2(0, 57)
 	draw_line(divider, divider + Vector2(124, 0), Color(0.83, 0.64, 0.36, 0.52), 1, true)
 
