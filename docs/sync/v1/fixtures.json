@@ -1,0 +1,156 @@
+{
+  "rated": {
+    "contract_version": 1,
+    "event_id": "00000000-0000-4000-8000-000000000001",
+    "week_start": "2027-01-04",
+    "timezone": "Asia/Almaty",
+    "revision": 1,
+    "policy": "synthetic-82-v1",
+    "status": "rated",
+    "origin_check": "clear",
+    "rating": {
+      "days": [
+        {
+          "date": "2027-01-04",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-05",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-06",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-07",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-08",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-09",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-10",
+          "mode": "ordinary",
+          "s_bp": 8000
+        }
+      ],
+      "t_bp": 6000,
+      "valid_sets": {
+        "back": 12,
+        "chest": 12,
+        "legs": 13,
+        "shoulders": 6,
+        "biceps": 4,
+        "triceps": 5,
+        "abs": 6
+      },
+      "cardio_credited": true,
+      "nutrition_threshold_exceeded": false
+    }
+  },
+  "frozen": {
+    "contract_version": 1,
+    "event_id": "00000000-0000-4000-8000-000000000002",
+    "week_start": "2027-01-11",
+    "timezone": "Asia/Almaty",
+    "revision": 1,
+    "policy": "synthetic-82-v1",
+    "status": "frozen",
+    "origin_check": "clear",
+    "reason": "explicit_freeze"
+  },
+  "pending": {
+    "contract_version": 1,
+    "event_id": "00000000-0000-4000-8000-000000000003",
+    "week_start": "2027-01-18",
+    "timezone": "Asia/Almaty",
+    "revision": 1,
+    "policy": "synthetic-82-v1",
+    "status": "pending",
+    "origin_check": "clear",
+    "reason": "coverage"
+  },
+  "rated_after_pending": {
+    "contract_version": 1,
+    "event_id": "00000000-0000-4000-8000-000000000004",
+    "week_start": "2027-01-18",
+    "timezone": "Asia/Almaty",
+    "revision": 2,
+    "policy": "synthetic-82-v1",
+    "status": "rated",
+    "origin_check": "clear",
+    "rating": {
+      "days": [
+        {
+          "date": "2027-01-18",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-19",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-20",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-21",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-22",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-23",
+          "mode": "ordinary",
+          "s_bp": 8000
+        },
+        {
+          "date": "2027-01-24",
+          "mode": "flex_neutral"
+        }
+      ],
+      "t_bp": 6000,
+      "valid_sets": {
+        "back": 12,
+        "chest": 12,
+        "legs": 13,
+        "shoulders": 6,
+        "biceps": 4,
+        "triceps": 5,
+        "abs": 6
+      },
+      "cardio_credited": false,
+      "nutrition_threshold_exceeded": false
+    }
+  },
+  "correction_after_commit": {
+    "contract_version": 1,
+    "event_id": "00000000-0000-4000-8000-000000000005",
+    "week_start": "2027-01-04",
+    "timezone": "Asia/Almaty",
+    "revision": 2,
+    "policy": "synthetic-82-v1",
+    "status": "pending",
+    "origin_check": "clear",
+    "reason": "revision_review"
+  }
+}
