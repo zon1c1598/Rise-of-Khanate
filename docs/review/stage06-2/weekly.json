@@ -1,0 +1,646 @@
+{
+	"horizons": [
+		4,
+		12,
+		26,
+		52,
+		104,
+		156
+	],
+	"point_A": {
+		"K_at_R_0_60": 73,
+		"held_fortresses": [
+			"kz_pvl_pavlodar",
+			"kz_pvl_atameken",
+			"kz_pvl_aksu",
+			"kz_pvl_aktogay",
+			"kz_pvl_sharbakty",
+			"kz_pvl_akku"
+		],
+		"territories": 40
+	},
+	"profiles": {
+		"all_positive": {
+			"checkpoints": {
+				"104": {
+					"K": 160,
+					"R": 1.0,
+					"fortresses": 11,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 160,
+					"total_losses": 0
+				},
+				"12": {
+					"K": 160,
+					"R": 1.0,
+					"fortresses": 11,
+					"resources": {
+						"gold": 1200,
+						"logistics": 193,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 160,
+					"total_losses": 0
+				},
+				"156": {
+					"K": 160,
+					"R": 1.0,
+					"fortresses": 11,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 160,
+					"total_losses": 0
+				},
+				"26": {
+					"K": 160,
+					"R": 1.0,
+					"fortresses": 11,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 160,
+					"total_losses": 0
+				},
+				"4": {
+					"K": 160,
+					"R": 1.0,
+					"fortresses": 9,
+					"resources": {
+						"gold": 631,
+						"logistics": 36,
+						"power": 430,
+						"provisions": 760
+					},
+					"territories": 85,
+					"total_losses": 0
+				},
+				"52": {
+					"K": 160,
+					"R": 1.0,
+					"fortresses": 11,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 160,
+					"total_losses": 0
+				}
+			},
+			"first_full": 8
+		},
+		"below_full": {
+			"checkpoints": {
+				"104": {
+					"K": 93,
+					"R": 0.68,
+					"fortresses": 9,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 93,
+					"total_losses": 0
+				},
+				"12": {
+					"K": 93,
+					"R": 0.68,
+					"fortresses": 9,
+					"resources": {
+						"gold": 1200,
+						"logistics": 112,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 93,
+					"total_losses": 0
+				},
+				"156": {
+					"K": 93,
+					"R": 0.68,
+					"fortresses": 9,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 93,
+					"total_losses": 0
+				},
+				"26": {
+					"K": 93,
+					"R": 0.68,
+					"fortresses": 9,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 93,
+					"total_losses": 0
+				},
+				"4": {
+					"K": 93,
+					"R": 0.68,
+					"fortresses": 6,
+					"resources": {
+						"gold": 436,
+						"logistics": 19,
+						"power": 619,
+						"provisions": 704
+					},
+					"territories": 49,
+					"total_losses": 0
+				},
+				"52": {
+					"K": 93,
+					"R": 0.68,
+					"fortresses": 9,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 93,
+					"total_losses": 0
+				}
+			},
+			"first_full": 0
+		},
+		"regular_negative": {
+			"checkpoints": {
+				"104": {
+					"K": 99,
+					"R": 0.700892857142857,
+					"fortresses": 9,
+					"resources": {
+						"gold": 1178,
+						"logistics": 280,
+						"power": 813,
+						"provisions": 900
+					},
+					"territories": 93,
+					"total_losses": 150
+				},
+				"12": {
+					"K": 99,
+					"R": 0.700892857142857,
+					"fortresses": 9,
+					"resources": {
+						"gold": 1178,
+						"logistics": 102,
+						"power": 813,
+						"provisions": 900
+					},
+					"territories": 94,
+					"total_losses": 12
+				},
+				"156": {
+					"K": 99,
+					"R": 0.700892857142857,
+					"fortresses": 9,
+					"resources": {
+						"gold": 1178,
+						"logistics": 280,
+						"power": 813,
+						"provisions": 900
+					},
+					"territories": 93,
+					"total_losses": 228
+				},
+				"26": {
+					"K": 99,
+					"R": 0.700892857142857,
+					"fortresses": 9,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"territories": 99,
+					"total_losses": 30
+				},
+				"4": {
+					"K": 99,
+					"R": 0.700892857142857,
+					"fortresses": 6,
+					"resources": {
+						"gold": 451,
+						"logistics": 30,
+						"power": 813,
+						"provisions": 731
+					},
+					"territories": 39,
+					"total_losses": 2
+				},
+				"52": {
+					"K": 99,
+					"R": 0.700892857142857,
+					"fortresses": 9,
+					"resources": {
+						"gold": 1178,
+						"logistics": 280,
+						"power": 813,
+						"provisions": 900
+					},
+					"territories": 93,
+					"total_losses": 72
+				}
+			},
+			"first_full": 0
+		}
+	},
+	"report_examples": {
+		"active_with_capture_and_convoy": {
+			"K": 160,
+			"R": 1.0,
+			"acquired_cells": [
+				"kz_pvl_h+00_+00_atameken"
+			],
+			"acquired_count": 1,
+			"assessment": {
+				"D": 0.0,
+				"N": 1.0,
+				"Q": 1.0,
+				"T": 1.0,
+				"bad": false,
+				"cardio": false,
+				"evaluated_days": 7,
+				"last_flex_day": -1,
+				"next_flex_day": 20822,
+				"nutrition_days": [
+					{
+						"calories": 2100,
+						"date": "2027-01-04",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-05",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-06",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-07",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-08",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-09",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-10",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					}
+				],
+				"validated_sets": {
+					"abs": 6,
+					"back": 12,
+					"biceps": 4,
+					"chest": 12,
+					"legs": 13,
+					"shoulders": 6,
+					"triceps": 5
+				},
+				"volume": 1.0,
+				"weekly_calories": 14700
+			},
+			"available_for_capture": 19,
+			"earned": {
+				"gold": 179,
+				"logistics": 29,
+				"power": 690,
+				"provisions": 324
+			},
+			"end": {
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken"
+				],
+				"resources": {
+					"gold": 547,
+					"logistics": 73,
+					"power": 826,
+					"provisions": 537
+				},
+				"territories": 6
+			},
+			"ends_on": "2027-01-10",
+			"ledger_start": 1,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost_cells": [],
+			"lost_count": 0,
+			"lost_fortresses": [],
+			"net_territories": 1,
+			"next_flex_on": "2027-01-04",
+			"overflow": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 3,
+				"provisions": 0
+			},
+			"quota_granted": 20,
+			"quota_remaining": 19,
+			"returned_fortresses": [],
+			"spent": {
+				"gold": 32,
+				"logistics": 0,
+				"power": 24,
+				"provisions": 47
+			},
+			"start": {
+				"fortresses": [
+					"kz_pvl_pavlodar"
+				],
+				"resources": {
+					"gold": 400,
+					"logistics": 44,
+					"power": 160,
+					"provisions": 260
+				},
+				"territories": 5
+			},
+			"starts_on": "2027-01-04",
+			"status": "active",
+			"week": 1
+		},
+		"active_with_losses": {
+			"K": 5,
+			"R": 0.0,
+			"acquired_cells": [],
+			"acquired_count": 0,
+			"assessment": {
+				"D": 8.0,
+				"N": -1.0,
+				"Q": -1.0,
+				"T": -1.0,
+				"bad": true,
+				"cardio": false,
+				"evaluated_days": 7,
+				"last_flex_day": -1,
+				"next_flex_day": 20822,
+				"nutrition_days": [
+					{
+						"calories": 2100,
+						"date": "2027-01-11",
+						"flex": false,
+						"protein_g": 120,
+						"score": -1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-12",
+						"flex": false,
+						"protein_g": 120,
+						"score": -1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-13",
+						"flex": false,
+						"protein_g": 120,
+						"score": -1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-14",
+						"flex": false,
+						"protein_g": 120,
+						"score": -1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-15",
+						"flex": false,
+						"protein_g": 120,
+						"score": -1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-16",
+						"flex": false,
+						"protein_g": 120,
+						"score": -1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-01-17",
+						"flex": false,
+						"protein_g": 120,
+						"score": -1.0
+					}
+				],
+				"validated_sets": {
+					"abs": 6,
+					"back": 12,
+					"biceps": 4,
+					"chest": 12,
+					"legs": 13,
+					"shoulders": 6,
+					"triceps": 5
+				},
+				"volume": 1.0,
+				"weekly_calories": 14700
+			},
+			"available_for_capture": 0,
+			"earned": {
+				"gold": 8,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 30
+			},
+			"end": {
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu"
+				],
+				"resources": {
+					"gold": 212,
+					"logistics": 57,
+					"power": 218,
+					"provisions": 244
+				},
+				"territories": 10
+			},
+			"ends_on": "2027-01-17",
+			"ledger_start": 21,
+			"losses_by_cause": {
+				"damage": 10,
+				"excess": 5
+			},
+			"lost_cells": [
+				"kz_pvl_h-01_-03",
+				"kz_pvl_h+03_+00",
+				"kz_pvl_h-02_+01",
+				"kz_pvl_h+00_+02",
+				"kz_pvl_h+03_-01",
+				"kz_pvl_h+01_-03",
+				"kz_pvl_h+02_-02",
+				"kz_pvl_h-02_-01",
+				"kz_pvl_h-01_+01",
+				"kz_pvl_h+02_+01",
+				"kz_pvl_h+01_+01",
+				"kz_pvl_h-02_+00",
+				"kz_pvl_h+00_-02",
+				"kz_pvl_h-01_-02",
+				"kz_pvl_h+02_-01"
+			],
+			"lost_count": 15,
+			"lost_fortresses": [
+				"kz_pvl_sharbakty"
+			],
+			"net_territories": -15,
+			"next_flex_on": "2027-01-04",
+			"overflow": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"quota_granted": 0,
+			"quota_remaining": 0,
+			"returned_fortresses": [],
+			"spent": {
+				"gold": 205,
+				"logistics": 0,
+				"power": 219,
+				"provisions": 215
+			},
+			"start": {
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_sharbakty"
+				],
+				"resources": {
+					"gold": 409,
+					"logistics": 57,
+					"power": 437,
+					"provisions": 429
+				},
+				"territories": 25
+			},
+			"starts_on": "2027-01-11",
+			"status": "active",
+			"week": 2
+		},
+		"frozen": {
+			"K": 160,
+			"R": 0.946428571428571,
+			"acquired_cells": [],
+			"acquired_count": 0,
+			"assessment": {},
+			"available_for_capture": 0,
+			"earned": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"end": {
+				"fortresses": [
+					"kz_pvl_pavlodar"
+				],
+				"resources": {
+					"gold": 688,
+					"logistics": 82,
+					"power": 807,
+					"provisions": 741
+				},
+				"territories": 5
+			},
+			"ends_on": "2027-01-31",
+			"ledger_start": 23,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost_cells": [],
+			"lost_count": 0,
+			"lost_fortresses": [],
+			"net_territories": 0,
+			"next_flex_on": "2027-01-24",
+			"overflow": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"quota_granted": 0,
+			"quota_remaining": 0,
+			"returned_fortresses": [],
+			"spent": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"start": {
+				"fortresses": [
+					"kz_pvl_pavlodar"
+				],
+				"resources": {
+					"gold": 688,
+					"logistics": 82,
+					"power": 807,
+					"provisions": 741
+				},
+				"territories": 5
+			},
+			"starts_on": "2027-01-25",
+			"status": "frozen",
+			"week": 4
+		}
+	}
+}
