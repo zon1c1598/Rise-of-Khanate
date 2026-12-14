@@ -112,6 +112,7 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
   const bearer = token=>({Authorization:"Bearer "+token});
   const expect = (result,status) => { assert.equal(result.status,status,JSON.stringify(result.data)); return result.data; };
   let phone, publisher, writer, refresh, genesis, genesisPoint, firstPoint, firstOperation, firstReceipt, queueItem, laterItem;
+  const committedActions = [];
 
   async function pair() {
     const challenge = expect(await call("POST","/v1/pairing",{device_label:"Synthetic PC"}),201);
@@ -205,6 +206,7 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
     assert.deepEqual(results.map(result=>result.status).sort((a,b)=>a-b),[200,409],JSON.stringify(results));
     const index=results.findIndex(result=>result.status===200);
     firstReceipt=expect(results[index],200).receipt;
+    committedActions.push(firstOperation);
     const retry=expect(await call("POST","/v1/game/commits",input,{...writer,...requestId(firstReceipt.request_id)}),200);
     assert.deepEqual(retry.receipt,firstReceipt);
     assert.deepEqual(expect(await call("GET","/v1/game/commits/by-request/"+firstReceipt.request_id,undefined,writer),200),retry);
@@ -223,28 +225,57 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
     assert.equal((await db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,1);
   });
 
+  await t.test("capture, building and convoy extend the same settled week, without reopening it",async()=>{
+    const variants = [
+      {kind:"capture",quantity:1,use_logistics:true},
+      {kind:"construction",city_id:"pavlodar",building:"farm",target_level:1},
+      {kind:"convoy"}
+    ];
+    for (const intent of variants) {
+      const action = {id:randomUUID(),kind:intent.kind,week:1,
+        ...(intent.kind==="construction" ? {city:intent.city_id,building:intent.building,target_level:intent.target_level} :
+          intent.kind==="capture" ? {quantity:1,use_logistics:true} : {})};
+      const fixture = checkpoint([...committedActions,action]);
+      const point = {id:await stage(fixture),...fixture};
+      const input = commitInput(firstReceipt.commit_id,WEEK,action,point);
+      delete input.revision;
+      input.intent = intent;
+      const wrong = {...input,intent:{kind:"week_close"}};
+      expect(await call("POST","/v1/game/commits",wrong,{...writer,...requestId()}),422);
+      firstReceipt=expect(await call("POST","/v1/game/commits",input,{...writer,...requestId()}),200).receipt;
+      committedActions.push(action);
+    }
+    assert.equal((await db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,1);
+    assert.equal(expect(await call("GET","/v1/game/head",undefined,writer),200).next_week,NEXT);
+  });
+
   await t.test("late source edits, pending weeks, and recovery of a commit interrupted before witness",async()=>{
     const correction=scored(WEEK,2);
     expect(await call("POST","/v1/source/weeks",correction,{...publisher,...requestId()}),200);
     assert.equal((await db.prepare("SELECT revision FROM settled_weeks").first()).revision,1);
     const waiting={id:randomUUID(),kind:"week_close",status:"active",monday:LATER,week:3,synthetic:true};
     // Keep the v6 structural week index at 3 so the ordered week guard, not JSON validation, rejects the skip.
-    const later=checkpoint([firstOperation,{...firstOperation,id:randomUUID(),week:2,monday:NEXT},waiting]);
+    const later=checkpoint([...committedActions,{...firstOperation,id:randomUUID(),week:2,monday:NEXT},waiting]);
     const skip=commitInput(firstReceipt.commit_id,LATER,waiting,{id:await stage(later),...later});
     expect(await call("POST","/v1/game/commits",skip,{...writer,...requestId()}),409);
     const frozen={...scored(NEXT,2),status:"frozen",reason:"explicit_freeze"};
     delete frozen.rating;
     expect(await call("POST","/v1/source/weeks",frozen,{...publisher,...requestId()}),200);
     const op={id:randomUUID(),kind:"week_close",status:"frozen",monday:NEXT,week:2,synthetic:true};
-    const fixture=checkpoint([firstOperation,op]);
+    const fixture=checkpoint([...committedActions,op]);
     const point={id:await stage(fixture),...fixture};
     const campaign=await db.prepare("SELECT writer_id,writer_epoch FROM campaigns").first();
     const pending=commitInput(firstReceipt.commit_id,NEXT,op,point,campaign.writer_epoch,2);
-    const commitId=randomUUID(), request=randomUUID();
-    await db.prepare("INSERT INTO game_commits VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(
-      ACCOUNT,commitId,firstReceipt.commit_id,campaign.writer_epoch,campaign.writer_id,request,"0".repeat(64),
-      pending.operation_id,pending.kind,pending.week_start,pending.revision,pending.checkpoint_id,Date.now()).run();
+    const request=randomUUID();
+    const bucket=await mf.getR2Bucket("WITNESS");
+    const broken="checkpoints/"+ACCOUNT+"/"+point.id+"/0";
+    await bucket.put(broken,"injected failure after D1 commit");
+    const provisional=expect(await call("POST","/v1/game/commits",pending,{...writer,...requestId(request)}),202);
+    const commitId=provisional.commit_id;
     assert.equal(expect(await call("GET","/v1/game/head",undefined,writer),200).status,"pending_witness");
+    assert.equal((await db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,2);
+    assert.deepEqual(expect(await call("POST","/v1/game/commits",pending,{...writer,...requestId(request)}),202),provisional);
+    await bucket.delete(broken);
     assert.equal(expect(await call("GET","/v1/game/commits/by-request/"+request,undefined,writer),200).receipt.commit_id,commitId);
     assert.equal(expect(await call("GET","/v1/game/head",undefined,writer),200).next_week,LATER);
     // Restore only D1's pointer, simulating a stale server snapshot. Independent R2 stays ahead.
