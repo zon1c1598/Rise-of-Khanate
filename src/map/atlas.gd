@@ -354,6 +354,9 @@ func _on_menu_action(action: StringName) -> void:
 	if _input_locked or _quitting or _save_menu_thread != null or (session != null and session.save_in_progress()):
 		return
 	match action:
+		&"weekly_reports":
+			if mode == Mode.LIVE and session.state.is_empty():
+				get_tree().change_scene_to_file("res://scenes/weekly_chronicle.tscn")
 		&"close":
 			if _confirming_new:
 				_open_menu()
