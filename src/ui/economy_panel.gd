@@ -192,7 +192,7 @@ func _build_sandbox(body: VBoxContainer) -> void:
 	body.add_child(grants)
 
 
-func show_data(state: Dictionary, engine: EconomyEngine, locked: bool, use_logistics: bool, effects := {}) -> void:
+func show_data(state: Dictionary, engine: EconomyEngine, locked: bool, use_logistics: bool, effects := {}, weekly := {}) -> void:
 	if not visible or not state.has("economy"):
 		return
 	var economic: Dictionary = state["economy"]
@@ -227,6 +227,11 @@ func show_data(state: Dictionary, engine: EconomyEngine, locked: bool, use_logis
 	forecast.text = "Запасов хватит на %d из %d оставшихся клеток.\nСледующая: %s." % [
 		reachable, remaining, EconomyRules.describe(engine.quote(state, 1, use_logistics, effects), false),
 	] if remaining > 0 else "Павлодарская область полностью освоена."
+	if not weekly.is_empty():
+		forecast.text = "Недельное разрешение · осталось %d, предел K %d.\nФактическая смета доступна на карте." % [
+			weekly["limits"]["remaining"], weekly["limits"]["hold"]]
+		if weekly["reports"].is_empty() or weekly["reports"].back()["status"] != "active":
+			locked = true
 	discount.set_pressed_no_signal(use_logistics)
 	discount.disabled = locked
 	var texts: Array[String] = []

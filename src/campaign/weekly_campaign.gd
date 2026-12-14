@@ -1,6 +1,6 @@
 class_name WeeklyCampaign
 extends RefCounted
-## Opt-in synthetic weekly rules. Operates on isolated candidates, outside CampaignSession persistence.
+## Opt-in synthetic weekly rules. Returns isolated candidates for durable or in-memory sessions.
 
 const VERSION := 1
 const RESERVED_ID := "__weekly_"
