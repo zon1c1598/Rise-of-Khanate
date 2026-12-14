@@ -1,0 +1,22 @@
+{
+  "name": "rise-of-khanate-synthetic-sync",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev --local",
+    "db:local": "wrangler d1 migrations apply SYNC_DB --local"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "wrangler": "4.54.0",
+    "miniflare": "4.20251210.0",
+    "esbuild": "0.27.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

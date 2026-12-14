@@ -1,0 +1,27 @@
+name: Weekly sync synthetic backend
+on:
+  push:
+    branches: [codex/stage-08-3-cloud-backend]
+  pull_request:
+    branches: [codex/stage-08-2-sync-contract]
+    paths: ['cloud/sync/**', '.github/workflows/weekly-sync-synthetic.yml']
+  workflow_dispatch:
+env:
+  WRANGLER_SEND_METRICS: 'false'
+permissions:
+  contents: read
+jobs:
+  local-emulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: cloud/sync
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npx --no-install wrangler deploy --dry-run --outdir .worker-build

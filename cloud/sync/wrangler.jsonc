@@ -1,0 +1,27 @@
+{
+  "name": "rok-synthetic-sync",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2025-12-10",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "vars": {
+    "SYNC_PROFILE": "synthetic",
+    "PUBLIC_ORIGIN": "http://localhost:8787"
+  },
+  "d1_databases": [
+    {
+      "binding": "SYNC_DB",
+      "database_name": "rok-synthetic-local",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "WITNESS",
+      "bucket_name": "rok-synthetic-local-witness"
+    }
+  ]
+}
