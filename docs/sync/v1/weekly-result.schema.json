@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rise-of-khanate:weekly-result:v1",
+  "title": "Confirmed weekly game result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "event_id", "week_start", "timezone", "revision", "policy", "status", "origin_check"],
+  "properties": {
+    "contract_version": {"const": 1},
+    "event_id": {"type": "string", "format": "uuid"},
+    "week_start": {"type": "string", "format": "date"},
+    "timezone": {"const": "Asia/Almaty"},
+    "revision": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "policy": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
+    "status": {"enum": ["rated", "frozen", "pending"]},
+    "origin_check": {"enum": ["clear", "review"]},
+    "reason": {"enum": ["coverage", "source_conflict", "classifier_pending", "explicit_freeze", "revision_review"]},
+    "rating": {"$ref": "#/$defs/rating"}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "rated"}}}, "then": {
+      "required": ["rating"],
+      "properties": {"origin_check": {"const": "clear"}},
+      "not": {"required": ["reason"]}
+    }},
+    {"if": {"properties": {"status": {"const": "frozen"}}}, "then": {
+      "required": ["reason"],
+      "properties": {"reason": {"const": "explicit_freeze"}, "origin_check": {"const": "clear"}},
+      "not": {"required": ["rating"]}
+    }},
+    {"if": {"properties": {"status": {"const": "pending"}}}, "then": {
+      "required": ["reason"],
+      "properties": {"reason": {"enum": ["coverage", "source_conflict", "classifier_pending", "revision_review"]}},
+      "not": {"required": ["rating"]}
+    }}
+  ],
+  "$defs": {
+    "score": {"type": "integer", "minimum": -10000, "maximum": 10000},
+    "rating": {
+      "type": "object", "additionalProperties": false,
+      "required": ["days", "t_bp", "valid_sets", "cardio_credited", "nutrition_threshold_exceeded"],
+      "properties": {
+        "days": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/day"}},
+        "t_bp": {"$ref": "#/$defs/score"},
+        "cardio_credited": {"type": "boolean"},
+        "nutrition_threshold_exceeded": {"type": "boolean"},
+        "valid_sets": {
+          "type": "object", "additionalProperties": false,
+          "required": ["back", "chest", "legs", "shoulders", "biceps", "triceps", "abs"],
+          "properties": {
+            "back": {"type": "integer", "minimum": 0, "maximum": 12},
+            "chest": {"type": "integer", "minimum": 0, "maximum": 12},
+            "legs": {"type": "integer", "minimum": 0, "maximum": 13},
+            "shoulders": {"type": "integer", "minimum": 0, "maximum": 6},
+            "biceps": {"type": "integer", "minimum": 0, "maximum": 4},
+            "triceps": {"type": "integer", "minimum": 0, "maximum": 5},
+            "abs": {"type": "integer", "minimum": 0, "maximum": 6}
+          }
+        }
+      }
+    },
+    "day": {
+      "type": "object", "additionalProperties": false,
+      "required": ["date", "mode"],
+      "properties": {
+        "date": {"type": "string", "format": "date"},
+        "mode": {"enum": ["ordinary", "flex_neutral", "flex_rated"]},
+        "s_bp": {"$ref": "#/$defs/score"}
+      },
+      "allOf": [
+        {"if": {"properties": {"mode": {"const": "flex_neutral"}}}, "then": {"not": {"required": ["s_bp"]}}},
+        {"if": {"properties": {"mode": {"const": "ordinary"}}}, "then": {"required": ["s_bp"]}},
+        {"if": {"properties": {"mode": {"const": "flex_rated"}}}, "then": {
+          "required": ["s_bp"], "properties": {"s_bp": {"maximum": -1}}
+        }}
+      ]
+    }
+  }
+}
