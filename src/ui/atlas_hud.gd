@@ -69,6 +69,7 @@ var resume_button: Button
 var new_button: Button
 var recover_button: Button
 var menu_close_button: Button
+var weekly_reports_button: Button
 var notice_image: TextureRect
 var city_picker: OptionButton
 var coordinates: Label
@@ -840,6 +841,7 @@ func _build_campaign_menu() -> void:
 	new_button = _menu_action_button(box, "Новая кампания", &"new")
 	recover_button = _menu_action_button(box, "Восстановить резервную копию", &"recover")
 	saves_button = _menu_action_button(box, "Сохранения", &"saves")
+	weekly_reports_button = _menu_action_button(box, "Летопись ханства · демо", &"weekly_reports")
 	box.add_child(HSeparator.new())
 	if not campaign is CampaignPreview:
 		_menu_action_button(box, "Снимки владений  ·  проверка графики", &"snapshots")
@@ -885,6 +887,7 @@ func show_campaign_menu(can_resume: bool, can_recover: bool, active: bool, messa
 	resume_button.visible = in_live and (can_resume or managed) and not confirming
 	resume_button.disabled = not can_resume
 	saves_button.visible = in_live and managed and not confirming
+	weekly_reports_button.visible = in_live and not active and not confirming
 	quit_button.visible = in_live and managed and not confirming
 	new_button.visible = in_live
 	new_button.text = "Подтвердить новую кампанию" if confirming else "Новая кампания"
