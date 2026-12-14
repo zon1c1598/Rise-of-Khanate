@@ -1,0 +1,5345 @@
+{
+	"checks": 130,
+	"construction": {
+		"barracks": [
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 1,
+				"gold": 260,
+				"provisions": 15
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 2,
+				"gold": 320,
+				"provisions": 25
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 3,
+				"gold": 420,
+				"provisions": 38
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 4,
+				"gold": 550,
+				"provisions": 52
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 5,
+				"gold": 720,
+				"provisions": 70
+			}
+		],
+		"farm": [
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 16,
+				"gold": 130,
+				"provisions": 15
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 28,
+				"gold": 185,
+				"provisions": 25
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 43,
+				"gold": 260,
+				"provisions": 38
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 62,
+				"gold": 365,
+				"provisions": 52
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 85,
+				"gold": 505,
+				"provisions": 70
+			}
+		],
+		"market": [
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 12,
+				"gold": 180,
+				"provisions": 15
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 20,
+				"gold": 240,
+				"provisions": 25
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 30,
+				"gold": 320,
+				"provisions": 38
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 42,
+				"gold": 420,
+				"provisions": 52
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 56,
+				"gold": 560,
+				"provisions": 70
+			}
+		],
+		"palace": [
+			{
+				"caps_after_build": {
+					"gold": 1270,
+					"logistics": 320,
+					"power": 890,
+					"provisions": 980
+				},
+				"effect": 1,
+				"gold": 340,
+				"provisions": 15
+			},
+			{
+				"caps_after_build": {
+					"gold": 1340,
+					"logistics": 370,
+					"power": 930,
+					"provisions": 1060
+				},
+				"effect": 2,
+				"gold": 460,
+				"provisions": 25
+			},
+			{
+				"caps_after_build": {
+					"gold": 1420,
+					"logistics": 420,
+					"power": 980,
+					"provisions": 1150
+				},
+				"effect": 3,
+				"gold": 590,
+				"provisions": 38
+			},
+			{
+				"caps_after_build": {
+					"gold": 1500,
+					"logistics": 480,
+					"power": 1040,
+					"provisions": 1260
+				},
+				"effect": 4,
+				"gold": 760,
+				"provisions": 52
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 5,
+				"gold": 960,
+				"provisions": 70
+			}
+		],
+		"stable": [
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 4,
+				"gold": 170,
+				"provisions": 15
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 7,
+				"gold": 230,
+				"provisions": 25
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 11,
+				"gold": 315,
+				"provisions": 38
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 16,
+				"gold": 420,
+				"provisions": 52
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 22,
+				"gold": 560,
+				"provisions": 70
+			}
+		],
+		"walls": [
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 15,
+				"gold": 250,
+				"provisions": 15
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 25,
+				"gold": 320,
+				"provisions": 25
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 35,
+				"gold": 420,
+				"provisions": 38
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 45,
+				"gold": 550,
+				"provisions": 52
+			},
+			{
+				"caps_after_build": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"effect": 55,
+				"gold": 720,
+				"provisions": 70
+			}
+		]
+	},
+	"failed": 0,
+	"prices": [
+		{
+			"d_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"indexed_lot": {
+				"base": 128,
+				"gold": 14,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 128,
+				"provisions": 39,
+				"standing_discount": 0
+			},
+			"indexed_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"lot": 5,
+			"owned": 5
+		},
+		{
+			"d_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"indexed_lot": {
+				"base": 131,
+				"gold": 15,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 131,
+				"provisions": 40,
+				"standing_discount": 0
+			},
+			"indexed_one": {
+				"base": 25,
+				"gold": 3,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 25,
+				"provisions": 8,
+				"standing_discount": 0
+			},
+			"lot": 5,
+			"owned": 6
+		},
+		{
+			"d_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"indexed_lot": {
+				"base": 173,
+				"gold": 15,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 173,
+				"provisions": 52,
+				"standing_discount": 0
+			},
+			"indexed_one": {
+				"base": 33,
+				"gold": 3,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 33,
+				"provisions": 10,
+				"standing_discount": 0
+			},
+			"lot": 5,
+			"owned": 20
+		},
+		{
+			"d_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"indexed_lot": {
+				"base": 245,
+				"gold": 23,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 245,
+				"provisions": 73,
+				"standing_discount": 0
+			},
+			"indexed_one": {
+				"base": 48,
+				"gold": 4,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 48,
+				"provisions": 14,
+				"standing_discount": 0
+			},
+			"lot": 5,
+			"owned": 44
+		},
+		{
+			"d_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"indexed_lot": {
+				"base": 248,
+				"gold": 24,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 248,
+				"provisions": 74,
+				"standing_discount": 0
+			},
+			"indexed_one": {
+				"base": 48,
+				"gold": 4,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 48,
+				"provisions": 14,
+				"standing_discount": 0
+			},
+			"lot": 5,
+			"owned": 45
+		},
+		{
+			"d_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"indexed_lot": {
+				"base": 251,
+				"gold": 25,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 251,
+				"provisions": 75,
+				"standing_discount": 0
+			},
+			"indexed_one": {
+				"base": 49,
+				"gold": 5,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 49,
+				"provisions": 15,
+				"standing_discount": 0
+			},
+			"lot": 5,
+			"owned": 46
+		},
+		{
+			"d_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"indexed_lot": {
+				"base": 353,
+				"gold": 30,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 353,
+				"provisions": 105,
+				"standing_discount": 0
+			},
+			"indexed_one": {
+				"base": 69,
+				"gold": 6,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 69,
+				"provisions": 21,
+				"standing_discount": 0
+			},
+			"lot": 5,
+			"owned": 80
+		},
+		{
+			"d_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"indexed_lot": {
+				"base": 473,
+				"gold": 40,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 473,
+				"provisions": 140,
+				"standing_discount": 0
+			},
+			"indexed_one": {
+				"base": 93,
+				"gold": 8,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 93,
+				"provisions": 28,
+				"standing_discount": 0
+			},
+			"lot": 5,
+			"owned": 120
+		},
+		{
+			"d_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"indexed_lot": {
+				"base": 578,
+				"gold": 50,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 578,
+				"provisions": 170,
+				"standing_discount": 0
+			},
+			"indexed_one": {
+				"base": 114,
+				"gold": 10,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 114,
+				"provisions": 34,
+				"standing_discount": 0
+			},
+			"lot": 5,
+			"owned": 155
+		},
+		{
+			"d_one": {
+				"base": 24,
+				"gold": 2,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 24,
+				"provisions": 7,
+				"standing_discount": 0
+			},
+			"indexed_lot": {
+				"base": 117,
+				"gold": 10,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 117,
+				"provisions": 34,
+				"standing_discount": 0
+			},
+			"indexed_one": {
+				"base": 117,
+				"gold": 10,
+				"limit": 6,
+				"logistics": 0,
+				"logistics_discount": 0,
+				"power": 117,
+				"provisions": 34,
+				"standing_discount": 0
+			},
+			"lot": 1,
+			"owned": 159
+		}
+	],
+	"simulations": {
+		"decline": {
+			"D": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 11,
+						"holdings": 144,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1192,
+							"logistics": 190,
+							"power": 10,
+							"provisions": 872
+						}
+					},
+					"156": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 724,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 8,
+						"holdings": 71,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 762,
+							"logistics": 69,
+							"power": 3,
+							"provisions": 584
+						}
+					},
+					"52": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 17,
+				"high_after12": 160,
+				"last_12": [
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 0,
+				"low_after12": 144,
+				"reacquired": 0
+			},
+			"v1-fixed": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 1,
+						"holdings": 5,
+						"limit": 5,
+						"lost": 64,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 4,
+						"holdings": 29,
+						"limit": 29,
+						"lost": 40,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 229,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"156": {
+						"fortresses": 1,
+						"holdings": 5,
+						"limit": 5,
+						"lost": 64,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 1,
+						"holdings": 5,
+						"limit": 5,
+						"lost": 64,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 6,
+						"holdings": 37,
+						"limit": 37,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 780,
+							"logistics": 93,
+							"power": 688,
+							"provisions": 768
+						}
+					},
+					"52": {
+						"fortresses": 1,
+						"holdings": 5,
+						"limit": 5,
+						"lost": 64,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 0,
+				"high_after12": 29,
+				"last_12": [
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 64,
+				"low_after12": 5,
+				"reacquired": 0
+			},
+			"v1-indexed": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 1,
+						"holdings": 5,
+						"limit": 5,
+						"lost": 64,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 4,
+						"holdings": 29,
+						"limit": 29,
+						"lost": 40,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 229,
+							"power": 312,
+							"provisions": 900
+						}
+					},
+					"156": {
+						"fortresses": 1,
+						"holdings": 5,
+						"limit": 5,
+						"lost": 64,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 1,
+						"holdings": 5,
+						"limit": 5,
+						"lost": 64,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 6,
+						"holdings": 37,
+						"limit": 37,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 738,
+							"logistics": 93,
+							"power": 403,
+							"provisions": 665
+						}
+					},
+					"52": {
+						"fortresses": 1,
+						"holdings": 5,
+						"limit": 5,
+						"lost": 64,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 0,
+				"high_after12": 29,
+				"last_12": [
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 0,
+						"limit": 5,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 5,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 64,
+				"low_after12": 5,
+				"reacquired": 0
+			}
+		},
+		"equilibrium": {
+			"D": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 11,
+						"holdings": 156,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1174,
+							"logistics": 267,
+							"power": 2,
+							"provisions": 809
+						}
+					},
+					"156": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 7,
+						"holdings": 60,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 762,
+							"logistics": 145,
+							"power": 4,
+							"provisions": 689
+						}
+					},
+					"52": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 13,
+				"high_after12": 160,
+				"last_12": [
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 0,
+				"low_after12": 156,
+				"reacquired": 0
+			},
+			"v1-fixed": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 192,
+						"reacquired": 192,
+						"resources": {
+							"gold": 1192,
+							"logistics": 276,
+							"power": 766,
+							"provisions": 872
+						}
+					},
+					"12": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 8,
+						"reacquired": 8,
+						"resources": {
+							"gold": 1192,
+							"logistics": 276,
+							"power": 766,
+							"provisions": 872
+						}
+					},
+					"156": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 296,
+						"reacquired": 296,
+						"resources": {
+							"gold": 1192,
+							"logistics": 276,
+							"power": 766,
+							"provisions": 872
+						}
+					},
+					"26": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 36,
+						"reacquired": 36,
+						"resources": {
+							"gold": 1192,
+							"logistics": 276,
+							"power": 766,
+							"provisions": 872
+						}
+					},
+					"4": {
+						"fortresses": 4,
+						"holdings": 25,
+						"limit": 25,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 832,
+							"logistics": 170,
+							"power": 729,
+							"provisions": 850
+						}
+					},
+					"52": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 88,
+						"reacquired": 88,
+						"resources": {
+							"gold": 1192,
+							"logistics": 276,
+							"power": 766,
+							"provisions": 872
+						}
+					}
+				},
+				"first_full": 0,
+				"high_after12": 45,
+				"last_12": [
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 8,
+							"logistics": 4,
+							"power": 84,
+							"provisions": 28
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 146
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 8,
+							"logistics": 4,
+							"power": 84,
+							"provisions": 28
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 148
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 8,
+							"logistics": 4,
+							"power": 84,
+							"provisions": 28
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 150
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 8,
+							"logistics": 4,
+							"power": 84,
+							"provisions": 28
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 152
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 8,
+							"logistics": 4,
+							"power": 84,
+							"provisions": 28
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 154
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 8,
+							"logistics": 4,
+							"power": 84,
+							"provisions": 28
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 156
+					}
+				],
+				"lost": 296,
+				"low_after12": 41,
+				"reacquired": 296
+			},
+			"v1-indexed": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 192,
+						"reacquired": 192,
+						"resources": {
+							"gold": 1184,
+							"logistics": 276,
+							"power": 674,
+							"provisions": 844
+						}
+					},
+					"12": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 8,
+						"reacquired": 8,
+						"resources": {
+							"gold": 1184,
+							"logistics": 276,
+							"power": 674,
+							"provisions": 844
+						}
+					},
+					"156": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 296,
+						"reacquired": 296,
+						"resources": {
+							"gold": 1184,
+							"logistics": 276,
+							"power": 674,
+							"provisions": 844
+						}
+					},
+					"26": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 36,
+						"reacquired": 36,
+						"resources": {
+							"gold": 1184,
+							"logistics": 276,
+							"power": 674,
+							"provisions": 844
+						}
+					},
+					"4": {
+						"fortresses": 4,
+						"holdings": 25,
+						"limit": 25,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 813,
+							"logistics": 170,
+							"power": 607,
+							"provisions": 807
+						}
+					},
+					"52": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 88,
+						"reacquired": 88,
+						"resources": {
+							"gold": 1184,
+							"logistics": 276,
+							"power": 674,
+							"provisions": 844
+						}
+					}
+				},
+				"first_full": 0,
+				"high_after12": 45,
+				"last_12": [
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 16,
+							"logistics": 4,
+							"power": 176,
+							"provisions": 56
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 146
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 16,
+							"logistics": 4,
+							"power": 176,
+							"provisions": 56
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 148
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 16,
+							"logistics": 4,
+							"power": 176,
+							"provisions": 56
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 150
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 16,
+							"logistics": 4,
+							"power": 176,
+							"provisions": 56
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 152
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 16,
+							"logistics": 4,
+							"power": 176,
+							"provisions": 56
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 154
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 16,
+							"logistics": 4,
+							"power": 176,
+							"provisions": 56
+						},
+						"granted_quota": 8,
+						"limit": 41,
+						"loss": [
+							"kz_pvl_h-02_-03",
+							"kz_pvl_h+04_+02",
+							"kz_pvl_h+00_+03",
+							"kz_pvl_h+01_-04"
+						],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 45,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 8,
+						"limit": 45,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 4,
+						"start": 41,
+						"status": "active",
+						"supplied": 4,
+						"week": 156
+					}
+				],
+				"lost": 296,
+				"low_after12": 41,
+				"reacquired": 296
+			}
+		},
+		"reversal": {
+			"D": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 180,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"156": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 10,
+						"holdings": 111,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 729,
+							"logistics": 37,
+							"power": 11,
+							"provisions": 340
+						}
+					},
+					"52": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 6,
+				"high_after12": 160,
+				"last_12": [
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 0,
+				"low_after12": 160,
+				"reacquired": 0
+			},
+			"v1-fixed": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 48,
+						"reacquired": 48,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 6,
+						"holdings": 37,
+						"limit": 37,
+						"lost": 48,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 223,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"156": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 48,
+						"reacquired": 48,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 11,
+						"holdings": 117,
+						"limit": 125,
+						"lost": 48,
+						"reacquired": 48,
+						"resources": {
+							"gold": 1180,
+							"logistics": 270,
+							"power": 646,
+							"provisions": 830
+						}
+					},
+					"4": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 764,
+							"logistics": 90,
+							"power": 640,
+							"provisions": 712
+						}
+					},
+					"52": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 48,
+						"reacquired": 48,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 33,
+				"high_after12": 160,
+				"last_12": [
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 48,
+				"low_after12": 37,
+				"reacquired": 48
+			},
+			"v1-indexed": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 48,
+						"reacquired": 48,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 6,
+						"holdings": 37,
+						"limit": 37,
+						"lost": 48,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 223,
+							"power": 383,
+							"provisions": 900
+						}
+					},
+					"156": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 48,
+						"reacquired": 48,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 10,
+						"holdings": 110,
+						"limit": 125,
+						"lost": 48,
+						"reacquired": 48,
+						"resources": {
+							"gold": 1147,
+							"logistics": 273,
+							"power": 18,
+							"provisions": 723
+						}
+					},
+					"4": {
+						"fortresses": 6,
+						"holdings": 45,
+						"limit": 45,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 706,
+							"logistics": 90,
+							"power": 429,
+							"provisions": 556
+						}
+					},
+					"52": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 48,
+						"reacquired": 48,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 35,
+				"high_after12": 160,
+				"last_12": [
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 10,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 48,
+				"low_after12": 37,
+				"reacquired": 48
+			}
+		},
+		"stalled": {
+			"D": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 9,
+						"holdings": 89,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1196,
+							"logistics": 219,
+							"power": 5,
+							"provisions": 851
+						}
+					},
+					"156": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 444,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 6,
+						"holdings": 38,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 778,
+							"logistics": 97,
+							"power": 4,
+							"provisions": 761
+						}
+					},
+					"52": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 23,
+				"high_after12": 160,
+				"last_12": [
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 0,
+				"low_after12": 89,
+				"reacquired": 0
+			},
+			"v1-fixed": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 218,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"156": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 808,
+							"logistics": 90,
+							"power": 313,
+							"provisions": 836
+						}
+					},
+					"52": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 0,
+				"high_after12": 23,
+				"last_12": [
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 0,
+				"low_after12": 23,
+				"reacquired": 0
+			},
+			"v1-indexed": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 218,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"156": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 791,
+							"logistics": 90,
+							"power": 214,
+							"provisions": 801
+						}
+					},
+					"52": {
+						"fortresses": 3,
+						"holdings": 23,
+						"limit": 23,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 0,
+				"high_after12": 23,
+				"last_12": [
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": false,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 6,
+						"limit": 23,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 23,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 0,
+				"low_after12": 23,
+				"reacquired": 0
+			}
+		},
+		"sustained": {
+			"D": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"156": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 11,
+						"holdings": 141,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1019,
+							"logistics": 147,
+							"power": 9,
+							"provisions": 676
+						}
+					},
+					"52": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 5,
+				"high_after12": 160,
+				"last_12": [
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 160,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 0,
+				"low_after12": 160,
+				"reacquired": 0
+			},
+			"v1-fixed": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1198,
+							"logistics": 279,
+							"power": 829,
+							"provisions": 893
+						}
+					},
+					"156": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 7,
+						"holdings": 61,
+						"limit": 61,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1068,
+							"logistics": 214,
+							"power": 556,
+							"provisions": 832
+						}
+					},
+					"52": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 12,
+				"high_after12": 160,
+				"last_12": [
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 0,
+				"low_after12": 160,
+				"reacquired": 0
+			},
+			"v1-indexed": {
+				"checkpoints": {
+					"104": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"12": {
+						"fortresses": 11,
+						"holdings": 133,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1137,
+							"logistics": 273,
+							"power": 41,
+							"provisions": 695
+						}
+					},
+					"156": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"26": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					},
+					"4": {
+						"fortresses": 7,
+						"holdings": 61,
+						"limit": 61,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 963,
+							"logistics": 214,
+							"power": 143,
+							"provisions": 706
+						}
+					},
+					"52": {
+						"fortresses": 11,
+						"holdings": 160,
+						"limit": 160,
+						"lost": 0,
+						"reacquired": 0,
+						"resources": {
+							"gold": 1200,
+							"logistics": 280,
+							"power": 850,
+							"provisions": 900
+						}
+					}
+				},
+				"first_full": 17,
+				"high_after12": 160,
+				"last_12": [
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-145",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 145
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-146",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 146
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-147",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 147
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-148",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 148
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-149",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 149
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-150",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 150
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-151",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 151
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-152",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 152
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-153",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 153
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-154",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 154
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-155",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 155
+					},
+					{
+						"cardio": true,
+						"earned": {
+							"gold": 0,
+							"logistics": 0,
+							"power": 0,
+							"provisions": 0
+						},
+						"granted_quota": 14,
+						"limit": 160,
+						"loss": [],
+						"period_id": "audit-week-156",
+						"purchased": 0,
+						"start": 160,
+						"status": "active",
+						"supplied": 0,
+						"week": 156
+					}
+				],
+				"lost": 0,
+				"low_after12": 133,
+				"reacquired": 0
+			}
+		}
+	},
+	"weeks": [
+		4,
+		12,
+		26,
+		52,
+		104,
+		156
+	]
+}
