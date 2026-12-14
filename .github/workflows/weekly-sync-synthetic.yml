@@ -2,6 +2,9 @@ name: Weekly sync synthetic backend
 on:
   push:
     branches: [codex/stage-08-3-cloud-backend]
+  pull_request:
+    branches: [codex/stage-08-2-sync-contract]
+    paths: ['cloud/sync/**', '.github/workflows/weekly-sync-synthetic.yml']
   workflow_dispatch:
 env:
   WRANGLER_SEND_METRICS: 'false'
