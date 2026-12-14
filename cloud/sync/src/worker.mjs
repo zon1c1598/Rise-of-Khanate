@@ -1,0 +1,73 @@
+import { authorize, decidePairing, issuePublisher, pairingPage, pollPairing, refreshWriter, revoke, startPairing, startPhone } from "./auth.mjs";
+import { commitByRequest, finishEnrollment, readBackedPart, readHead, startEnrollment, submitCommit } from "./campaign.mjs";
+import { putPart, stageManifest, verifyManifest } from "./checkpoints.mjs";
+import { json, requireThat, UUID } from "./http.mjs";
+import { publicKeys } from "./witness.mjs";
+import { publishWeek, readWeeks } from "./weeks.mjs";
+
+function pathMatch(path, prefix, suffix = "") {
+  if (!path.startsWith(prefix) || !path.endsWith(suffix)) return null;
+  const middle = path.slice(prefix.length, suffix.length ? -suffix.length : path.length);
+  return UUID.test(middle) ? middle : null;
+}
+
+async function route(request, env) {
+  const url = new URL(request.url);
+  requireThat(env.SYNC_PROFILE === "synthetic",503,"synthetic_profile_required");
+  requireThat(url.origin === env.PUBLIC_ORIGIN,403,"unexpected_origin");
+  const {pathname:path} = url;
+  const {method} = request;
+  const endpoint = method + " " + path;
+  switch (endpoint) {
+    case "POST /v1/test/phone-session": return startPhone(request,env);
+    case "POST /v1/pairing": return startPairing(request,env);
+    case "GET /pair": return pairingPage(request,env);
+    case "POST /v1/pairing/decision": return decidePairing(request,env);
+    case "POST /v1/pairing/token": return pollPairing(request,env);
+    case "POST /v1/tokens/refresh": return refreshWriter(request,env);
+    case "POST /v1/source/session": return issuePublisher(request,env);
+    case "DELETE /v1/devices/writer": return revoke(request,env,"writer");
+    case "DELETE /v1/devices/publisher": return revoke(request,env,"publisher");
+    case "GET /v1/keys": return json(await publicKeys(env));
+    case "POST /v1/source/weeks": return publishWeek(request,env,await authorize(request,env,"publisher"));
+  }
+  if (path.startsWith("/v1/game/")) {
+    const auth = await authorize(request,env,"writer");
+    switch (endpoint) {
+      case "GET /v1/game/weeks": return readWeeks(request,env,auth);
+      case "GET /v1/game/head": return readHead(env,auth);
+      case "POST /v1/game/enrollment": return startEnrollment(request,env,auth);
+      case "POST /v1/game/enrollment/complete": return finishEnrollment(request,env,auth);
+      case "POST /v1/game/checkpoints": return stageManifest(request,env,auth);
+      case "POST /v1/game/commits": return submitCommit(request,env,auth);
+    }
+    const prefix = "/v1/game/checkpoints/";
+    const verify = pathMatch(path,prefix,"/verify");
+    if (method === "POST" && verify) return verifyManifest(request,env,auth,verify);
+    const byId = pathMatch(path,"/v1/game/commits/by-request/");
+    if (method === "GET" && byId) return commitByRequest(env,auth,byId);
+    if (path.startsWith(prefix)) {
+      const [id, parts, part, extra] = path.slice(prefix.length).split("/");
+      if (UUID.test(id) && !extra && parts === "parts" && /^(0|[1-9]\d{0,2})$/.test(part) && Number(part)<256) {
+        if (method === "PUT") return putPart(request,env,auth,id,Number(part));
+        if (method === "GET") return readBackedPart(env,auth,id,Number(part));
+      }
+      if (UUID.test(id) && method === "GET" && parts === undefined) return readBackedPart(env,auth,id);
+    }
+  }
+  return json({code:"not_found",message:"not_found"},404);
+}
+
+export default {
+  async fetch(request, bindings) {
+    try {
+      requireThat(bindings.SYNC_DB && bindings.WITNESS,503,"missing_storage_bindings");
+      const env = {...bindings,SYNC_DB:bindings.SYNC_DB.withSession("first-primary")};
+      return await route(request,env);
+    } catch (error) {
+      const status = Number.isInteger(error.status) ? error.status : 503;
+      const code = typeof error.code === "string" && error.status ? error.code : "temporarily_unavailable";
+      return json({code,message:code},status,status === 503 ? {"Retry-After":"2"} : {});
+    }
+  }
+};
