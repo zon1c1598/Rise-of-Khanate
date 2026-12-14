@@ -1,0 +1,6435 @@
+{
+	"buildings": {
+		"barracks": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 1,
+					"gold": 260,
+					"kind": "barracks",
+					"level": 1,
+					"provisions": 15,
+					"week": 1
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 1,
+					"gold": 340,
+					"kind": "palace",
+					"level": 1,
+					"provisions": 15,
+					"week": 2
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 2,
+					"gold": 460,
+					"kind": "palace",
+					"level": 2,
+					"provisions": 25,
+					"week": 5
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 2,
+					"gold": 320,
+					"kind": "barracks",
+					"level": 2,
+					"provisions": 25,
+					"week": 6
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 3,
+					"gold": 590,
+					"kind": "palace",
+					"level": 3,
+					"provisions": 38,
+					"week": 10
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 3,
+					"gold": 420,
+					"kind": "barracks",
+					"level": 3,
+					"provisions": 38,
+					"week": 12
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 4,
+					"gold": 760,
+					"kind": "palace",
+					"level": 4,
+					"provisions": 52,
+					"week": 15
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 4,
+					"gold": 550,
+					"kind": "barracks",
+					"level": 4,
+					"provisions": 52,
+					"week": 18
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 5,
+					"gold": 960,
+					"kind": "palace",
+					"level": 5,
+					"provisions": 70,
+					"week": 23
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 5,
+					"gold": 720,
+					"kind": "barracks",
+					"level": 5,
+					"provisions": 70,
+					"week": 26
+				}
+			],
+			"captured": 155,
+			"final": {
+				"D": 0.0,
+				"K": 160,
+				"N": 1.0,
+				"Q": 1.0,
+				"R": 1.0,
+				"T": 1.0,
+				"caps": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"captured": 0,
+				"cells": 160,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_bayanaul",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_zhelezinka",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 0,
+				"quota": 20,
+				"quota_remaining": 20,
+				"resources": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"week": 52
+			},
+			"first_full": 8,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost": 0,
+			"milestones": {
+				"12": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1420,
+						"logistics": 420,
+						"power": 980,
+						"provisions": 1150
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 183,
+						"logistics": 420,
+						"power": 980,
+						"provisions": 1112
+					},
+					"week": 12
+				},
+				"26": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 105,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1330
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1270,
+						"logistics": 320,
+						"power": 890,
+						"provisions": 980
+					},
+					"captured": 20,
+					"cells": 85,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 459,
+						"logistics": 150,
+						"power": 490,
+						"provisions": 840
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 160,
+			"purchase": {
+				"base_power": 3720,
+				"logistics_savings": 310,
+				"power_spent": 3050,
+				"standing_savings": 360
+			},
+			"reclaimed": 0,
+			"target_level": 5,
+			"totals": {
+				"building": {
+					"gold": 5380,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 400
+				},
+				"capture": {
+					"gold": 310,
+					"logistics": 155,
+					"power": 3050,
+					"provisions": 1085
+				},
+				"damage": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"earned": {
+					"gold": 5724,
+					"logistics": 578,
+					"power": 3990,
+					"provisions": 2547
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 3913,
+					"logistics": 1757,
+					"power": 33476,
+					"provisions": 14917
+				},
+				"passive": {
+					"gold": 1166,
+					"logistics": 83,
+					"power": 0,
+					"provisions": 78
+				}
+			}
+		},
+		"farm": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 32
+			},
+			"building_operations": [
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 16,
+					"gold": 130,
+					"kind": "farm",
+					"level": 1,
+					"provisions": 15,
+					"week": 1
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 1,
+					"gold": 340,
+					"kind": "palace",
+					"level": 1,
+					"provisions": 15,
+					"week": 2
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 2,
+					"gold": 460,
+					"kind": "palace",
+					"level": 2,
+					"provisions": 25,
+					"week": 4
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 28,
+					"gold": 185,
+					"kind": "farm",
+					"level": 2,
+					"provisions": 25,
+					"week": 5
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 3,
+					"gold": 590,
+					"kind": "palace",
+					"level": 3,
+					"provisions": 38,
+					"week": 8
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 43,
+					"gold": 260,
+					"kind": "farm",
+					"level": 3,
+					"provisions": 38,
+					"week": 10
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 4,
+					"gold": 760,
+					"kind": "palace",
+					"level": 4,
+					"provisions": 52,
+					"week": 13
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 62,
+					"gold": 365,
+					"kind": "farm",
+					"level": 4,
+					"provisions": 52,
+					"week": 15
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 5,
+					"gold": 960,
+					"kind": "palace",
+					"level": 5,
+					"provisions": 70,
+					"week": 20
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 85,
+					"gold": 505,
+					"kind": "farm",
+					"level": 5,
+					"provisions": 70,
+					"week": 22
+				}
+			],
+			"captured": 155,
+			"final": {
+				"D": 0.0,
+				"K": 160,
+				"N": 1.0,
+				"Q": 1.0,
+				"R": 1.0,
+				"T": 1.0,
+				"caps": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"captured": 0,
+				"cells": 160,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_bayanaul",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_zhelezinka",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 0,
+				"quota": 20,
+				"quota_remaining": 20,
+				"resources": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"week": 52
+			},
+			"first_full": 8,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost": 0,
+			"milestones": {
+				"12": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1420,
+						"logistics": 420,
+						"power": 980,
+						"provisions": 1150
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 608,
+						"logistics": 420,
+						"power": 980,
+						"provisions": 1150
+					},
+					"week": 12
+				},
+				"26": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 930,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1340,
+						"logistics": 370,
+						"power": 930,
+						"provisions": 1060
+					},
+					"captured": 20,
+					"cells": 85,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 129,
+						"logistics": 150,
+						"power": 470,
+						"provisions": 815
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 160,
+			"purchase": {
+				"base_power": 3720,
+				"logistics_savings": 310,
+				"power_spent": 3260,
+				"standing_savings": 150
+			},
+			"reclaimed": 0,
+			"target_level": 5,
+			"totals": {
+				"building": {
+					"gold": 4555,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 400
+				},
+				"capture": {
+					"gold": 310,
+					"logistics": 155,
+					"power": 3260,
+					"provisions": 1085
+				},
+				"damage": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"earned": {
+					"gold": 5051,
+					"logistics": 578,
+					"power": 4200,
+					"provisions": 2515
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 4738,
+					"logistics": 1757,
+					"power": 33266,
+					"provisions": 18320
+				},
+				"passive": {
+					"gold": 1014,
+					"logistics": 83,
+					"power": 0,
+					"provisions": 110
+				}
+			}
+		},
+		"market": {
+			"building_income": {
+				"gold": 830,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 12,
+					"gold": 180,
+					"kind": "market",
+					"level": 1,
+					"provisions": 15,
+					"week": 1
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 1,
+					"gold": 340,
+					"kind": "palace",
+					"level": 1,
+					"provisions": 15,
+					"week": 2
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 2,
+					"gold": 460,
+					"kind": "palace",
+					"level": 2,
+					"provisions": 25,
+					"week": 4
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 20,
+					"gold": 240,
+					"kind": "market",
+					"level": 2,
+					"provisions": 25,
+					"week": 5
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 3,
+					"gold": 590,
+					"kind": "palace",
+					"level": 3,
+					"provisions": 38,
+					"week": 8
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 30,
+					"gold": 320,
+					"kind": "market",
+					"level": 3,
+					"provisions": 38,
+					"week": 10
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 4,
+					"gold": 760,
+					"kind": "palace",
+					"level": 4,
+					"provisions": 52,
+					"week": 13
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 42,
+					"gold": 420,
+					"kind": "market",
+					"level": 4,
+					"provisions": 52,
+					"week": 15
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 5,
+					"gold": 960,
+					"kind": "palace",
+					"level": 5,
+					"provisions": 70,
+					"week": 19
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 56,
+					"gold": 560,
+					"kind": "market",
+					"level": 5,
+					"provisions": 70,
+					"week": 21
+				}
+			],
+			"captured": 155,
+			"final": {
+				"D": 0.0,
+				"K": 160,
+				"N": 1.0,
+				"Q": 1.0,
+				"R": 1.0,
+				"T": 1.0,
+				"caps": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"captured": 0,
+				"cells": 160,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_bayanaul",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_zhelezinka",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 0,
+				"quota": 20,
+				"quota_remaining": 20,
+				"resources": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"week": 52
+			},
+			"first_full": 8,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost": 0,
+			"milestones": {
+				"12": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1420,
+						"logistics": 420,
+						"power": 980,
+						"provisions": 1150
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 651,
+						"logistics": 420,
+						"power": 980,
+						"provisions": 1150
+					},
+					"week": 12
+				},
+				"26": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1485,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1340,
+						"logistics": 370,
+						"power": 930,
+						"provisions": 1060
+					},
+					"captured": 20,
+					"cells": 85,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 115,
+						"logistics": 150,
+						"power": 470,
+						"provisions": 815
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 160,
+			"purchase": {
+				"base_power": 3720,
+				"logistics_savings": 310,
+				"power_spent": 3260,
+				"standing_savings": 150
+			},
+			"reclaimed": 0,
+			"target_level": 5,
+			"totals": {
+				"building": {
+					"gold": 4830,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 400
+				},
+				"capture": {
+					"gold": 310,
+					"logistics": 155,
+					"power": 3260,
+					"provisions": 1085
+				},
+				"damage": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"earned": {
+					"gold": 4610,
+					"logistics": 578,
+					"power": 4200,
+					"provisions": 2547
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 6749,
+					"logistics": 1757,
+					"power": 33266,
+					"provisions": 14917
+				},
+				"passive": {
+					"gold": 1730,
+					"logistics": 83,
+					"power": 0,
+					"provisions": 78
+				}
+			}
+		},
+		"none": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [],
+			"captured": 155,
+			"final": {
+				"D": 0.0,
+				"K": 160,
+				"N": 1.0,
+				"Q": 1.0,
+				"R": 1.0,
+				"T": 1.0,
+				"caps": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"captured": 0,
+				"cells": 160,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_bayanaul",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_zhelezinka",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 0,
+				"quota": 20,
+				"quota_remaining": 20,
+				"resources": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"week": 52
+			},
+			"first_full": 8,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost": 0,
+			"milestones": {
+				"12": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 12
+				},
+				"26": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 20,
+					"cells": 85,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1059,
+						"logistics": 150,
+						"power": 430,
+						"provisions": 760
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 160,
+			"purchase": {
+				"base_power": 3720,
+				"logistics_savings": 310,
+				"power_spent": 3260,
+				"standing_savings": 150
+			},
+			"reclaimed": 0,
+			"target_level": 0,
+			"totals": {
+				"building": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"capture": {
+					"gold": 310,
+					"logistics": 155,
+					"power": 3260,
+					"provisions": 1085
+				},
+				"damage": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"earned": {
+					"gold": 1046,
+					"logistics": 344,
+					"power": 3950,
+					"provisions": 1685
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 9693,
+					"logistics": 2027,
+					"power": 33516,
+					"provisions": 15817
+				},
+				"passive": {
+					"gold": 64,
+					"logistics": 47,
+					"power": 0,
+					"provisions": 40
+				}
+			}
+		},
+		"palace": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 1,
+					"gold": 340,
+					"kind": "palace",
+					"level": 1,
+					"provisions": 15,
+					"week": 1
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 2,
+					"gold": 460,
+					"kind": "palace",
+					"level": 2,
+					"provisions": 25,
+					"week": 3
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 3,
+					"gold": 590,
+					"kind": "palace",
+					"level": 3,
+					"provisions": 38,
+					"week": 6
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 4,
+					"gold": 760,
+					"kind": "palace",
+					"level": 4,
+					"provisions": 52,
+					"week": 10
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 5,
+					"gold": 960,
+					"kind": "palace",
+					"level": 5,
+					"provisions": 70,
+					"week": 15
+				}
+			],
+			"captured": 155,
+			"final": {
+				"D": 0.0,
+				"K": 160,
+				"N": 1.0,
+				"Q": 1.0,
+				"R": 1.0,
+				"T": 1.0,
+				"caps": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"captured": 0,
+				"cells": 160,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_bayanaul",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_zhelezinka",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 0,
+				"quota": 20,
+				"quota_remaining": 20,
+				"resources": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"week": 52
+			},
+			"first_full": 8,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost": 0,
+			"milestones": {
+				"12": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1500,
+						"logistics": 480,
+						"power": 1040,
+						"provisions": 1260
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 423,
+						"logistics": 447,
+						"power": 1040,
+						"provisions": 1260
+					},
+					"week": 12
+				},
+				"26": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1340,
+						"logistics": 370,
+						"power": 930,
+						"provisions": 1060
+					},
+					"captured": 20,
+					"cells": 85,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 259,
+						"logistics": 150,
+						"power": 510,
+						"provisions": 920
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 160,
+			"purchase": {
+				"base_power": 3720,
+				"logistics_savings": 310,
+				"power_spent": 3260,
+				"standing_savings": 150
+			},
+			"reclaimed": 0,
+			"target_level": 5,
+			"totals": {
+				"building": {
+					"gold": 3110,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 200
+				},
+				"capture": {
+					"gold": 310,
+					"logistics": 155,
+					"power": 3260,
+					"provisions": 1085
+				},
+				"damage": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"earned": {
+					"gold": 3872,
+					"logistics": 566,
+					"power": 4200,
+					"provisions": 2347
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 6183,
+					"logistics": 1757,
+					"power": 33266,
+					"provisions": 15117
+				},
+				"passive": {
+					"gold": 748,
+					"logistics": 95,
+					"power": 0,
+					"provisions": 78
+				}
+			}
+		},
+		"stable": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 76,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 4,
+					"gold": 170,
+					"kind": "stable",
+					"level": 1,
+					"provisions": 15,
+					"week": 1
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 1,
+					"gold": 340,
+					"kind": "palace",
+					"level": 1,
+					"provisions": 15,
+					"week": 2
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 2,
+					"gold": 460,
+					"kind": "palace",
+					"level": 2,
+					"provisions": 25,
+					"week": 4
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 7,
+					"gold": 230,
+					"kind": "stable",
+					"level": 2,
+					"provisions": 25,
+					"week": 5
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 3,
+					"gold": 590,
+					"kind": "palace",
+					"level": 3,
+					"provisions": 38,
+					"week": 9
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 11,
+					"gold": 315,
+					"kind": "stable",
+					"level": 3,
+					"provisions": 38,
+					"week": 10
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 4,
+					"gold": 760,
+					"kind": "palace",
+					"level": 4,
+					"provisions": 52,
+					"week": 14
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 16,
+					"gold": 420,
+					"kind": "stable",
+					"level": 4,
+					"provisions": 52,
+					"week": 16
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 5,
+					"gold": 960,
+					"kind": "palace",
+					"level": 5,
+					"provisions": 70,
+					"week": 21
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 22,
+					"gold": 560,
+					"kind": "stable",
+					"level": 5,
+					"provisions": 70,
+					"week": 23
+				}
+			],
+			"captured": 155,
+			"final": {
+				"D": 0.0,
+				"K": 160,
+				"N": 1.0,
+				"Q": 1.0,
+				"R": 1.0,
+				"T": 1.0,
+				"caps": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"captured": 0,
+				"cells": 160,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_bayanaul",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_zhelezinka",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 0,
+				"quota": 20,
+				"quota_remaining": 20,
+				"resources": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"week": 52
+			},
+			"first_full": 8,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost": 0,
+			"milestones": {
+				"12": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1420,
+						"logistics": 420,
+						"power": 980,
+						"provisions": 1150
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 468,
+						"logistics": 420,
+						"power": 980,
+						"provisions": 1150
+					},
+					"week": 12
+				},
+				"26": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 680,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1340,
+						"logistics": 370,
+						"power": 930,
+						"provisions": 1060
+					},
+					"captured": 20,
+					"cells": 85,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 89,
+						"logistics": 162,
+						"power": 470,
+						"provisions": 815
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 160,
+			"purchase": {
+				"base_power": 3720,
+				"logistics_savings": 310,
+				"power_spent": 3260,
+				"standing_savings": 150
+			},
+			"reclaimed": 0,
+			"target_level": 5,
+			"totals": {
+				"building": {
+					"gold": 4805,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 400
+				},
+				"capture": {
+					"gold": 310,
+					"logistics": 155,
+					"power": 3260,
+					"provisions": 1085
+				},
+				"damage": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"earned": {
+					"gold": 5263,
+					"logistics": 514,
+					"power": 4200,
+					"provisions": 2547
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 4488,
+					"logistics": 2624,
+					"power": 33266,
+					"provisions": 14917
+				},
+				"passive": {
+					"gold": 1052,
+					"logistics": 147,
+					"power": 0,
+					"provisions": 78
+				}
+			}
+		},
+		"walls": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 15,
+					"gold": 250,
+					"kind": "walls",
+					"level": 1,
+					"provisions": 15,
+					"week": 1
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 1,
+					"gold": 340,
+					"kind": "palace",
+					"level": 1,
+					"provisions": 15,
+					"week": 2
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 2,
+					"gold": 460,
+					"kind": "palace",
+					"level": 2,
+					"provisions": 25,
+					"week": 5
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 25,
+					"gold": 320,
+					"kind": "walls",
+					"level": 2,
+					"provisions": 25,
+					"week": 6
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 3,
+					"gold": 590,
+					"kind": "palace",
+					"level": 3,
+					"provisions": 38,
+					"week": 10
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 35,
+					"gold": 420,
+					"kind": "walls",
+					"level": 3,
+					"provisions": 38,
+					"week": 12
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 4,
+					"gold": 760,
+					"kind": "palace",
+					"level": 4,
+					"provisions": 52,
+					"week": 15
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 45,
+					"gold": 550,
+					"kind": "walls",
+					"level": 4,
+					"provisions": 52,
+					"week": 18
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 5,
+					"gold": 960,
+					"kind": "palace",
+					"level": 5,
+					"provisions": 70,
+					"week": 22
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 55,
+					"gold": 720,
+					"kind": "walls",
+					"level": 5,
+					"provisions": 70,
+					"week": 26
+				}
+			],
+			"captured": 155,
+			"final": {
+				"D": 0.0,
+				"K": 160,
+				"N": 1.0,
+				"Q": 1.0,
+				"R": 1.0,
+				"T": 1.0,
+				"caps": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"captured": 0,
+				"cells": 160,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_bayanaul",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_zhelezinka",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 0,
+				"quota": 20,
+				"quota_remaining": 20,
+				"resources": {
+					"gold": 1600,
+					"logistics": 550,
+					"power": 1100,
+					"provisions": 1400
+				},
+				"week": 52
+			},
+			"first_full": 8,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost": 0,
+			"milestones": {
+				"12": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1420,
+						"logistics": 420,
+						"power": 980,
+						"provisions": 1150
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 193,
+						"logistics": 420,
+						"power": 980,
+						"provisions": 1112
+					},
+					"week": 12
+				},
+				"26": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 115,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1330
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1270,
+						"logistics": 320,
+						"power": 890,
+						"provisions": 980
+					},
+					"captured": 20,
+					"cells": 85,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 469,
+						"logistics": 150,
+						"power": 470,
+						"provisions": 840
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1600,
+						"logistics": 550,
+						"power": 1100,
+						"provisions": 1400
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 160,
+			"purchase": {
+				"base_power": 3720,
+				"logistics_savings": 310,
+				"power_spent": 3260,
+				"standing_savings": 150
+			},
+			"reclaimed": 0,
+			"target_level": 5,
+			"totals": {
+				"building": {
+					"gold": 5370,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 400
+				},
+				"capture": {
+					"gold": 310,
+					"logistics": 155,
+					"power": 3260,
+					"provisions": 1085
+				},
+				"damage": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"earned": {
+					"gold": 5714,
+					"logistics": 578,
+					"power": 4200,
+					"provisions": 2547
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 3923,
+					"logistics": 1757,
+					"power": 33266,
+					"provisions": 14917
+				},
+				"passive": {
+					"gold": 1166,
+					"logistics": 83,
+					"power": 0,
+					"provisions": 78
+				}
+			}
+		}
+	},
+	"checks": 5742,
+	"construction_catalog": {
+		"buildings": {
+			"barracks": {
+				"effect": "discount",
+				"gold": [
+					260.0,
+					320.0,
+					420.0,
+					550.0,
+					720.0
+				],
+				"label": "Скидка мощи на клетку",
+				"levels": [
+					1.0,
+					2.0,
+					3.0,
+					4.0,
+					5.0
+				],
+				"name": "Казарма",
+				"rank": 2.0
+			},
+			"farm": {
+				"effect": "provisions",
+				"gold": [
+					130.0,
+					185.0,
+					260.0,
+					365.0,
+					505.0
+				],
+				"label": "Провизия за неделю",
+				"levels": [
+					16.0,
+					28.0,
+					43.0,
+					62.0,
+					85.0
+				],
+				"name": "Ферма",
+				"rank": 1.0
+			},
+			"market": {
+				"effect": "gold",
+				"gold": [
+					180.0,
+					240.0,
+					320.0,
+					420.0,
+					560.0
+				],
+				"label": "Золото за неделю",
+				"levels": [
+					12.0,
+					20.0,
+					30.0,
+					42.0,
+					56.0
+				],
+				"name": "Рынок",
+				"rank": 2.0
+			},
+			"palace": {
+				"effect": "palace",
+				"gold": [
+					340.0,
+					460.0,
+					590.0,
+					760.0,
+					960.0
+				],
+				"label": "Государство",
+				"levels": [
+					1.0,
+					2.0,
+					3.0,
+					4.0,
+					5.0
+				],
+				"name": "Дворец хана",
+				"rank": 5.0
+			},
+			"stable": {
+				"effect": "logistics",
+				"gold": [
+					170.0,
+					230.0,
+					315.0,
+					420.0,
+					560.0
+				],
+				"label": "Логистика за неделю",
+				"levels": [
+					4.0,
+					7.0,
+					11.0,
+					16.0,
+					22.0
+				],
+				"name": "Конюшня",
+				"rank": 2.0
+			},
+			"walls": {
+				"effect": "defense",
+				"gold": [
+					250.0,
+					320.0,
+					420.0,
+					550.0,
+					720.0
+				],
+				"label": "Защита от потерь, %",
+				"levels": [
+					15.0,
+					25.0,
+					35.0,
+					45.0,
+					55.0
+				],
+				"name": "Крепостные стены",
+				"rank": 1.0
+			}
+		},
+		"capital": "kz_pvl_pavlodar",
+		"caps": {
+			"convoy_bonus": 5.0,
+			"defense": 55.0,
+			"discount": 6.0,
+			"gold": 75.0,
+			"logistics": 30.0,
+			"provisions": 125.0
+		},
+		"ranks": [
+			"I",
+			"II",
+			"III",
+			"IV",
+			"V"
+		],
+		"specialties": {
+			"kz_pvl_aksu": {
+				"discount": 1.0
+			}
+		},
+		"version": 2.0,
+		"warehouses": {
+			"gold": [
+				0.0,
+				70.0,
+				140.0,
+				220.0,
+				300.0,
+				400.0
+			],
+			"logistics": [
+				0.0,
+				40.0,
+				90.0,
+				140.0,
+				200.0,
+				270.0
+			],
+			"power": [
+				0.0,
+				40.0,
+				80.0,
+				130.0,
+				190.0,
+				250.0
+			],
+			"provisions": [
+				0.0,
+				80.0,
+				160.0,
+				250.0,
+				360.0,
+				500.0
+			]
+		}
+	},
+	"economy": {
+		"building_provisions": [
+			15.0,
+			25.0,
+			38.0,
+			52.0,
+			70.0
+		],
+		"caps": {
+			"gold": 1200.0,
+			"logistics": 280.0,
+			"power": 850.0,
+			"provisions": 900.0
+		},
+		"capture": {
+			"discount": 2.0,
+			"gold": 2.0,
+			"logistics_per_cell": 1.0,
+			"power": 24.0,
+			"provisions": 7.0
+		},
+		"cardio_weekly": {
+			"gold": 14.0,
+			"logistics": 35.0,
+			"power": 35.0,
+			"provisions": 14.0
+		},
+		"nutrition_daily": {
+			"gold": 17.0,
+			"logistics": 2.0,
+			"power": 68.0,
+			"provisions": 34.0
+		},
+		"passive_weekly": {
+			"gold": 8.0,
+			"provisions": 14.0
+		},
+		"strength_weekly": {
+			"gold": 44.0,
+			"logistics": 7.0,
+			"power": 217.0,
+			"provisions": 42.0
+		}
+	},
+	"failures": 0,
+	"formula_edges": {
+		"exclusive_bad_at": 16171,
+		"flex_neutral_through": 5000,
+		"negative_T_only": {
+			"D": 0.25,
+			"bad": false
+		},
+		"threshold": 16170
+	},
+	"horizons": [
+		4,
+		12,
+		26,
+		52,
+		104,
+		156
+	],
+	"persistence": {
+		"K": 160,
+		"archive_weeks": 156,
+		"cells": 160,
+		"history_events": 187,
+		"ledger_rows": 3109,
+		"operations": 254,
+		"peak": 160,
+		"recorded_actions": 220,
+		"resources": {
+			"gold": 1200,
+			"logistics": 280,
+			"power": 850,
+			"provisions": 900
+		},
+		"rolling_reports": 12,
+		"v6_bytes": 2175724
+	},
+	"points": {
+		"A": {
+			"D": 0.0,
+			"K": 73,
+			"N": 0.6,
+			"Q": 0.6,
+			"R": 0.5999999999999999,
+			"T": 0.6,
+			"caps": {
+				"gold": 1200,
+				"logistics": 280,
+				"power": 850,
+				"provisions": 900
+			},
+			"captured": 0,
+			"cells": 40,
+			"fortresses": [
+				"kz_pvl_pavlodar",
+				"kz_pvl_atameken",
+				"kz_pvl_aksu",
+				"kz_pvl_aktogay",
+				"kz_pvl_sharbakty",
+				"kz_pvl_akku"
+			],
+			"lost": 0,
+			"quota": 12,
+			"quota_remaining": 12,
+			"resources": {
+				"gold": 1200,
+				"logistics": 203,
+				"power": 850,
+				"provisions": 900
+			},
+			"week": 12
+		},
+		"A_holdings": [
+			"kz_pvl_h+00_+00",
+			"kz_pvl_h+00_+00_atameken",
+			"kz_pvl_h+00_+01",
+			"kz_pvl_h+00_+02",
+			"kz_pvl_h+00_-01",
+			"kz_pvl_h+00_-02",
+			"kz_pvl_h+00_-03",
+			"kz_pvl_h+01_+00",
+			"kz_pvl_h+01_+01",
+			"kz_pvl_h+01_+02",
+			"kz_pvl_h+01_-01",
+			"kz_pvl_h+01_-02",
+			"kz_pvl_h+01_-03",
+			"kz_pvl_h+02_+00",
+			"kz_pvl_h+02_+01",
+			"kz_pvl_h+02_+02",
+			"kz_pvl_h+02_-01",
+			"kz_pvl_h+02_-02",
+			"kz_pvl_h+02_-03",
+			"kz_pvl_h+03_+00",
+			"kz_pvl_h+03_+01",
+			"kz_pvl_h+03_-01",
+			"kz_pvl_h+03_-02",
+			"kz_pvl_h+03_-03",
+			"kz_pvl_h+04_+00",
+			"kz_pvl_h+04_+01",
+			"kz_pvl_h-01_+00",
+			"kz_pvl_h-01_+01",
+			"kz_pvl_h-01_+02",
+			"kz_pvl_h-01_-01",
+			"kz_pvl_h-01_-02",
+			"kz_pvl_h-01_-03",
+			"kz_pvl_h-02_+00",
+			"kz_pvl_h-02_+01",
+			"kz_pvl_h-02_+02",
+			"kz_pvl_h-02_-01",
+			"kz_pvl_h-02_-02",
+			"kz_pvl_h-03_+00",
+			"kz_pvl_h-03_-01",
+			"kz_pvl_h-03_-02"
+		],
+		"A_report": {
+			"K": 73,
+			"R": 0.5999999999999999,
+			"acquired_cells": [],
+			"acquired_count": 0,
+			"assessment": {
+				"D": 0.0,
+				"N": 0.6,
+				"Q": 0.6,
+				"T": 0.6,
+				"bad": false,
+				"cardio": false,
+				"evaluated_days": 7,
+				"last_flex_day": -1,
+				"next_flex_day": 20822,
+				"nutrition_days": [
+					{
+						"calories": 2100,
+						"date": "2027-03-22",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.6
+					},
+					{
+						"calories": 2100,
+						"date": "2027-03-23",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.6
+					},
+					{
+						"calories": 2100,
+						"date": "2027-03-24",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.6
+					},
+					{
+						"calories": 2100,
+						"date": "2027-03-25",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.6
+					},
+					{
+						"calories": 2100,
+						"date": "2027-03-26",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.6
+					},
+					{
+						"calories": 2100,
+						"date": "2027-03-27",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.6
+					},
+					{
+						"calories": 2100,
+						"date": "2027-03-28",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.6
+					}
+				],
+				"validated_sets": {
+					"abs": 6,
+					"back": 12,
+					"biceps": 4,
+					"chest": 12,
+					"legs": 13,
+					"shoulders": 6,
+					"triceps": 5
+				},
+				"volume": 1.0,
+				"weekly_calories": 14700
+			},
+			"available_for_capture": 12,
+			"earned": {
+				"gold": 0,
+				"logistics": 16,
+				"power": 0,
+				"provisions": 0
+			},
+			"end": {
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_aktogay",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"resources": {
+					"gold": 1200,
+					"logistics": 203,
+					"power": 850,
+					"provisions": 900
+				},
+				"territories": 40
+			},
+			"ends_on": "2027-03-28",
+			"ledger_start": 192,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost_cells": [],
+			"lost_count": 0,
+			"lost_fortresses": [],
+			"net_territories": 0,
+			"next_flex_on": "2027-01-04",
+			"overflow": {
+				"gold": 112,
+				"logistics": 0,
+				"power": 416,
+				"provisions": 203
+			},
+			"previous_K": 73,
+			"quota_granted": 12,
+			"quota_remaining": 12,
+			"resource_rows": {
+				"gold": {
+					"building": 0,
+					"capture": 0,
+					"damage": 0,
+					"earned": 0,
+					"end": 1200,
+					"other": 0,
+					"overflow": 112,
+					"passive": 0,
+					"start": 1200
+				},
+				"logistics": {
+					"building": 0,
+					"capture": 0,
+					"damage": 0,
+					"earned": 11,
+					"end": 203,
+					"other": 0,
+					"overflow": 0,
+					"passive": 5,
+					"start": 187
+				},
+				"power": {
+					"building": 0,
+					"capture": 0,
+					"damage": 0,
+					"earned": 0,
+					"end": 850,
+					"other": 0,
+					"overflow": 416,
+					"passive": 0,
+					"start": 850
+				},
+				"provisions": {
+					"building": 0,
+					"capture": 0,
+					"damage": 0,
+					"earned": 0,
+					"end": 900,
+					"other": 0,
+					"overflow": 203,
+					"passive": 0,
+					"start": 900
+				}
+			},
+			"returned_fortresses": [],
+			"spent": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"start": {
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_aktogay",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"resources": {
+					"gold": 1200,
+					"logistics": 187,
+					"power": 850,
+					"provisions": 900
+				},
+				"territories": 40
+			},
+			"starts_on": "2027-03-22",
+			"status": "active",
+			"week": 12
+		},
+		"B_adverse": {
+			"K": 64,
+			"R": 0.5583333333333332,
+			"acquired_cells": [],
+			"acquired_count": 0,
+			"assessment": {
+				"D": 1.0,
+				"N": 0.7000000000000001,
+				"Q": 0.10000000000000003,
+				"T": -0.5,
+				"bad": true,
+				"cardio": false,
+				"evaluated_days": 7,
+				"last_flex_day": -1,
+				"next_flex_day": 20822,
+				"nutrition_days": [
+					{
+						"calories": 2100,
+						"date": "2027-03-29",
+						"flex": false,
+						"protein_g": 120,
+						"score": -0.5
+					},
+					{
+						"calories": 2100,
+						"date": "2027-03-30",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.9
+					},
+					{
+						"calories": 2100,
+						"date": "2027-03-31",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.9
+					},
+					{
+						"calories": 2100,
+						"date": "2027-04-01",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.9
+					},
+					{
+						"calories": 2100,
+						"date": "2027-04-02",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.9
+					},
+					{
+						"calories": 2100,
+						"date": "2027-04-03",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.9
+					},
+					{
+						"calories": 2100,
+						"date": "2027-04-04",
+						"flex": false,
+						"protein_g": 120,
+						"score": 0.9
+					}
+				],
+				"validated_sets": {
+					"abs": 6,
+					"back": 12,
+					"biceps": 4,
+					"chest": 12,
+					"legs": 13,
+					"shoulders": 6,
+					"triceps": 5
+				},
+				"volume": 1.0,
+				"weekly_calories": 14700
+			},
+			"available_for_capture": 0,
+			"earned": {
+				"gold": 16,
+				"logistics": 11,
+				"power": 6,
+				"provisions": 38
+			},
+			"end": {
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_aktogay",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"resources": {
+					"gold": 1096,
+					"logistics": 214,
+					"power": 771,
+					"provisions": 848
+				},
+				"territories": 36
+			},
+			"ends_on": "2027-04-04",
+			"ledger_start": 209,
+			"losses_by_cause": {
+				"damage": 4,
+				"excess": 0
+			},
+			"lost_cells": [
+				"kz_pvl_h+03_-03",
+				"kz_pvl_h+04_+00",
+				"kz_pvl_h+04_+01",
+				"kz_pvl_h-03_-02"
+			],
+			"lost_count": 4,
+			"lost_fortresses": [],
+			"net_territories": -4,
+			"next_flex_on": "2027-01-04",
+			"overflow": {
+				"gold": 90,
+				"logistics": 0,
+				"power": 366,
+				"provisions": 180
+			},
+			"previous_K": 73,
+			"quota_granted": 0,
+			"quota_remaining": 0,
+			"resource_rows": {
+				"gold": {
+					"building": 0,
+					"capture": 0,
+					"damage": 120,
+					"earned": 0,
+					"end": 1096,
+					"other": 0,
+					"overflow": 90,
+					"passive": 16,
+					"start": 1200
+				},
+				"logistics": {
+					"building": 0,
+					"capture": 0,
+					"damage": 0,
+					"earned": 6,
+					"end": 214,
+					"other": 0,
+					"overflow": 0,
+					"passive": 5,
+					"start": 203
+				},
+				"power": {
+					"building": 0,
+					"capture": 0,
+					"damage": 85,
+					"earned": 0,
+					"end": 771,
+					"other": 0,
+					"overflow": 366,
+					"passive": 6,
+					"start": 850
+				},
+				"provisions": {
+					"building": 0,
+					"capture": 0,
+					"damage": 90,
+					"earned": 0,
+					"end": 848,
+					"other": 0,
+					"overflow": 180,
+					"passive": 38,
+					"start": 900
+				}
+			},
+			"returned_fortresses": [],
+			"spent": {
+				"gold": 120,
+				"logistics": 0,
+				"power": 85,
+				"provisions": 90
+			},
+			"start": {
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_aktogay",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"resources": {
+					"gold": 1200,
+					"logistics": 203,
+					"power": 850,
+					"provisions": 900
+				},
+				"territories": 40
+			},
+			"starts_on": "2027-03-29",
+			"status": "active",
+			"week": 13
+		},
+		"B_adverse_purchases": [
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 204,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 1,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000210",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 15,
+					"logistics": 0,
+					"power": 61,
+					"provisions": 30
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 205,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 1,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000211",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 15,
+					"logistics": 0,
+					"power": 61,
+					"provisions": 30
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 206,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 1,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000212",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 15,
+					"logistics": 0,
+					"power": 61,
+					"provisions": 30
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 207,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 1,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000213",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 15,
+					"logistics": 0,
+					"power": 61,
+					"provisions": 30
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 208,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 1,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000214",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 15,
+					"logistics": 0,
+					"power": 61,
+					"provisions": 30
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 209,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 1,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000215",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 15,
+					"logistics": 0,
+					"power": 61,
+					"provisions": 30
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1080,
+					"logistics": 209,
+					"power": 765,
+					"provisions": 810
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": -120,
+					"logistics": 0,
+					"power": -85,
+					"provisions": -90
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000216",
+				"kind": "weekly_damage",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1088,
+					"logistics": 209,
+					"power": 765,
+					"provisions": 824
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 8,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 14
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000217",
+				"kind": "weekly_passive",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1088,
+					"logistics": 209,
+					"power": 765,
+					"provisions": 824
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000218",
+				"kind": "weekly_buildings",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1096,
+					"logistics": 209,
+					"power": 765,
+					"provisions": 824
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 8,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000219",
+				"kind": "weekly_fortress:kz_pvl_pavlodar",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1096,
+					"logistics": 209,
+					"power": 765,
+					"provisions": 836
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 12
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000220",
+				"kind": "weekly_fortress:kz_pvl_atameken",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1096,
+					"logistics": 209,
+					"power": 769,
+					"provisions": 836
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 4,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000221",
+				"kind": "weekly_fortress:kz_pvl_aksu",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1096,
+					"logistics": 209,
+					"power": 769,
+					"provisions": 848
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 12
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000222",
+				"kind": "weekly_fortress:kz_pvl_aktogay",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1096,
+					"logistics": 214,
+					"power": 769,
+					"provisions": 848
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 5,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000223",
+				"kind": "weekly_fortress:kz_pvl_sharbakty",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1096,
+					"logistics": 214,
+					"power": 771,
+					"provisions": 848
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 2,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000224",
+				"kind": "weekly_fortress:kz_pvl_akku",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			}
+		],
+		"B_positive": {
+			"K": 81,
+			"R": 0.6333333333333332,
+			"acquired_cells": [
+				"kz_pvl_h+04_-01",
+				"kz_pvl_h+01_-04",
+				"kz_pvl_h+00_+03",
+				"kz_pvl_h+04_+02",
+				"kz_pvl_h-02_-03",
+				"kz_pvl_h-01_-04",
+				"kz_pvl_h+03_+02",
+				"kz_pvl_h+02_+03",
+				"kz_pvl_h-03_+01",
+				"kz_pvl_h+04_-02",
+				"kz_pvl_h-03_-03",
+				"kz_pvl_h+05_+00",
+				"kz_pvl_h+00_-04",
+				"kz_pvl_h-04_+00",
+				"kz_pvl_h+03_+03",
+				"kz_pvl_h-04_-01",
+				"kz_pvl_h+05_-01",
+				"kz_pvl_h+01_+03",
+				"kz_pvl_h-02_+03",
+				"kz_pvl_h+03_-04"
+			],
+			"acquired_count": 20,
+			"assessment": {
+				"D": 0.0,
+				"N": 1.0,
+				"Q": 1.0,
+				"T": 1.0,
+				"bad": false,
+				"cardio": false,
+				"evaluated_days": 7,
+				"last_flex_day": -1,
+				"next_flex_day": 20822,
+				"nutrition_days": [
+					{
+						"calories": 2100,
+						"date": "2027-03-29",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-03-30",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-03-31",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-04-01",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-04-02",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-04-03",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					},
+					{
+						"calories": 2100,
+						"date": "2027-04-04",
+						"flex": false,
+						"protein_g": 120,
+						"score": 1.0
+					}
+				],
+				"validated_sets": {
+					"abs": 6,
+					"back": 12,
+					"biceps": 4,
+					"chest": 12,
+					"legs": 13,
+					"shoulders": 6,
+					"triceps": 5
+				},
+				"volume": 1.0,
+				"weekly_calories": 14700
+			},
+			"available_for_capture": 0,
+			"earned": {
+				"gold": 0,
+				"logistics": 26,
+				"power": 0,
+				"provisions": 30
+			},
+			"end": {
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_aktogay",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"resources": {
+					"gold": 1160,
+					"logistics": 209,
+					"power": 430,
+					"provisions": 790
+				},
+				"territories": 60
+			},
+			"ends_on": "2027-04-04",
+			"ledger_start": 209,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost_cells": [],
+			"lost_count": 0,
+			"lost_fortresses": [],
+			"net_territories": 20,
+			"next_flex_on": "2027-01-04",
+			"overflow": {
+				"gold": 179,
+				"logistics": 0,
+				"power": 699,
+				"provisions": 318
+			},
+			"previous_K": 73,
+			"quota_granted": 20,
+			"quota_remaining": 0,
+			"resource_rows": {
+				"gold": {
+					"building": 0,
+					"capture": 40,
+					"damage": 0,
+					"earned": 0,
+					"end": 1160,
+					"other": 0,
+					"overflow": 179,
+					"passive": 0,
+					"start": 1200
+				},
+				"logistics": {
+					"building": 0,
+					"capture": 20,
+					"damage": 0,
+					"earned": 21,
+					"end": 209,
+					"other": 0,
+					"overflow": 0,
+					"passive": 5,
+					"start": 203
+				},
+				"power": {
+					"building": 0,
+					"capture": 420,
+					"damage": 0,
+					"earned": 0,
+					"end": 430,
+					"other": 0,
+					"overflow": 699,
+					"passive": 0,
+					"start": 850
+				},
+				"provisions": {
+					"building": 0,
+					"capture": 140,
+					"damage": 0,
+					"earned": 30,
+					"end": 790,
+					"other": 0,
+					"overflow": 318,
+					"passive": 0,
+					"start": 900
+				}
+			},
+			"returned_fortresses": [],
+			"spent": {
+				"gold": 40,
+				"logistics": 20,
+				"power": 420,
+				"provisions": 140
+			},
+			"start": {
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_aktogay",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"resources": {
+					"gold": 1200,
+					"logistics": 203,
+					"power": 850,
+					"provisions": 900
+				},
+				"territories": 40
+			},
+			"starts_on": "2027-03-29",
+			"status": "active",
+			"week": 13
+		},
+		"B_positive_purchases": [
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 205,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 2,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000210",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 17,
+					"logistics": 0,
+					"power": 68,
+					"provisions": 34
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 207,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 2,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000211",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 17,
+					"logistics": 0,
+					"power": 68,
+					"provisions": 34
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 209,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 2,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000212",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 17,
+					"logistics": 0,
+					"power": 68,
+					"provisions": 34
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 211,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 2,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000213",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 17,
+					"logistics": 0,
+					"power": 68,
+					"provisions": 34
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 213,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 2,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000214",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 17,
+					"logistics": 0,
+					"power": 68,
+					"provisions": 34
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 215,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 2,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000215",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 17,
+					"logistics": 0,
+					"power": 68,
+					"provisions": 34
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 217,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 2,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000216",
+				"kind": "weekly_nutrition",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 17,
+					"logistics": 0,
+					"power": 68,
+					"provisions": 34
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 224,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 7,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000217",
+				"kind": "weekly_strength",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 44,
+					"logistics": 0,
+					"power": 217,
+					"provisions": 42
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 224,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000218",
+				"kind": "weekly_damage",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 224,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000219",
+				"kind": "weekly_passive",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 8,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 14
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 224,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000220",
+				"kind": "weekly_buildings",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 224,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000221",
+				"kind": "weekly_fortress:kz_pvl_pavlodar",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 8,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 224,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000222",
+				"kind": "weekly_fortress:kz_pvl_atameken",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 12
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 224,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000223",
+				"kind": "weekly_fortress:kz_pvl_aksu",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 4,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 224,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000224",
+				"kind": "weekly_fortress:kz_pvl_aktogay",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 12
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 229,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 5,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000225",
+				"kind": "weekly_fortress:kz_pvl_sharbakty",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1200,
+					"logistics": 229,
+					"power": 850,
+					"provisions": 900
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"detail": "Weekly settlement",
+				"id": "close-013:000226",
+				"kind": "weekly_fortress:kz_pvl_akku",
+				"operation_id": "close-013",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 2,
+					"provisions": 0
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1190,
+					"logistics": 224,
+					"power": 745,
+					"provisions": 865
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": -10,
+					"logistics": -5,
+					"power": -105,
+					"provisions": -35
+				},
+				"detail": "Мощь: база 120 − здания и Аксу 5 − логистика 10",
+				"id": "take-013-0:000227",
+				"kind": "capture",
+				"operation_id": "take-013-0",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"pricing": {
+					"base": 120,
+					"gold": 10,
+					"limit": 6,
+					"logistics": 5,
+					"logistics_discount": 10,
+					"power": 105,
+					"provisions": 35,
+					"standing_discount": 5
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1180,
+					"logistics": 219,
+					"power": 640,
+					"provisions": 830
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": -10,
+					"logistics": -5,
+					"power": -105,
+					"provisions": -35
+				},
+				"detail": "Мощь: база 120 − здания и Аксу 5 − логистика 10",
+				"id": "take-013-1:000228",
+				"kind": "capture",
+				"operation_id": "take-013-1",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"pricing": {
+					"base": 120,
+					"gold": 10,
+					"limit": 6,
+					"logistics": 5,
+					"logistics_discount": 10,
+					"power": 105,
+					"provisions": 35,
+					"standing_discount": 5
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1170,
+					"logistics": 214,
+					"power": 535,
+					"provisions": 795
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": -10,
+					"logistics": -5,
+					"power": -105,
+					"provisions": -35
+				},
+				"detail": "Мощь: база 120 − здания и Аксу 5 − логистика 10",
+				"id": "take-013-2:000229",
+				"kind": "capture",
+				"operation_id": "take-013-2",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"pricing": {
+					"base": 120,
+					"gold": 10,
+					"limit": 6,
+					"logistics": 5,
+					"logistics_discount": 10,
+					"power": 105,
+					"provisions": 35,
+					"standing_discount": 5
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1160,
+					"logistics": 209,
+					"power": 430,
+					"provisions": 760
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": -10,
+					"logistics": -5,
+					"power": -105,
+					"provisions": -35
+				},
+				"detail": "Мощь: база 120 − здания и Аксу 5 − логистика 10",
+				"id": "take-013-3:000230",
+				"kind": "capture",
+				"operation_id": "take-013-3",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"pricing": {
+					"base": 120,
+					"gold": 10,
+					"limit": 6,
+					"logistics": 5,
+					"logistics_discount": 10,
+					"power": 105,
+					"provisions": 35,
+					"standing_discount": 5
+				},
+				"version": 8
+			},
+			{
+				"balance": {
+					"gold": 1160,
+					"logistics": 209,
+					"power": 430,
+					"provisions": 790
+				},
+				"date": "2027-04-04T23:59:59Z",
+				"day": 91,
+				"delta": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 30
+				},
+				"detail": "kz_pvl_terenkol",
+				"id": "take-013-3:000231",
+				"kind": "fortress_first",
+				"operation_id": "take-013-3",
+				"overflow": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"version": 8
+			}
+		]
+	},
+	"profiles": {
+		"decline": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [],
+			"captured": 155,
+			"final": {
+				"D": 8.0,
+				"K": 5,
+				"N": -1.0,
+				"Q": -1.0,
+				"R": -1.0,
+				"T": -1.0,
+				"caps": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"captured": 0,
+				"cells": 5,
+				"fortresses": [
+					"kz_pvl_pavlodar"
+				],
+				"lost": 0,
+				"quota": 0,
+				"quota_remaining": 0,
+				"resources": {
+					"gold": 16,
+					"logistics": 280,
+					"power": 0,
+					"provisions": 28
+				},
+				"week": 156
+			},
+			"first_full": 8,
+			"fortress_losses": 10,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 152,
+				"excess": 3
+			},
+			"lost": 155,
+			"milestones": {
+				"104": {
+					"D": 8.0,
+					"K": 5,
+					"N": -1.0,
+					"Q": -1.0,
+					"R": -1.0,
+					"T": -1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 16,
+						"logistics": 280,
+						"power": 0,
+						"provisions": 28
+					},
+					"week": 104
+				},
+				"12": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 12
+				},
+				"156": {
+					"D": 8.0,
+					"K": 5,
+					"N": -1.0,
+					"Q": -1.0,
+					"R": -1.0,
+					"T": -1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 16,
+						"logistics": 280,
+						"power": 0,
+						"provisions": 28
+					},
+					"week": 156
+				},
+				"26": {
+					"D": 8.0,
+					"K": 5,
+					"N": -1.0,
+					"Q": -1.0,
+					"R": -1.0,
+					"T": -1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 16,
+						"logistics": 280,
+						"power": 0,
+						"provisions": 28
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 20,
+					"cells": 85,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1059,
+						"logistics": 150,
+						"power": 430,
+						"provisions": 760
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 8.0,
+					"K": 5,
+					"N": -1.0,
+					"Q": -1.0,
+					"R": -1.0,
+					"T": -1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 16,
+						"logistics": 280,
+						"power": 0,
+						"provisions": 28
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 5,
+			"purchase": {
+				"base_power": 3720,
+				"logistics_savings": 310,
+				"power_spent": 3260,
+				"standing_savings": 150
+			},
+			"reclaimed": 0,
+			"target_level": 0,
+			"totals": {
+				"building": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"capture": {
+					"gold": 310,
+					"logistics": 155,
+					"power": 3260,
+					"provisions": 1085
+				},
+				"damage": {
+					"gold": 2336,
+					"logistics": 0,
+					"power": 850,
+					"provisions": 2888
+				},
+				"earned": {
+					"gold": 1046,
+					"logistics": 344,
+					"power": 3950,
+					"provisions": 1685
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 1373,
+					"logistics": 167,
+					"power": 4696,
+					"provisions": 2337
+				},
+				"passive": {
+					"gold": 1216,
+					"logistics": 47,
+					"power": 0,
+					"provisions": 2056
+				}
+			}
+		},
+		"growth": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [],
+			"captured": 155,
+			"final": {
+				"D": 0.0,
+				"K": 160,
+				"N": 1.0,
+				"Q": 1.0,
+				"R": 1.0,
+				"T": 1.0,
+				"caps": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"captured": 0,
+				"cells": 160,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_bayanaul",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_zhelezinka",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 0,
+				"quota": 20,
+				"quota_remaining": 20,
+				"resources": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"week": 156
+			},
+			"first_full": 8,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost": 0,
+			"milestones": {
+				"104": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 104
+				},
+				"12": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 12
+				},
+				"156": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 156
+				},
+				"26": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 20,
+					"cells": 85,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1059,
+						"logistics": 150,
+						"power": 430,
+						"provisions": 760
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 160,
+			"purchase": {
+				"base_power": 3720,
+				"logistics_savings": 310,
+				"power_spent": 3260,
+				"standing_savings": 150
+			},
+			"reclaimed": 0,
+			"target_level": 0,
+			"totals": {
+				"building": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"capture": {
+					"gold": 310,
+					"logistics": 155,
+					"power": 3260,
+					"provisions": 1085
+				},
+				"damage": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"earned": {
+					"gold": 1046,
+					"logistics": 344,
+					"power": 3950,
+					"provisions": 1685
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 31325,
+					"logistics": 6863,
+					"power": 108448,
+					"provisions": 50865
+				},
+				"passive": {
+					"gold": 64,
+					"logistics": 47,
+					"power": 0,
+					"provisions": 40
+				}
+			}
+		},
+		"limited": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [],
+			"captured": 88,
+			"final": {
+				"D": 0.0,
+				"K": 93,
+				"N": 0.7999999999999999,
+				"Q": 0.6799999999999999,
+				"R": 0.6799999999999998,
+				"T": 0.56,
+				"caps": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"captured": 0,
+				"cells": 93,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 0,
+				"quota": 11,
+				"quota_remaining": 11,
+				"resources": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"week": 156
+			},
+			"first_full": 0,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost": 0,
+			"milestones": {
+				"104": {
+					"D": 0.0,
+					"K": 93,
+					"N": 0.7999999999999999,
+					"Q": 0.6799999999999999,
+					"R": 0.6799999999999998,
+					"T": 0.56,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 93,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 11,
+					"quota_remaining": 11,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 104
+				},
+				"12": {
+					"D": 0.0,
+					"K": 93,
+					"N": 0.7999999999999999,
+					"Q": 0.6799999999999999,
+					"R": 0.6799999999999998,
+					"T": 0.56,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 93,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 11,
+					"quota_remaining": 11,
+					"resources": {
+						"gold": 1200,
+						"logistics": 155,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 12
+				},
+				"156": {
+					"D": 0.0,
+					"K": 93,
+					"N": 0.7999999999999999,
+					"Q": 0.6799999999999999,
+					"R": 0.6799999999999998,
+					"T": 0.56,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 93,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 11,
+					"quota_remaining": 11,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 156
+				},
+				"26": {
+					"D": 0.0,
+					"K": 93,
+					"N": 0.7999999999999999,
+					"Q": 0.6799999999999999,
+					"R": 0.6799999999999998,
+					"T": 0.56,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 93,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 11,
+					"quota_remaining": 11,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 93,
+					"N": 0.7999999999999999,
+					"Q": 0.6799999999999999,
+					"R": 0.6799999999999999,
+					"T": 0.56,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 11,
+					"cells": 49,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_aktogay",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 11,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 836,
+						"logistics": 62,
+						"power": 619,
+						"provisions": 823
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 93,
+					"N": 0.7999999999999999,
+					"Q": 0.6799999999999999,
+					"R": 0.6799999999999998,
+					"T": 0.56,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 93,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 11,
+					"quota_remaining": 11,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 93,
+			"purchase": {
+				"base_power": 2112,
+				"logistics_savings": 176,
+				"power_spent": 1853,
+				"standing_savings": 83
+			},
+			"reclaimed": 0,
+			"target_level": 0,
+			"totals": {
+				"building": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"capture": {
+					"gold": 176,
+					"logistics": 88,
+					"power": 1853,
+					"provisions": 616
+				},
+				"damage": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"earned": {
+					"gold": 880,
+					"logistics": 207,
+					"power": 2543,
+					"provisions": 1190
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 22819,
+					"logistics": 2467,
+					"power": 76245,
+					"provisions": 39598
+				},
+				"passive": {
+					"gold": 96,
+					"logistics": 117,
+					"power": 0,
+					"provisions": 66
+				}
+			}
+		},
+		"recovery": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 96
+			},
+			"building_operations": [
+				{
+					"city": "kz_pvl_atameken",
+					"effect": 16,
+					"gold": 130,
+					"kind": "farm",
+					"level": 1,
+					"provisions": 15,
+					"week": 6
+				}
+			],
+			"captured": 310,
+			"final": {
+				"D": 0.0,
+				"K": 160,
+				"N": 1.0,
+				"Q": 1.0,
+				"R": 1.0,
+				"T": 1.0,
+				"caps": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"captured": 0,
+				"cells": 160,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_bayanaul",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_zhelezinka",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 0,
+				"quota": 20,
+				"quota_remaining": 20,
+				"resources": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"week": 156
+			},
+			"first_full": 8,
+			"fortress_losses": 10,
+			"fortress_returns": 10,
+			"losses_by_cause": {
+				"damage": 152,
+				"excess": 3
+			},
+			"lost": 155,
+			"milestones": {
+				"104": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 104
+				},
+				"12": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 12
+				},
+				"156": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 156
+				},
+				"26": {
+					"D": 8.0,
+					"K": 5,
+					"N": -1.0,
+					"Q": -1.0,
+					"R": -1.0,
+					"T": -1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 16,
+						"logistics": 280,
+						"power": 0,
+						"provisions": 28
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 20,
+					"cells": 85,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1059,
+						"logistics": 150,
+						"power": 430,
+						"provisions": 760
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 160,
+					"N": 1.0,
+					"Q": 1.0,
+					"R": 1.0,
+					"T": 1.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 160,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_bayanaul",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_zhelezinka",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 20,
+					"quota_remaining": 20,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 5,
+			"purchase": {
+				"base_power": 7440,
+				"logistics_savings": 620,
+				"power_spent": 6520,
+				"standing_savings": 300
+			},
+			"reclaimed": 155,
+			"target_level": 0,
+			"totals": {
+				"building": {
+					"gold": 130,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 15
+				},
+				"capture": {
+					"gold": 620,
+					"logistics": 310,
+					"power": 6520,
+					"provisions": 2170
+				},
+				"damage": {
+					"gold": 1328,
+					"logistics": 0,
+					"power": 850,
+					"provisions": 1220
+				},
+				"earned": {
+					"gold": 2567,
+					"logistics": 499,
+					"power": 8060,
+					"provisions": 3629
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 25729,
+					"logistics": 5798,
+					"power": 91273,
+					"provisions": 44515
+				},
+				"passive": {
+					"gold": 311,
+					"logistics": 47,
+					"power": 0,
+					"provisions": 416
+				}
+			}
+		},
+		"regular_losses": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [],
+			"captured": 316,
+			"final": {
+				"D": 0.5,
+				"K": 99,
+				"N": 0.6571428571428571,
+				"Q": 0.6285714285714286,
+				"R": 0.7008928571428569,
+				"T": 0.6,
+				"caps": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"captured": 0,
+				"cells": 93,
+				"fortresses": [
+					"kz_pvl_pavlodar",
+					"kz_pvl_atameken",
+					"kz_pvl_aksu",
+					"kz_pvl_ekibastuz",
+					"kz_pvl_aktogay",
+					"kz_pvl_irtyshsk",
+					"kz_pvl_terenkol",
+					"kz_pvl_sharbakty",
+					"kz_pvl_akku"
+				],
+				"lost": 6,
+				"quota": 0,
+				"quota_remaining": 0,
+				"resources": {
+					"gold": 1178,
+					"logistics": 280,
+					"power": 813,
+					"provisions": 900
+				},
+				"week": 156
+			},
+			"first_full": 0,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 228,
+				"excess": 0
+			},
+			"lost": 228,
+			"milestones": {
+				"104": {
+					"D": 0.5,
+					"K": 99,
+					"N": 0.6571428571428571,
+					"Q": 0.6285714285714286,
+					"R": 0.7008928571428569,
+					"T": 0.6,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 93,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 6,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1178,
+						"logistics": 280,
+						"power": 813,
+						"provisions": 900
+					},
+					"week": 104
+				},
+				"12": {
+					"D": 0.5,
+					"K": 99,
+					"N": 0.6571428571428571,
+					"Q": 0.6285714285714286,
+					"R": 0.7008928571428569,
+					"T": 0.6,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 94,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 6,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1178,
+						"logistics": 145,
+						"power": 813,
+						"provisions": 900
+					},
+					"week": 12
+				},
+				"156": {
+					"D": 0.5,
+					"K": 99,
+					"N": 0.6571428571428571,
+					"Q": 0.6285714285714286,
+					"R": 0.7008928571428569,
+					"T": 0.6,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 93,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 6,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1178,
+						"logistics": 280,
+						"power": 813,
+						"provisions": 900
+					},
+					"week": 156
+				},
+				"26": {
+					"D": 0.0,
+					"K": 99,
+					"N": 0.8499999999999999,
+					"Q": 0.7249999999999999,
+					"R": 0.7008928571428569,
+					"T": 0.6,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 99,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 0,
+					"quota": 12,
+					"quota_remaining": 12,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.5,
+					"K": 99,
+					"N": 0.6571428571428571,
+					"Q": 0.6285714285714286,
+					"R": 0.7008928571428571,
+					"T": 0.6,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 39,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_aktogay",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 2,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 831,
+						"logistics": 73,
+						"power": 813,
+						"provisions": 893
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.5,
+					"K": 99,
+					"N": 0.6571428571428571,
+					"Q": 0.6285714285714286,
+					"R": 0.7008928571428569,
+					"T": 0.6,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 93,
+					"fortresses": [
+						"kz_pvl_pavlodar",
+						"kz_pvl_atameken",
+						"kz_pvl_aksu",
+						"kz_pvl_ekibastuz",
+						"kz_pvl_aktogay",
+						"kz_pvl_irtyshsk",
+						"kz_pvl_terenkol",
+						"kz_pvl_sharbakty",
+						"kz_pvl_akku"
+					],
+					"lost": 6,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1178,
+						"logistics": 280,
+						"power": 813,
+						"provisions": 900
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 93,
+			"purchase": {
+				"base_power": 7584,
+				"logistics_savings": 632,
+				"power_spent": 6641,
+				"standing_savings": 311
+			},
+			"reclaimed": 221,
+			"target_level": 0,
+			"totals": {
+				"building": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"capture": {
+					"gold": 632,
+					"logistics": 316,
+					"power": 6641,
+					"provisions": 2212
+				},
+				"damage": {
+					"gold": 2323,
+					"logistics": 0,
+					"power": 1677,
+					"provisions": 1755
+				},
+				"earned": {
+					"gold": 2188,
+					"logistics": 436,
+					"power": 8737,
+					"provisions": 2793
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 20890,
+					"logistics": 2350,
+					"power": 72274,
+					"provisions": 36547
+				},
+				"passive": {
+					"gold": 1545,
+					"logistics": 116,
+					"power": 234,
+					"provisions": 1814
+				}
+			}
+		},
+		"stalled": {
+			"building_income": {
+				"gold": 0,
+				"logistics": 0,
+				"power": 0,
+				"provisions": 0
+			},
+			"building_operations": [],
+			"captured": 0,
+			"final": {
+				"D": 0.0,
+				"K": 35,
+				"N": 0.7999999999999999,
+				"Q": 0.39999999999999997,
+				"R": 0.39999999999999997,
+				"T": 0.0,
+				"caps": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"captured": 0,
+				"cells": 5,
+				"fortresses": [
+					"kz_pvl_pavlodar"
+				],
+				"lost": 0,
+				"quota": 0,
+				"quota_remaining": 0,
+				"resources": {
+					"gold": 1200,
+					"logistics": 280,
+					"power": 850,
+					"provisions": 900
+				},
+				"week": 156
+			},
+			"first_full": 0,
+			"fortress_losses": 0,
+			"fortress_returns": 0,
+			"losses_by_cause": {
+				"damage": 0,
+				"excess": 0
+			},
+			"lost": 0,
+			"milestones": {
+				"104": {
+					"D": 0.0,
+					"K": 35,
+					"N": 0.7999999999999999,
+					"Q": 0.39999999999999997,
+					"R": 0.39999999999999997,
+					"T": 0.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 104
+				},
+				"12": {
+					"D": 0.0,
+					"K": 35,
+					"N": 0.7999999999999999,
+					"Q": 0.39999999999999997,
+					"R": 0.39999999999999997,
+					"T": 0.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1200,
+						"logistics": 128,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 12
+				},
+				"156": {
+					"D": 0.0,
+					"K": 35,
+					"N": 0.7999999999999999,
+					"Q": 0.39999999999999997,
+					"R": 0.39999999999999997,
+					"T": 0.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 156
+				},
+				"26": {
+					"D": 0.0,
+					"K": 35,
+					"N": 0.7999999999999999,
+					"Q": 0.39999999999999997,
+					"R": 0.39999999999999997,
+					"T": 0.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1200,
+						"logistics": 226,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 26
+				},
+				"4": {
+					"D": 0.0,
+					"K": 35,
+					"N": 0.7999999999999999,
+					"Q": 0.39999999999999997,
+					"R": 0.39999999999999997,
+					"T": 0.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 828,
+						"logistics": 72,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 4
+				},
+				"52": {
+					"D": 0.0,
+					"K": 35,
+					"N": 0.7999999999999999,
+					"Q": 0.39999999999999997,
+					"R": 0.39999999999999997,
+					"T": 0.0,
+					"caps": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"captured": 0,
+					"cells": 5,
+					"fortresses": [
+						"kz_pvl_pavlodar"
+					],
+					"lost": 0,
+					"quota": 0,
+					"quota_remaining": 0,
+					"resources": {
+						"gold": 1200,
+						"logistics": 280,
+						"power": 850,
+						"provisions": 900
+					},
+					"week": 52
+				}
+			},
+			"minimum_after_12": 5,
+			"purchase": {
+				"base_power": 0,
+				"logistics_savings": 0,
+				"power_spent": 0,
+				"standing_savings": 0
+			},
+			"reclaimed": 0,
+			"target_level": 0,
+			"totals": {
+				"building": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"capture": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"damage": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"earned": {
+					"gold": 688,
+					"logistics": 236,
+					"power": 690,
+					"provisions": 598
+				},
+				"other": {
+					"gold": 0,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 0
+				},
+				"overflow": {
+					"gold": 15892,
+					"logistics": 856,
+					"power": 58278,
+					"provisions": 31028
+				},
+				"passive": {
+					"gold": 112,
+					"logistics": 0,
+					"power": 0,
+					"provisions": 42
+				}
+			}
+		}
+	},
+	"walls": {
+		"none": {
+			"D_retreat_cells": 5,
+			"builds": [],
+			"defense": 0,
+			"holdings_before": 40,
+			"losses_by_cause": {
+				"damage": 17,
+				"excess": 0
+			},
+			"wall_level": 0,
+			"weekly_loss": [
+				"kz_pvl_h+03_-03",
+				"kz_pvl_h+04_+00",
+				"kz_pvl_h+04_+01",
+				"kz_pvl_h-03_-02",
+				"kz_pvl_h-02_+02",
+				"kz_pvl_h+02_-03",
+				"kz_pvl_h-01_+02",
+				"kz_pvl_h-03_+00",
+				"kz_pvl_h+03_+01",
+				"kz_pvl_h-03_-01",
+				"kz_pvl_h+01_+02",
+				"kz_pvl_h+00_-03",
+				"kz_pvl_h+02_+02",
+				"kz_pvl_h-02_-02",
+				"kz_pvl_h+03_-02",
+				"kz_pvl_h-01_-03",
+				"kz_pvl_h+03_+00"
+			]
+		},
+		"walls": {
+			"D_retreat_cells": 3,
+			"builds": [
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 15,
+					"gold": 250,
+					"kind": "walls",
+					"level": 1,
+					"provisions": 15,
+					"week": 1
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 1,
+					"gold": 340,
+					"kind": "palace",
+					"level": 1,
+					"provisions": 15,
+					"week": 2
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 2,
+					"gold": 460,
+					"kind": "palace",
+					"level": 2,
+					"provisions": 25,
+					"week": 6
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 25,
+					"gold": 320,
+					"kind": "walls",
+					"level": 2,
+					"provisions": 25,
+					"week": 8
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 3,
+					"gold": 590,
+					"kind": "palace",
+					"level": 3,
+					"provisions": 38,
+					"week": 12
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 35,
+					"gold": 420,
+					"kind": "walls",
+					"level": 3,
+					"provisions": 38,
+					"week": 15
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 4,
+					"gold": 760,
+					"kind": "palace",
+					"level": 4,
+					"provisions": 52,
+					"week": 20
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 45,
+					"gold": 550,
+					"kind": "walls",
+					"level": 4,
+					"provisions": 52,
+					"week": 24
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 5,
+					"gold": 960,
+					"kind": "palace",
+					"level": 5,
+					"provisions": 70,
+					"week": 31
+				},
+				{
+					"city": "kz_pvl_pavlodar",
+					"effect": 55,
+					"gold": 720,
+					"kind": "walls",
+					"level": 5,
+					"provisions": 70,
+					"week": 36
+				}
+			],
+			"defense": 55,
+			"holdings_before": 40,
+			"losses_by_cause": {
+				"damage": 17,
+				"excess": 0
+			},
+			"wall_level": 5,
+			"weekly_loss": [
+				"kz_pvl_h+03_-03",
+				"kz_pvl_h+04_+00",
+				"kz_pvl_h+04_+01",
+				"kz_pvl_h-03_-02",
+				"kz_pvl_h-02_+02",
+				"kz_pvl_h+02_-03",
+				"kz_pvl_h-01_+02",
+				"kz_pvl_h-03_+00",
+				"kz_pvl_h+03_+01",
+				"kz_pvl_h-03_-01",
+				"kz_pvl_h+01_+02",
+				"kz_pvl_h+00_-03",
+				"kz_pvl_h+02_+02",
+				"kz_pvl_h-02_-02",
+				"kz_pvl_h+03_-02",
+				"kz_pvl_h-01_-03",
+				"kz_pvl_h+03_+00"
+			]
+		}
+	}
+}
