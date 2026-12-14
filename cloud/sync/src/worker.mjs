@@ -1,5 +1,5 @@
-import { authorize, decidePairing, issuePublisher, pairingPage, pollPairing, refreshWriter, revoke, sourceConnection, startPairing, startPhone } from "./auth.mjs";
-import { commitByRequest, finishEnrollment, readBackedPart, readHead, startEnrollment, submitCommit } from "./campaign.mjs";
+import { authorize, decidePairing, issuePublisher, pairingPage, pollPairing, refreshWriter, revoke, revokeCurrentWriter, sourceConnection, startPairing, startPhone } from "./auth.mjs";
+import { commitByRequest, confirmCheckpoint, finishEnrollment, readBackedPart, readHead, startEnrollment, submitCommit } from "./campaign.mjs";
 import { putPart, stageManifest, verifyManifest } from "./checkpoints.mjs";
 import { json, requireThat, UUID } from "./http.mjs";
 import { publicKeys } from "./witness.mjs";
@@ -37,6 +37,8 @@ async function route(request, env) {
     switch (endpoint) {
       case "GET /v1/game/weeks": return readWeeks(request,env,auth);
       case "GET /v1/game/head": return readHead(env,auth);
+      case "DELETE /v1/game/device": return revokeCurrentWriter(request,env,auth);
+      case "POST /v1/game/checkpoint/confirm": return confirmCheckpoint(request,env,auth);
       case "POST /v1/game/enrollment": return startEnrollment(request,env,auth);
       case "POST /v1/game/enrollment/complete": return finishEnrollment(request,env,auth);
       case "POST /v1/game/checkpoints": return stageManifest(request,env,auth);

@@ -211,3 +211,15 @@ export async function revoke(request, env, role) {
   requireThat(result?.role === role,409,"request_body_mismatch");
   return json({writer_epoch:result.target_epoch});
 }
+
+export async function revokeCurrentWriter(request, env, auth) {
+  const id = key(request);
+  await query(env.SYNC_DB,
+    "INSERT INTO revocations SELECT a.account_id,?,'writer',a.epoch+1 FROM accounts a " +
+    "JOIN devices d USING(account_id) WHERE a.account_id=? AND a.epoch=? " +
+    "AND d.device_id=? AND d.role='writer' AND d.revoked=0",
+    id,auth.account_id,auth.epoch,auth.device_id).run();
+  const result = await one(env.SYNC_DB,"SELECT role,target_epoch FROM revocations WHERE account_id=? AND request_id=?",auth.account_id,id);
+  requireThat(result?.role === "writer" && result.target_epoch === auth.epoch+1,409,"writer_epoch_mismatch");
+  return json({writer_epoch:result.target_epoch});
+}

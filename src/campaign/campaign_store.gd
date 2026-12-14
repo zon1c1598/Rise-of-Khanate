@@ -40,6 +40,28 @@ func primary() -> Dictionary:
 	return _read(path)
 
 
+func install_exact_weekly(content: String, expected_sha: String) -> Dictionary:
+	if weekly_engine == null or not _make_directory(path.get_base_dir()):
+		return _failure("Слот синхронизации недоступен.")
+	var temporary := path + "." + _nonce() + ".tmp"
+	if not _write_verified(temporary, content):
+		return _failure("Не удалось записать контрольную точку.")
+	var candidate := _read(temporary)
+	_known.erase(temporary)
+	var current := _read(path)
+	var same_world: bool = not current["ok"] or current["state"]["campaign_id"] == candidate.get("state", {}).get("campaign_id")
+	var protected: bool = candidate["ok"] and candidate["save_version"] == SaveDocument.WEEKLY_VERSION \
+		and same_world and current["token"] == expected_sha
+	if protected and current["token"] != candidate["token"] and current["exists"]:
+		protected = _back_up_previous(current) if current["ok"] else _preserve_invalid(current)
+	if not protected or _file_token(path) != expected_sha or not _replace(temporary, path):
+		_remove(temporary)
+		return _failure("Контрольная точка не прошла воспроизведение или слот изменился.")
+	candidate["path"] = path
+	_known[path] = candidate
+	return candidate
+
+
 func backups() -> Array[Dictionary]:
 	var candidates: Array[Dictionary] = []
 	var latest := _read(path + ".bak")

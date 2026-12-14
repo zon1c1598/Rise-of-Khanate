@@ -13,7 +13,9 @@ const GROUP_PLAN := {"back":12, "chest":12, "legs":13, "shoulders":6, "biceps":4
 const DAY_SECONDS := 86400
 
 
-static func evaluate(days: Array, training: Variant, sets: Variant, first_day: int, next_flex: int) -> Dictionary:
+static func evaluate(days: Array, training: Variant, sets: Variant, first_day: int, next_flex: int,
+		threshold_exceeded: Variant = null) -> Dictionary:
+	var supplied := threshold_exceeded is bool
 	if days.size() != 7 or not _score(training) or not sets is Dictionary or sets.size() != GROUP_PLAN.size():
 		return {}
 	var counted := 0
@@ -29,33 +31,40 @@ static func evaluate(days: Array, training: Variant, sets: Variant, first_day: i
 	var last_flex := -1
 	for index in days.size():
 		var day: Variant = days[index]
-		if not day is Dictionary or not day.get("flex") is bool 				or not TerritoryCampaign.bounded_integer(day.get("calories"), 0, 1000000) 				or not TerritoryCampaign.bounded_integer(day.get("protein_g"), 0, 1000000):
+		if not day is Dictionary or not day.get("flex") is bool:
+			return {}
+		if supplied and (not day.get("neutral") is bool or (day["neutral"] and not day["flex"])):
+			return {}
+		if not supplied and (not TerritoryCampaign.bounded_integer(day.get("calories"), 0, 1000000) \
+				or not TerritoryCampaign.bounded_integer(day.get("protein_g"), 0, 1000000)):
 			return {}
 		var date_index := first_day + index
-		var entry := {"date":date(date_index), "calories":int(day["calories"]),
-			"protein_g":int(day["protein_g"]), "flex": bool(day["flex"]), "score":null}
+		var entry := {"date":date(date_index), "calories":null if supplied else int(day["calories"]),
+			"protein_g":null if supplied else int(day["protein_g"]), "flex": bool(day["flex"]), "score":null}
 		if day["flex"]:
 			if date_index < next_flex:
 				return {}
 			next_flex = date_index + FLEX_INTERVAL
 			last_flex = date_index
 		# A flex day above the threshold is evaluated as an ordinary bad day.
-		if day["flex"] and day["calories"] <= FLEX_THRESHOLD:
+		var neutral: bool = day["neutral"] if supplied else day["flex"] and day["calories"] <= FLEX_THRESHOLD
+		if neutral:
 			calories += DAILY_TARGET
 		else:
 			var score: Variant = day.get("score")
-			if not _score(score) or (day["flex"] and day["calories"] > FLEX_THRESHOLD and score >= 0):
+			if not _score(score) or (day["flex"] and score >= 0):
 				return {}
 			entry["score"] = float(score)
 			scored.append(float(score))
-			calories += int(day["calories"])
+			if not supplied:
+				calories += int(day["calories"])
 			damage += maxf(0.0, -float(score))
 			bad = bad or score < 0.0
 		report_days.append(entry)
 	var nutrition := mean(scored)
 	return {"N":nutrition, "T":float(training), "Q":0.5 * (nutrition + float(training)), "D":damage,
-		"bad":bad or calories > WEEKLY_THRESHOLD, "nutrition_days":report_days,
-		"weekly_calories":calories, "evaluated_days":scored.size(), "validated_sets":sets.duplicate(),
+		"bad":bad or (threshold_exceeded if supplied else calories > WEEKLY_THRESHOLD), "nutrition_days":report_days,
+		"weekly_calories":null if supplied else calories, "evaluated_days":scored.size(), "validated_sets":sets.duplicate(),
 		"volume":float(counted) / 58.0, "cardio":false, "next_flex_day":next_flex,
 		"last_flex_day":last_flex}
 

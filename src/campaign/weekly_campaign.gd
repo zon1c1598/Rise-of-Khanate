@@ -143,7 +143,7 @@ func _close(candidate: Dictionary, action: Dictionary) -> String:
 		if not days is Array or not action.get("cardio") is bool:
 			return "assessment"
 		var score := WeeklyModel.evaluate(days, action.get("training_score"), action.get("validated_sets"),
-			starts, candidate["flex"]["next_day"])
+			starts, candidate["flex"]["next_day"], action.get("nutrition_threshold_exceeded"))
 		if score.is_empty():
 			return "assessment"
 		score["cardio"] = action["cardio"]
