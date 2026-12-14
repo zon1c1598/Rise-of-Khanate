@@ -1,4 +1,4 @@
-import { authorize, decidePairing, issuePublisher, pairingPage, pollPairing, refreshWriter, revoke, startPairing, startPhone } from "./auth.mjs";
+import { authorize, decidePairing, issuePublisher, pairingPage, pollPairing, refreshWriter, revoke, sourceConnection, startPairing, startPhone } from "./auth.mjs";
 import { commitByRequest, finishEnrollment, readBackedPart, readHead, startEnrollment, submitCommit } from "./campaign.mjs";
 import { putPart, stageManifest, verifyManifest } from "./checkpoints.mjs";
 import { json, requireThat, UUID } from "./http.mjs";
@@ -26,6 +26,7 @@ async function route(request, env) {
     case "POST /v1/pairing/token": return pollPairing(request,env);
     case "POST /v1/tokens/refresh": return refreshWriter(request,env);
     case "POST /v1/source/session": return issuePublisher(request,env);
+    case "GET /v1/source/connection": return sourceConnection(request,env);
     case "DELETE /v1/devices/writer": return revoke(request,env,"writer");
     case "DELETE /v1/devices/publisher": return revoke(request,env,"publisher");
     case "GET /v1/keys": return json(await publicKeys(env));
