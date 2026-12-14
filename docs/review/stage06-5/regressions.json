@@ -1,0 +1,111 @@
+[
+  {
+    "suite": "tests/test_atlas.gd",
+    "exit_code": 0,
+    "passed": 85,
+    "total": 85
+  },
+  {
+    "suite": "tests/test_balance.gd",
+    "exit_code": 0,
+    "passed": 92,
+    "total": 92
+  },
+  {
+    "suite": "tests/test_balance_ui.gd",
+    "exit_code": 0,
+    "passed": 9,
+    "total": 9
+  },
+  {
+    "suite": "tests/test_campaign_ui.gd",
+    "exit_code": 0,
+    "passed": 33,
+    "total": 33
+  },
+  {
+    "suite": "tests/test_construction.gd",
+    "exit_code": 0,
+    "passed": 74,
+    "total": 74
+  },
+  {
+    "suite": "tests/test_construction_ui.gd",
+    "exit_code": 0,
+    "passed": 7,
+    "total": 7
+  },
+  {
+    "suite": "tests/test_economy.gd",
+    "exit_code": 0,
+    "passed": 62,
+    "total": 62
+  },
+  {
+    "suite": "tests/test_economy_ui.gd",
+    "exit_code": 0,
+    "passed": 14,
+    "total": 14
+  },
+  {
+    "suite": "tests/test_save_reliability.gd",
+    "exit_code": 0,
+    "passed": 76,
+    "total": 76
+  },
+  {
+    "suite": "tests/test_save_ui.gd",
+    "exit_code": 0,
+    "passed": 16,
+    "total": 16
+  },
+  {
+    "suite": "tests/test_settlement_anchors.gd",
+    "exit_code": 0,
+    "passed": null,
+    "total": null,
+    "summary": "VIS-001 after | 11 settlements | 722 samples | max drift 0.0000 screen px"
+  },
+  {
+    "suite": "tests/test_settlement_layout.gd",
+    "exit_code": 0,
+    "passed": 59,
+    "total": 59
+  },
+  {
+    "suite": "tests/test_territory.gd",
+    "exit_code": 0,
+    "passed": 55,
+    "total": 55
+  },
+  {
+    "suite": "tests/test_weekly_campaign.gd",
+    "exit_code": 0,
+    "passed": 47,
+    "total": 47
+  },
+  {
+    "suite": "tests/test_weekly_chronicle.gd",
+    "exit_code": 0,
+    "passed": 29,
+    "total": 29
+  },
+  {
+    "suite": "tests/test_weekly_saves.gd",
+    "exit_code": 0,
+    "passed": 33,
+    "total": 33
+  },
+  {
+    "suite": "tests/simulate_balance_v1_audit.gd",
+    "exit_code": 0,
+    "passed": 130,
+    "total": 130
+  },
+  {
+    "suite": "tests/test_geography.py",
+    "exit_code": 0,
+    "passed": 14,
+    "total": 14
+  }
+]

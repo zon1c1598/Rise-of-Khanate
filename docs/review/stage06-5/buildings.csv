@@ -1,0 +1,8 @@
+policy,target_level,first_full,gold_cost_including_palace,provisions_cost_including_palace,credited_gold,credited_provisions,credited_logistics,capture_power,standing_discount,logistics_discount
+none,0,8,0,0,0,0,0,3260,150,310
+palace,5,8,3110,200,0,0,0,3260,150,310
+farm,5,8,4555,400,0,32,0,3260,150,310
+barracks,5,8,5380,400,0,0,0,3050,360,310
+market,5,8,4830,400,830,0,0,3260,150,310
+walls,5,8,5370,400,0,0,0,3260,150,310
+stable,5,8,4805,400,0,0,76,3260,150,310
