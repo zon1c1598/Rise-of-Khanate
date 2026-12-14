@@ -17,7 +17,10 @@ assert.ok(godot && existsSync(join(workout, "package.json")), "Укажите RO
 const evidence = process.env.ROK_EVIDENCE ? resolve(process.env.ROK_EVIDENCE) : null;
 const scratch = await mkdtemp(join(tmpdir(), "rok85-e2e-"));
 const requireWorkout = createRequire(join(workout, "package.json"));
-const { chromium, devices } = requireWorkout("playwright");
+if (!process.env.PLAYWRIGHT_BROWSERS_PATH && existsSync(join(workout, ".audit-playwright"))) {
+  process.env.PLAYWRIGHT_BROWSERS_PATH = join(workout, ".audit-playwright");
+}
+const { chromium, devices, webkit } = requireWorkout("playwright");
 const { build, preview } = await import(pathToFileURL(requireWorkout.resolve("vite")).href);
 const children = [];
 const observations = [];
@@ -132,6 +135,11 @@ try {
   await status("Ожидаем подключения компьютера");
 
   let pc = await launch(1366, 768);
+  const obsolete = await pc("pair");
+  assert.ok(obsolete.qr);
+  await worker.db.prepare("UPDATE pairing_requests SET expires_at_ms=0 WHERE state='pending'").run();
+  await until(async () => /истёк/.test((await pc("state")).message), "просрочка кода");
+  await shot(pc, "08-godot-pair-expired-1366", 1366, 768);
   const pair = async () => {
     const challenge = await pc("pair");
     assert.ok(challenge.qr && /^[\w-]{12}$/.test(challenge.code), challenge.message);
@@ -162,6 +170,9 @@ try {
   assert.equal(rated.weeks, 1);
   assert.equal(rated.quota, 12);
   assert.ok(rated.resources.gold > genesis.resources.gold);
+  assert.equal(rated.summary_week, 1);
+  await shot(pc, "09-godot-week-summary-1366", 1366, 768);
+  await pc("report");
   if (evidence) {
     const viewport = page.viewportSize();
     await page.setViewportSize({ width: viewport.width, height: 940 });
@@ -170,7 +181,10 @@ try {
     await page.setViewportSize(viewport);
   }
   assert.equal((await publish(firstEvent.data, firstEvent.key)).status(), 200);
-  assert.equal((await pc("sync")).hash, rated.hash);
+  const replay = await pc("sync");
+  assert.equal(replay.hash, rated.hash);
+  assert.equal(replay.summary_week, 0);
+  await pc("map");
   const capture = observe("Завоевание", await pc("capture", { quantity: 5 }));
   assert.equal(capture.holdings, 10);
   const farm = observe("Строительство", await pc("build"));
@@ -216,6 +230,8 @@ try {
   assert.deepEqual(backlog.archive[2].start, backlog.archive[2].end);
   assert.equal(backlog.archive[2].status, "frozen");
   assert.match(backlog.message, /2025-01-27/);
+  assert.equal(backlog.summary_week, 2);
+  await pc("map");
   observations.push({ label:"Отчёты", archive:backlog.archive });
 
   offline = true;
@@ -236,15 +252,30 @@ try {
   const restored = observe("Восстановление из R2", await pc("sync"));
   assert.equal(restored.hash, backlog.hash);
   assert.equal(restored.weeks, 3);
+  assert.equal(restored.summary_week, 0, "a rolled back slot does not repeat the shown summary");
   await pc("map");
   await shot(pc, "05-godot-recovered-1920", 1920, 1080);
   await pc("chronicle");
   await shot(pc, "06-godot-chronicle-1920", 1920, 1080);
+  await pc("chart");
+  await shot(pc, "12-godot-chart-1920", 1920, 1080);
   await pc("map");
   await pc("menu");
   await shot(pc, "07-godot-sync-1920", 1920, 1080);
 
+  const collision = { ...firstEvent.data, event_id: randomUUID(), week_start: "2025-02-10" };
+  collision.rating = { ...collision.rating, days: collision.rating.days.map((day, index) =>
+    ({ ...day, date: "2025-02-" + (10 + index) })) };
+  assert.equal((await publish(collision)).status(), 200);
+  await page.getByLabel("Понедельник недели").fill("2025-02-10");
+  await page.getByLabel("Тестовый сценарий").selectOption("recovery");
+  await page.getByRole("button", { name: "Добавить тестовую неделю" }).click();
+  await page.getByText("Очередь остановлена для сверки", { exact:true }).waitFor();
+  await page.getByText(/Исходное сообщение и следующие недели сохранены/).waitFor();
+  if (evidence) await page.getByRole("alert").filter({ hasText:"Очередь остановлена" }).screenshot({
+    path: join(evidence, "10-workout-conflict.png"), scale:"css" });
   await page.getByRole("button", { name: "Отключить компьютер" }).click();
+  await page.getByRole("button", { name: "Подтвердить отключение" }).click();
   await status("Ожидаем подключения компьютера");
   const revoked = observe("Отзыв в Workout RPG", await pc("sync"));
   assert.equal(revoked.linked, false);
@@ -255,8 +286,9 @@ try {
   assert.equal(disconnected.linked, false);
   assert.equal(disconnected.hash, backlog.hash);
   await pc("quit");
+  if (process.env.ROK_WEBKIT === "1") await checkWebKit(outDir);
   if (evidence) await writeFile(join(evidence, "states.json"), JSON.stringify(observations, null, 2) + "\n");
-  console.log("Stage 8.5 browser → Worker/D1/R2 → Godot: passed");
+  console.log("Stage 8.6 browser → Worker/D1/R2 → Godot: passed");
 } finally {
   process.chdir(project);
   for (const child of children) if (child.exitCode === null) child.kill();
@@ -264,4 +296,52 @@ try {
   if (vite) await new Promise(resolve => vite.httpServer.close(resolve));
   if (worker) await worker.close();
   await rm(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
+}
+
+async function checkWebKit(outDir) {
+  const origin = "https://localhost:48186";
+  const key = join(scratch, "webkit-key.pem");
+  const cert = join(scratch, "webkit-cert.pem");
+  const openssl = process.env.ROK_OPENSSL ?? "C:/Program Files/Git/usr/bin/openssl.exe";
+  execFileSync(openssl, ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj", "/CN=localhost",
+    "-addext", "subjectAltName=DNS:localhost", "-keyout", key, "-out", cert],
+    { env: { ...process.env, MSYS2_ARG_CONV_EXCL: "*" }, windowsHide: true, stdio: "ignore" });
+  const fixture = await startWorkoutWorker({ origin, port: 8788 });
+  let secure, safari;
+  try {
+    secure = await preview({ configFile:false, logLevel:"error", build:{ outDir }, preview:{
+      host:"localhost", port:48186, strictPort:true, cors:false,
+      https:{ key:await readFile(key), cert:await readFile(cert) },
+      proxy:{ "^/(v1/|pair(?:\\?|$))":{ target:"http://127.0.0.1:8788", changeOrigin:false } },
+    } });
+    safari = await webkit.launch();
+    const phone = await safari.newContext({ ...devices["iPhone 13"], ignoreHTTPSErrors:true });
+    const page = await phone.newPage();
+    await page.goto(origin + "/rpg/#settings");
+    await page.getByLabel("Ключ тестового входа").fill(fixture.bootstrap);
+    await page.getByRole("button", {name:"Войти в тестовый аккаунт"}).click();
+    await page.getByText("Ожидаем подключения компьютера", {exact:true}).waitFor();
+    const started = await page.request.post(origin + "/v1/pairing", {data:{device_label:"Rise of Khanate · Windows"}});
+    assert.equal(started.status(), 201);
+    const challenge = await started.json();
+    await page.getByLabel("Код или QR-ссылка компьютера").fill(challenge.verification_uri_complete);
+    await page.getByRole("button", {name:"Открыть подтверждение QR"}).click();
+    await page.getByRole("button", {name:"Подтвердить", exact:true}).click();
+    await page.getByText("Привязка подтверждена").waitFor();
+    const redeemed = await page.request.post(origin + "/v1/pairing/token", {data:{device_code:challenge.device_code}});
+    assert.equal((await redeemed.json()).status, "approved");
+    await page.goto(origin + "/rpg/#settings");
+    await page.getByText("Устройство подключено", {exact:true}).waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.getByRole("button", {name:"Отключить компьютер"}).click();
+    if (evidence) await page.getByRole("group", {name:"Подтверждение отключения"}).screenshot({
+      path:join(evidence, "11-workout-webkit-iphone.png"), scale:"css" });
+    await page.getByRole("button", {name:"Подтвердить отключение"}).click();
+    await page.getByText("Ожидаем подключения компьютера", {exact:true}).waitFor();
+    console.log("WebKit · профиль iPhone 13 · привязка и отзыв: прошли");
+  } finally {
+    await safari?.close();
+    if (secure) await new Promise(resolveClose => secure.httpServer.close(resolveClose));
+    await fixture.close();
+  }
 }

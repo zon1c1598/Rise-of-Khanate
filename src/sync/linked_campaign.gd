@@ -11,6 +11,7 @@ const JOURNAL := ROOT + "/pending.json"
 const KEY := ROOT + "/public-key.json"
 const RECEIPTS := ROOT + "/receipts"
 const LAST_SYNC := ROOT + "/last-sync.json"
+const ALMATY_OFFSET := 5 * 3600
 
 var authority := SyncAuthority.new()
 var transport := SyncTransport.new()
@@ -23,6 +24,8 @@ var busy := false
 var available := false
 var status := ""
 var last_sync := ""
+var device_name := ""
+var waiting_weeks := -1
 var _instance := TCPServer.new()
 
 
@@ -91,16 +94,21 @@ func _note(message: String) -> void:
 
 func _problem(reply: Dictionary) -> Dictionary:
 	online = reply.get("status", 0) not in [0, 401, 403] and reply.get("status", 0) < 500
-	var message := "Worker временно недоступен. Сохранённое государство доступно для просмотра."
+	var message := "Сервер временно недоступен. Сохранённое государство доступно для просмотра."
 	match reply.get("status", 0):
 		401, 403:
-			message = "Связь с компьютером отозвана или истекла. Выполните привязку."
+			message = "Сессия истекла. Привяжите компьютер снова."
+			if reply.get("code") == "writer_revoked":
+				message = "Доступ отозван. Подтверждённое государство доступно для просмотра."
+			device_name = ""
 		409:
-			message = "Голова или редакция изменилась. Сверьте состояние с сервером."
+			message = "Состояние кампании или редакция недели изменились. Синхронизируйте снова."
 		404:
 			message = "Данные пока недоступны."
 		422:
-			message = "Worker отклонил данные операции."
+			message = "Сервер не смог подтвердить эту операцию."
+		0:
+			message = "Нет связи со стендом. Карта и летопись доступны, игровой ход приостановлен."
 	if reply.get("code") == "vault":
 		message = "Не удалось сохранить полномочия Windows. Выполните привязку снова."
 	return _fail(message)
@@ -148,6 +156,10 @@ func _synchronize(first_week: String) -> void:
 		_fail("Журнал незавершённой операции повреждён. Требуется восстановление.")
 		return
 	var response := await transport.game("/head")
+	if response["status"] in [200, 404] and device_name.is_empty():
+		var device := await transport.game("/device")
+		if device["status"] == 200 and device["body"].get("label") is String:
+			device_name = device["body"]["label"]
 	if response["status"] == 404 and response["code"] == "no_enrollment" and active.is_empty():
 		online = true
 		if local_pending.is_empty() and first_week.is_empty():
@@ -173,9 +185,19 @@ func _synchronize(first_week: String) -> void:
 	var entries: Dictionary = feed["entries"]
 	while true:
 		var next: String = head["next_week"]
+		waiting_weeks = 0
+		for monday: String in entries:
+			if monday >= next:
+				waiting_weeks += 1
 		var packet: Dictionary = entries.get(next, {})
 		if packet.is_empty() or packet["status"] == "pending":
-			_note("Ожидаем данные за неделю с %s." % next)
+			# Asia/Almaty has used UTC+05 since 2024. This display check is only
+			# for the current period. The Worker validates every historical date.
+			var closes := (SyncWire.day(next) + 7) * WeeklyModel.DAY_SECONDS - ALMATY_OFFSET
+			if packet.is_empty() and waiting_weeks == 0 and Time.get_unix_time_from_system() < closes:
+				_note("Все данные актуальны.")
+			else:
+				_note("Ожидаем данные за неделю с %s." % next)
 			return
 		var period := session.weekly_period()
 		if period["starts_on"] != next:
@@ -185,6 +207,12 @@ func _synchronize(first_week: String) -> void:
 		var result := await _prepare_and_send(command, int(packet["revision"]), session.presentation)
 		if not result["ok"] or not await _refresh_head():
 			return
+
+
+static func calendar_monday() -> int:
+	var local_seconds := int(Time.get_unix_time_from_system()) + ALMATY_OFFSET
+	var weekday: int = Time.get_datetime_dict_from_unix_time(local_seconds)["weekday"]
+	return local_seconds / WeeklyModel.DAY_SECONDS - posmod(weekday - 1, 7)
 
 
 func perform(command: Dictionary, view: Dictionary) -> Dictionary:
@@ -437,7 +465,8 @@ func _refresh_head() -> bool:
 func _use_head(server: Dictionary) -> bool:
 	if server.get("status") != "ready":
 		online = false
-		_fail("Сервер ожидает квитанцию или удерживает кампанию для восстановления.")
+		_fail("Сервер готовит подтверждение. Повторите сверку." if server.get("status") == "pending_witness" \
+			else "Требуется восстановление кампании. Доступна последняя подтверждённая карта.")
 		return false
 	var receipt: Variant = server.get("receipt")
 	if not SyncWire.valid_receipt(receipt) or receipt["world_id"] != server.get("world_id") \

@@ -73,7 +73,13 @@ export async function pairingPage(request, env) {
   const row = await one(env.SYNC_DB,
     "SELECT label FROM pairing_requests WHERE user_code_hash=? AND state='pending' AND expires_at_ms>?",
     await digest(code), Date.now());
-  requireThat(row, 404, "pairing_not_pending");
+  if (!row) {
+    return new Response('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>Код привязки недействителен</title><main><h1>Код больше не действует</h1>' +
+      '<p>Откройте синхронизацию в игре и создайте новый код.</p><a href="/rpg/#settings">Вернуться в Workout RPG</a></main></html>',
+      {status:404,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Referrer-Policy":"no-referrer",
+        "Content-Security-Policy":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"}});
+  }
   const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   const nonce = secret(18);
   return new Response('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -86,11 +92,12 @@ export async function pairingPage(request, env) {
     '<main id="pair" data-code="' + escape(code) + '" data-csrf="' + escape(session.csrf) +
     '"><h1>Привязка компьютера</h1><p>Сверьте код на компьютере.</p><p>' + escape(row.label) +
     '<br><code>' + escape(code) + '</code></p><button id="yes">Подтвердить</button> <button id="no">Отклонить</button>' +
-    '<p id="status" role="status"></p></main><script nonce="' + nonce + '">' +
+    '<p id="status" role="status"></p><a href="/rpg/#settings" style="color:inherit">Вернуться в Workout RPG</a></main><script nonce="' + nonce + '">' +
     'const root = document.querySelector("#pair"); async function decide(approve) {' +
     'document.querySelectorAll("button").forEach(b=>b.disabled=true); let message="Не удалось отправить решение";' +
     'try { const r=await fetch("/v1/pairing/decision",{method:"POST",headers:{"Content-Type":"application/json","X-CSRF-Token":root.dataset.csrf},' +
     'body:JSON.stringify({user_code:root.dataset.code,approve})}); if(r.ok) message=approve?"Привязка подтверждена":"Привязка отклонена";' +
+    'else if(r.status===409 || r.status===404) message="Код больше не действует. Создайте новый код в игре.";' +
     '} catch {} document.querySelector("#status").textContent=message; }' +
     'document.querySelector("#yes").onclick=()=>decide(true);document.querySelector("#no").onclick=()=>decide(false);</script></html>', {
     headers: {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer",
@@ -197,16 +204,34 @@ export async function refreshWriter(request, env) {
       " SELECT ?,account_id,device_id,family_id,ordinal+1,writer_epoch,expires_at_ms FROM refresh_tokens WHERE token_hash=? AND claim=?",
       await digest(refresh), hash, claim)
   ]);
-  requireThat(changed.meta.changes === 1, 401, "expired_or_consumed_refresh");
+  if (changed.meta.changes !== 1) {
+    const current = await one(db,"SELECT d.revoked,a.epoch,t.writer_epoch FROM refresh_tokens t " +
+      "JOIN devices d USING(account_id,device_id) JOIN accounts a USING(account_id) WHERE t.token_hash=?",hash);
+    requireThat(current && !current.revoked && current.epoch === current.writer_epoch,401,
+      current ? "writer_revoked" : "expired_or_consumed_refresh");
+    requireThat(false,401,"expired_or_consumed_refresh");
+  }
   return json({status:"approved",access_token:access,refresh_token:refresh,expires_in:ACCESS_SECONDS});
+}
+
+export async function currentWriter(env, auth) {
+  const row = await one(env.SYNC_DB,"SELECT p.label FROM pairing_requests p JOIN devices d ON " +
+    "d.device_id=p.device_id AND d.account_id=p.account_id WHERE d.account_id=? AND d.device_id=? AND d.revoked=0",
+    auth.account_id,auth.device_id);
+  requireThat(row,401,"writer_revoked");
+  return json({label:row.label});
 }
 
 export async function revoke(request, env, role) {
   const session = await phone(request, env);
   const requestId = key(request);
   const db = env.SYNC_DB;
-  await query(db, "INSERT OR IGNORE INTO revocations SELECT account_id,?,?,epoch+? FROM accounts WHERE account_id=?",
-    requestId, role, role === "writer" ? 1 : 0, session.account_id).run();
+  const expected = role === "writer" ? request.headers.get("x-writer-id") : null;
+  if (expected !== null) match(expected,UUID,"invalid_device");
+  await query(db, "INSERT OR IGNORE INTO revocations SELECT account_id,?,?,epoch+? FROM accounts WHERE account_id=? " +
+    "AND (? IS NULL OR EXISTS(SELECT 1 FROM devices d WHERE d.account_id=accounts.account_id AND d.device_id=? " +
+    "AND d.role='writer' AND d.revoked=0))",
+    requestId, role, role === "writer" ? 1 : 0, session.account_id, expected, expected).run();
   const result = await one(db,"SELECT role,target_epoch FROM revocations WHERE account_id=? AND request_id=?", session.account_id, requestId);
   requireThat(result?.role === role,409,"request_body_mismatch");
   return json({writer_epoch:result.target_epoch});

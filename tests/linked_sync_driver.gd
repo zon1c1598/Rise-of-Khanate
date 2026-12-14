@@ -85,6 +85,8 @@ func _act(request: Dictionary) -> Dictionary:
 		"disconnect":
 			await _atlas._disconnect()
 		"map":
+			while _atlas._summary_week > 0:
+				_atlas._dismiss_summary()
 			if is_instance_valid(_atlas._chronicle):
 				_atlas._close_weekly_chronicle()
 			_atlas.hud.menu_overlay.hide()
@@ -92,8 +94,12 @@ func _act(request: Dictionary) -> Dictionary:
 			_atlas.hud.menu_overlay.hide()
 			_atlas._on_menu_action(&"chronicle")
 			_atlas._chronicle.show_tab(1)
+		"chart":
+			_atlas._chronicle.show_tab(3)
 		"menu":
 			_atlas._open_menu()
+		"report":
+			_atlas._show_full_report()
 		"shot":
 			await process_frame
 			await RenderingServer.frame_post_draw
@@ -112,6 +118,7 @@ func _act(request: Dictionary) -> Dictionary:
 		"message":sync.status, "pending":FileAccess.file_exists(LinkedCampaign.JOURNAL),
 		"hash":sync.active.get("checkpoint_sha256", ""), "slot":ProjectSettings.globalize_path(LinkedCampaign.SLOT),
 		"weeks":reports.size(), "holdings":holdings.size(), "resources":state.get("resources", {}),
+		"summary_week":_atlas._summary_week,
 		"fortresses":fortresses, "generation":sync.generation,
 		"quota":weekly.get("snapshot", {}).get("limits", {}).get("remaining", 0),
 		"archive":reports.map(func(row: Dictionary) -> Dictionary:
