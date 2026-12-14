@@ -1,10 +1,11 @@
-import { randomBytes, randomUUID, webcrypto } from "node:crypto";
+import { createHash, randomBytes, randomUUID, webcrypto } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { Readable } from "node:stream";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { Miniflare } from "miniflare";
+import { canonical } from "../src/http.mjs";
 
 export const ORIGIN = "http://localhost:48184";
 
@@ -24,7 +25,7 @@ export function migrationStatements(sql) {
   return statements;
 }
 
-export async function startWorkoutWorker({ origin = ORIGIN, port = 8787 } = {}) {
+export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropResponse = () => false } = {}) {
   const publicUrl = new URL(origin);
   if (publicUrl.hostname !== "localhost" || !["http:", "https:"].includes(publicUrl.protocol)
       || publicUrl.origin !== origin) throw new Error("Use a localhost origin for the synthetic Worker");
@@ -35,6 +36,8 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787 } = {}) 
     webcrypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]),
   ]);
   const privateKey = await webcrypto.subtle.exportKey("jwk", keys.privateKey);
+  const {kty, crv, x, y} = privateKey;
+  const keyId = createHash("sha256").update(canonical({kty, crv, x, y})).digest("hex").slice(0,32);
   const mf = new Miniflare({
     modules: true, script: bundle.outputFiles[0].text, compatibilityDate: "2025-12-10",
     compatibilityFlags: ["nodejs_compat"], d1Databases: ["SYNC_DB"], r2Buckets: ["WITNESS"],
@@ -63,6 +66,11 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787 } = {}) 
           init.duplex = "half";
         }
         const response = await mf.dispatchFetch(origin + url, init);
+        if (dropResponse(method, url, response.status)) {
+          await response.arrayBuffer();
+          reply.destroy();
+          return;
+        }
         reply.writeHead(response.status, Object.fromEntries(response.headers));
         if (response.body) Readable.fromWeb(response.body).pipe(reply);
         else reply.end();
@@ -75,7 +83,7 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787 } = {}) 
       server.once("error", reject);
       server.listen(port, "127.0.0.1", resolve);
     });
-    return { bootstrap, db, close: async () => {
+    return { bootstrap, db, keyId, close: async () => {
       await new Promise((resolve) => server.close(resolve));
       await mf.dispose();
     } };
@@ -88,6 +96,7 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787 } = {}) 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const local = await startWorkoutWorker();
   console.log("Изолированный Worker для " + ORIGIN);
+  console.log("Открытый идентификатор ключа Godot (--sync-key-id=): " + local.keyId);
   console.log("Тестовый ключ этого запуска: " + local.bootstrap);
   for (const signal of ["SIGINT", "SIGTERM"]) process.once(signal, () => void local.close());
 }

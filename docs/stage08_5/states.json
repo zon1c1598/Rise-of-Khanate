@@ -1,0 +1,358 @@
+[
+  {
+    "label": "Основание",
+    "holdings": 5,
+    "resources": {
+      "gold": 400,
+      "logistics": 44,
+      "power": 160,
+      "provisions": 260
+    },
+    "weeks": 0,
+    "quota": 0,
+    "online": true,
+    "generation": 1,
+    "fortresses": [
+      "kz_pvl_pavlodar"
+    ],
+    "message": "Ожидаем данные за неделю с 2025-01-06."
+  },
+  {
+    "label": "Недельный рост",
+    "holdings": 5,
+    "resources": {
+      "gold": 547,
+      "logistics": 90,
+      "power": 703,
+      "provisions": 502
+    },
+    "weeks": 1,
+    "quota": 12,
+    "online": true,
+    "generation": 2,
+    "fortresses": [
+      "kz_pvl_pavlodar"
+    ],
+    "message": "Ожидаем данные за неделю с 2025-01-13."
+  },
+  {
+    "label": "Завоевание",
+    "holdings": 10,
+    "resources": {
+      "gold": 537,
+      "logistics": 90,
+      "power": 595,
+      "provisions": 497
+    },
+    "weeks": 1,
+    "quota": 7,
+    "online": true,
+    "generation": 3,
+    "fortresses": [
+      "kz_pvl_pavlodar",
+      "kz_pvl_atameken",
+      "kz_pvl_aksu"
+    ],
+    "message": "Состояние подтверждено сервером."
+  },
+  {
+    "label": "Строительство",
+    "holdings": 10,
+    "resources": {
+      "gold": 407,
+      "logistics": 90,
+      "power": 595,
+      "provisions": 482
+    },
+    "weeks": 1,
+    "quota": 7,
+    "online": true,
+    "generation": 4,
+    "fortresses": [
+      "kz_pvl_pavlodar",
+      "kz_pvl_atameken",
+      "kz_pvl_aksu"
+    ],
+    "message": "Состояние подтверждено сервером."
+  },
+  {
+    "label": "Обоз после потери ответа",
+    "holdings": 10,
+    "resources": {
+      "gold": 407,
+      "logistics": 90,
+      "power": 595,
+      "provisions": 482
+    },
+    "weeks": 1,
+    "quota": 7,
+    "online": false,
+    "generation": 4,
+    "fortresses": [
+      "kz_pvl_pavlodar",
+      "kz_pvl_atameken",
+      "kz_pvl_aksu"
+    ],
+    "message": "Подтверждение операции ещё не получено. Повторите синхронизацию для сверки."
+  },
+  {
+    "label": "Обоз после сверки",
+    "holdings": 10,
+    "resources": {
+      "gold": 377,
+      "logistics": 98,
+      "power": 595,
+      "provisions": 442
+    },
+    "weeks": 1,
+    "quota": 7,
+    "online": true,
+    "generation": 5,
+    "fortresses": [
+      "kz_pvl_pavlodar",
+      "kz_pvl_atameken",
+      "kz_pvl_aksu"
+    ],
+    "message": "Ожидаем данные за неделю с 2025-01-13."
+  },
+  {
+    "label": "Сохранение контрольной точки",
+    "holdings": 10,
+    "resources": {
+      "gold": 377,
+      "logistics": 98,
+      "power": 595,
+      "provisions": 442
+    },
+    "weeks": 1,
+    "quota": 7,
+    "online": true,
+    "generation": 5,
+    "fortresses": [
+      "kz_pvl_pavlodar",
+      "kz_pvl_atameken",
+      "kz_pvl_aksu"
+    ],
+    "message": "Контрольная точка сохранена и подтверждена сервером."
+  },
+  {
+    "label": "Потери и нейтральная неделя",
+    "holdings": 6,
+    "resources": {
+      "gold": 196,
+      "logistics": 98,
+      "power": 297,
+      "provisions": 251
+    },
+    "weeks": 3,
+    "quota": 0,
+    "online": true,
+    "generation": 7,
+    "fortresses": [
+      "kz_pvl_pavlodar",
+      "kz_pvl_atameken"
+    ],
+    "message": "Ожидаем данные за неделю с 2025-01-27."
+  },
+  {
+    "label": "Отчёты",
+    "archive": [
+      {
+        "end": {
+          "fortresses": [
+            "kz_pvl_pavlodar",
+            "kz_pvl_atameken",
+            "kz_pvl_aksu"
+          ],
+          "resources": {
+            "gold": 377,
+            "logistics": 98,
+            "power": 595,
+            "provisions": 442
+          },
+          "territories": 10
+        },
+        "granted": 12,
+        "lost": [],
+        "start": {
+          "fortresses": [
+            "kz_pvl_pavlodar"
+          ],
+          "resources": {
+            "gold": 400,
+            "logistics": 44,
+            "power": 160,
+            "provisions": 260
+          },
+          "territories": 5
+        },
+        "status": "active",
+        "week": 1
+      },
+      {
+        "end": {
+          "fortresses": [
+            "kz_pvl_pavlodar",
+            "kz_pvl_atameken"
+          ],
+          "resources": {
+            "gold": 196,
+            "logistics": 98,
+            "power": 297,
+            "provisions": 251
+          },
+          "territories": 6
+        },
+        "granted": 0,
+        "lost": [
+          "kz_pvl_h-01_+00",
+          "kz_pvl_h+00_+01",
+          "kz_pvl_h-01_-01",
+          "kz_pvl_h+00_-01"
+        ],
+        "start": {
+          "fortresses": [
+            "kz_pvl_pavlodar",
+            "kz_pvl_atameken",
+            "kz_pvl_aksu"
+          ],
+          "resources": {
+            "gold": 377,
+            "logistics": 98,
+            "power": 595,
+            "provisions": 442
+          },
+          "territories": 10
+        },
+        "status": "active",
+        "week": 2
+      },
+      {
+        "end": {
+          "fortresses": [
+            "kz_pvl_pavlodar",
+            "kz_pvl_atameken"
+          ],
+          "resources": {
+            "gold": 196,
+            "logistics": 98,
+            "power": 297,
+            "provisions": 251
+          },
+          "territories": 6
+        },
+        "granted": 0,
+        "lost": [],
+        "start": {
+          "fortresses": [
+            "kz_pvl_pavlodar",
+            "kz_pvl_atameken"
+          ],
+          "resources": {
+            "gold": 196,
+            "logistics": 98,
+            "power": 297,
+            "provisions": 251
+          },
+          "territories": 6
+        },
+        "status": "frozen",
+        "week": 3
+      }
+    ]
+  },
+  {
+    "label": "Офлайн",
+    "holdings": 6,
+    "resources": {
+      "gold": 196,
+      "logistics": 98,
+      "power": 297,
+      "provisions": 251
+    },
+    "weeks": 3,
+    "quota": 0,
+    "online": false,
+    "generation": 7,
+    "fortresses": [
+      "kz_pvl_pavlodar",
+      "kz_pvl_atameken"
+    ],
+    "message": "Worker временно недоступен. Сохранённое государство доступно для просмотра."
+  },
+  {
+    "label": "Перезапуск со старым файлом без сети",
+    "holdings": 5,
+    "resources": {
+      "gold": 400,
+      "logistics": 44,
+      "power": 160,
+      "provisions": 260
+    },
+    "weeks": 0,
+    "quota": 0,
+    "online": false,
+    "generation": 1,
+    "fortresses": [
+      "kz_pvl_pavlodar"
+    ],
+    "message": "Worker временно недоступен. Сохранённое государство доступно для просмотра."
+  },
+  {
+    "label": "Восстановление из R2",
+    "holdings": 6,
+    "resources": {
+      "gold": 196,
+      "logistics": 98,
+      "power": 297,
+      "provisions": 251
+    },
+    "weeks": 3,
+    "quota": 0,
+    "online": true,
+    "generation": 7,
+    "fortresses": [
+      "kz_pvl_pavlodar",
+      "kz_pvl_atameken"
+    ],
+    "message": "Ожидаем данные за неделю с 2025-01-27."
+  },
+  {
+    "label": "Отзыв в Workout RPG",
+    "holdings": 6,
+    "resources": {
+      "gold": 196,
+      "logistics": 98,
+      "power": 297,
+      "provisions": 251
+    },
+    "weeks": 3,
+    "quota": 0,
+    "online": false,
+    "generation": 7,
+    "fortresses": [
+      "kz_pvl_pavlodar",
+      "kz_pvl_atameken"
+    ],
+    "message": "Связь с компьютером отозвана или истекла. Выполните привязку."
+  },
+  {
+    "label": "Отключение из Godot",
+    "holdings": 6,
+    "resources": {
+      "gold": 196,
+      "logistics": 98,
+      "power": 297,
+      "provisions": 251
+    },
+    "weeks": 3,
+    "quota": 0,
+    "online": false,
+    "generation": 7,
+    "fortresses": [
+      "kz_pvl_pavlodar",
+      "kz_pvl_atameken"
+    ],
+    "message": "Компьютер отключён. Подтверждённый снимок доступен."
+  }
+]

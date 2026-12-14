@@ -36,7 +36,24 @@ func begin(cost := TerritoryCampaign.DEFAULT_COST, confirmed := false) -> Dictio
 		return _failure("Дождитесь завершения записи.")
 	if not TerritoryCampaign.bounded_integer(cost, 1, 10_000):
 		return _failure("Некорректная стоимость освоения.")
-	var founded := rules.found(new_id(), now(), cost, sandbox)
+	var founded := _found(new_id(), cost)
+	if not founded["ok"]:
+		return founded
+	var base: Dictionary = founded["state"]
+	if sandbox:
+		state = base
+		return {"ok": true}
+	var slot := store.inspect()
+	if (slot["primary"]["exists"] or slot["backup"]["exists"]) and not confirmed:
+		return {"ok": false, "code": "confirm", "message": "Создать новую кампанию вместо сохранённой?"}
+	var journal := {} if weekly_engine == null else WeeklyArchive.open(weekly_engine, base, _weekly_monday(base))
+	if weekly_engine != null and journal.is_empty():
+		return _failure("Не удалось подготовить недельное состояние.")
+	return _install(base, slot["primary"]["token"], confirmed, {}, SaveDocument.empty_external(), 0, journal)
+
+
+func _found(id: String, cost: int) -> Dictionary:
+	var founded := rules.found(id, now(), cost, sandbox)
 	if economy_enabled:
 		if rules.economy.registry.get_version(EconomyRules.DEFAULT_VERSION).is_empty():
 			return _failure("Конфигурация экономики недоступна.")
@@ -49,16 +66,29 @@ func begin(cost := TerritoryCampaign.DEFAULT_COST, confirmed := false) -> Dictio
 		if not _balance_available():
 			return _failure("Профиль баланса недоступен.")
 		rules.activate_balance(founded, TerritoryCampaign.BALANCE_VERSION, true)
-	if sandbox:
-		state = founded
-		return {"ok": true}
-	var slot := store.inspect()
-	if (slot["primary"]["exists"] or slot["backup"]["exists"]) and not confirmed:
-		return {"ok": false, "code": "confirm", "message": "Создать новую кампанию вместо сохранённой?"}
-	var journal := {} if weekly_engine == null else WeeklyArchive.open(weekly_engine, founded, _weekly_monday(founded))
-	if weekly_engine != null and journal.is_empty():
-		return _failure("Не удалось подготовить недельное состояние.")
-	return _install(founded, slot["primary"]["token"], confirmed, {}, SaveDocument.empty_external(), 0, journal)
+	return {"ok": true, "state": founded}
+
+
+func prepare_linked_world(id: String, monday: String) -> Dictionary:
+	var founded := _found(id, TerritoryCampaign.DEFAULT_COST)
+	if not founded["ok"]:
+		return founded
+	var journal := WeeklyArchive.open(weekly_engine, founded["state"], monday)
+	if journal.is_empty():
+		return _failure("Укажите дату понедельника первой синтетической недели.")
+	return {"ok": true, "state": founded["state"], "weekly": journal}
+
+
+func prepare_linked_operation(command: Dictionary) -> Dictionary:
+	return _prepare_operation(command)
+
+
+## Called after the linked adapter has authenticated the receipt and exact snapshot bytes.
+func install_linked_checkpoint(content: String, expected_sha: String) -> Dictionary:
+	var saved := store.install_exact_weekly(content, expected_sha)
+	if saved["ok"]:
+		_accept(saved["state"], saved["token"], saved["presentation"], saved["external"], saved["weekly"])
+	return saved
 
 
 func resume() -> Dictionary:

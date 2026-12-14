@@ -15,6 +15,7 @@ const AMOUNT_LABELS := ["Начальный\nостаток", "Начислен�
 
 var demo: Demo
 var saved_session: CampaignSession
+var linked_campaign := false
 var map_logistics := false
 var _settling := false
 var _profile := 0
@@ -158,7 +159,9 @@ func _current() -> void:
 	var text := "Расчёт откроется после получения игровых данных." if demo.waiting else "Следующее недельное начисление ещё не проведено."
 	_label(box, text, 16, FINE)
 	var actions := _row(box, 10)
-	if saved_session != null:
+	if linked_campaign:
+		_label(actions, "Расчёт выполняется при синхронизации с Workout RPG.", 15, FINE)
+	elif saved_session != null:
 		var profiles := OptionButton.new()
 		for caption in WeeklyFixtures.LABELS:
 			profiles.add_item(caption)
@@ -166,9 +169,10 @@ func _current() -> void:
 		profiles.disabled = _settling
 		profiles.item_selected.connect(func(index: int): _profile = index)
 		actions.add_child(profiles)
-	var close := _button(actions, "Провести недельный расчёт", _close_week)
-	close.disabled = demo.waiting or _settling
-	close.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	if not linked_campaign:
+		var close := _button(actions, "Провести недельный расчёт", _close_week)
+		close.disabled = demo.waiting or _settling
+		close.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	if saved_session != null:
 		_label(box, "Гибкий день доступен с %s" % WeeklyModel.date(demo.snapshot["flex"]["next_day"]), 14, FINE)
 		if _settling or not _notice.is_empty():
@@ -180,6 +184,12 @@ func _current() -> void:
 		["Исторический максимум", str(state["historical_max"]), POSITIVE],
 		["Возвращено территорий", str(demo.returned_total), POSITIVE]])
 	_permission()
+
+
+func refresh_linked() -> void:
+	if linked_campaign:
+		demo = Demo.new(saved_session)
+		_refresh()
 
 
 func _completed() -> void:

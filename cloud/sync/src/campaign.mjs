@@ -91,7 +91,27 @@ export async function readHead(env, auth) {
   const status = aligned ? "ready" : waiting ? "pending_witness" : "recovery_hold";
   return json({world_id:receipt?.world_id ?? campaign.world_id,writer_epoch:auth.epoch,
     witnessed_head:receipt?.commit_id ?? null,next_week:receipt?.next_week ?? campaign.next_week,
-    checkpoint_id:receipt?.checkpoint_id ?? null,status});
+    checkpoint_id:receipt?.checkpoint_id ?? null,status,receipt:receipt ?? null});
+}
+
+// Gameplay always has a backed checkpoint. A manual save confirms the current
+// checkpoint without inventing a gameplay action or advancing the campaign.
+export async function confirmCheckpoint(request, env, auth) {
+  key(request);
+  const input = await body(request);
+  fields(input,["world_id","expected_head","writer_epoch","checkpoint_id"]);
+  for (const name of ["world_id","expected_head","checkpoint_id"]) match(input[name],UUID);
+  const campaign = await readCampaign(env.SYNC_DB,auth.account_id);
+  validWriter(campaign,auth);
+  const witness = await witnessHead(env,auth.account_id);
+  const receipt = witness?.receipt;
+  requireThat(receipt?.commit_id === input.expected_head && campaign.head === input.expected_head &&
+    campaign.witnessed_head === campaign.head && campaign.world_id === input.world_id &&
+    campaign.writer_epoch === input.writer_epoch && receipt.checkpoint_id === input.checkpoint_id,
+    409,"stale_checkpoint");
+  // Also check that the backed manifest is still available and bound to the receipt.
+  await backedPart(env,auth.account_id,input.checkpoint_id,null);
+  return json({status:"witnessed",receipt});
 }
 
 function proposal(input) {
@@ -184,9 +204,12 @@ export async function submitCommit(request,env,auth) {
     const checkpoint = await checkedPayload(env,manifest);
     const action = checkSyntheticBinding(input,checkpoint);
     if (input.kind === "week_close") {
-      const revision = await one(db,"SELECT status FROM weekly_revisions WHERE account_id=? AND week_start=? AND revision=?",
+      const revision = await one(db,"SELECT status,event_id FROM weekly_revisions WHERE account_id=? AND week_start=? AND revision=?",
         account,input.week_start,input.revision);
       requireThat(revision && action.status === (revision.status === "rated" ? "active" : revision.status),422,"checkpoint_week_status_mismatch");
+      if (Object.hasOwn(action,"source_event")) {
+        requireThat(action.source_event === revision.event_id,422,"checkpoint_week_event_mismatch");
+      }
     }
     try {
       await query(db,"INSERT INTO game_commits VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",account,uuid(),input.expected_head,
