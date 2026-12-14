@@ -3,19 +3,24 @@ extends RefCounted
 ## The storage schema evolves independently of the replayed campaign rules.
 
 const VERSION := 5
+const WEEKLY_VERSION := 6
 const GAME_VERSION := "0.7.0"
 const LAYERS := ["water", "roads", "settlements", "boundary", "start", "order", "grid"]
 const EVENT_KINDS := ["training", "nutrition", "reward"]
 
 
 static func create(campaign: Dictionary, presentation: Dictionary, external: Dictionary,
-		updated_at: String, generation: int) -> Dictionary:
-	return {
+		updated_at: String, generation: int, weekly := {}) -> Dictionary:
+	var document := {
 		"save_version": VERSION, "game_version": GAME_VERSION,
 		"world_id": campaign["campaign_id"], "created_at": campaign["created_at"],
 		"updated_at": updated_at, "generation": generation, "campaign": campaign,
 		"presentation": presentation, "external": external,
 	}
+	if not weekly.is_empty():
+		document["save_version"] = WEEKLY_VERSION
+		document["weekly"] = weekly
+	return document
 
 
 static func empty_external() -> Dictionary:
@@ -24,7 +29,11 @@ static func empty_external() -> Dictionary:
 
 static func valid(doc: Dictionary, world: WorldDefinition) -> bool:
 	var campaign: Variant = doc.get("campaign")
-	if doc.get("save_version") != VERSION or not campaign is Dictionary:
+	var version: Variant = doc.get("save_version")
+	if not campaign is Dictionary or version not in [VERSION, WEEKLY_VERSION]:
+		return false
+	if (version == WEEKLY_VERSION and not WeeklyArchive.shape(doc.get("weekly"))) \
+			or (version == VERSION and doc.has("weekly")):
 		return false
 	var game_version: Variant = doc.get("game_version")
 	return game_version is String and game_version.length() in range(1, 41) \

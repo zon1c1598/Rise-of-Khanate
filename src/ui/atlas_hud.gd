@@ -70,6 +70,9 @@ var new_button: Button
 var recover_button: Button
 var menu_close_button: Button
 var weekly_reports_button: Button
+var weekly_campaign_button: Button
+var weekly_return_button: Button
+var weekly_mode := false
 var notice_image: TextureRect
 var city_picker: OptionButton
 var coordinates: Label
@@ -591,7 +594,11 @@ func _build_territory_control(sandbox: bool) -> void:
 	var row := HBoxContainer.new()
 	journal_button = _button("Летопись", "Открыть летопись ханства", 28)
 	journal_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	journal_button.pressed.connect(_open_journal)
+	journal_button.pressed.connect(func():
+		if weekly_mode:
+			menu_action.emit(&"chronicle")
+		else:
+			_open_journal())
 	row.add_child(journal_button)
 	_add_menu_button(row)
 	box.add_child(row)
@@ -618,7 +625,7 @@ func _add_menu_button(row: HBoxContainer) -> void:
 
 func refresh_live(state: Dictionary, plan: Dictionary, area: float, locked: bool, sandbox: bool) -> void:
 	var count := campaign.count
-	mode_label.text = "Песочница" if sandbox else "Кампания"
+	mode_label.text = "Недельный тест" if weekly_mode else ("Песочница" if sandbox else "Кампания")
 	if state.is_empty():
 		day_label.text = "Кампания"
 		historical_max.text = "Площадь и рекорд после старта"
@@ -647,10 +654,10 @@ func refresh_live(state: Dictionary, plan: Dictionary, area: float, locked: bool
 			if remaining.is_empty():
 				break
 	historical_max.text = "%.0f км²  ·  рекорд %d" % [area, state["historical_max"]]
-	var expense := "%d мощ." % plan["cost"]
-	if plan["logistics_cost"] > 0:
+	var expense := "%d мощ." % plan.get("cost", 0)
+	if plan.get("logistics_cost", 0) > 0:
 		expense += " · %d лог." % plan["logistics_cost"]
-	var price: Dictionary = plan["price"]
+	var price: Dictionary = plan.get("price", {})
 	if price.get("provisions", 0) > 0:
 		expense += " · %d пров." % price["provisions"]
 	if price.get("gold", 0) > 0:
@@ -661,9 +668,14 @@ func refresh_live(state: Dictionary, plan: Dictionary, area: float, locked: bool
 		plan_details.tooltip_text += "\nМощь: база %d − здания и Аксу %d − логистика %d. Предел скидки %d на клетку." % [
 			price["base"], price["standing_discount"], price["logistics_discount"], price["limit"]]
 	plan_details.text = "Граница %d  ·  +%d → %d\n%s" % [
-		plan["frontier"], plan["cells"].size(), plan["result_count"], expense,
+		plan.get("frontier", 0), plan.get("cells", []).size(), plan.get("result_count", count), expense,
 	]
-	var names := _fortress_names(plan["fortresses"])
+	if weekly_mode:
+		var limits: Dictionary = plan["weekly_limits"]
+		day_label.text = "Неделя %d · K %d" % [limits["week"], limits["hold"]]
+		var quota_line := "Остаток допуска · %d" % limits["remaining"]
+		plan_details.text = quota_line if price.is_empty() else quota_line + "\n" + plan_details.text
+	var names := _fortress_names(plan.get("fortresses", []))
 	plan_target.text = "Крепости · " + names if not names.is_empty() else "Предпросмотр на карте"
 	plan_target.tooltip_text = plan_target.text
 	plan_target.add_theme_color_override("font_color", STYLES.GOLD)
@@ -842,6 +854,8 @@ func _build_campaign_menu() -> void:
 	recover_button = _menu_action_button(box, "Восстановить резервную копию", &"recover")
 	saves_button = _menu_action_button(box, "Сохранения", &"saves")
 	weekly_reports_button = _menu_action_button(box, "Летопись ханства · демо", &"weekly_reports")
+	weekly_campaign_button = _menu_action_button(box, "Недельная тестовая кампания", &"weekly_campaign")
+	weekly_return_button = _menu_action_button(box, "В обычную кампанию", &"weekly_return")
 	box.add_child(HSeparator.new())
 	if not campaign is CampaignPreview:
 		_menu_action_button(box, "Снимки владений  ·  проверка графики", &"snapshots")
@@ -887,7 +901,9 @@ func show_campaign_menu(can_resume: bool, can_recover: bool, active: bool, messa
 	resume_button.visible = in_live and (can_resume or managed) and not confirming
 	resume_button.disabled = not can_resume
 	saves_button.visible = in_live and managed and not confirming
-	weekly_reports_button.visible = in_live and not active and not confirming
+	weekly_reports_button.visible = in_live and not weekly_mode and not active and not confirming
+	weekly_campaign_button.visible = in_live and not weekly_mode and not active and not confirming
+	weekly_return_button.visible = in_live and weekly_mode and not confirming
 	quit_button.visible = in_live and managed and not confirming
 	new_button.visible = in_live
 	new_button.text = "Подтвердить новую кампанию" if confirming else "Новая кампания"

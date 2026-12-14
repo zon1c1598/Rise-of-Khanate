@@ -3,6 +3,7 @@ extends RefCounted
 ## The same-directory rename is the commit point. Verified copies precede it.
 
 const PATH := "user://campaign/active.json"
+const WEEKLY_PATH := "user://weekly-test/active.json"
 const MAX_FILE_BYTES := 64 * 1024 * 1024
 const ROLLING_ARCHIVES := 4 # active.json.bak is the fifth rotating copy.
 const DAILY_ARCHIVES := 7
@@ -12,15 +13,17 @@ var path: String
 var rules: TerritoryCampaign
 var clock := Callable()
 var versioned: bool
+var weekly_engine: WeeklyCampaign
 var _known: Dictionary = {}
 var _daily_path := ""
 var _daily_token := ""
 
 
-func _init(engine: TerritoryCampaign, slot_path := PATH, use_new_format := true) -> void:
+func _init(engine: TerritoryCampaign, slot_path := PATH, use_new_format := true, weekly: WeeklyCampaign = null) -> void:
 	rules = engine
 	path = slot_path
 	versioned = use_new_format
+	weekly_engine = weekly
 
 
 func inspect() -> Dictionary:
@@ -61,6 +64,7 @@ static func _backup_summary(copy: Dictionary) -> Dictionary:
 	summary.erase("content")
 	summary.erase("external")
 	summary.erase("presentation")
+	summary.erase("weekly")
 	summary["state"] = {"holdings": state["holdings"], "historical_max": state["historical_max"],
 		"economy": {"day": state.get("economy", {}).get("day", 0)},
 		"construction": {"buildings": state.get("construction", {}).get("buildings", {})}}
@@ -75,7 +79,7 @@ func read_backup(location: String) -> Dictionary:
 
 
 func read_import(location: String) -> Dictionary:
-	return _read(location)
+	return _read(location, weekly_engine != null)
 
 
 func archive_legacy(source: Dictionary) -> bool:
@@ -106,15 +110,15 @@ func export_file(source: Dictionary, destination: String) -> Dictionary:
 
 
 func save(state: Dictionary, expected_token: String, allow_replacement := false,
-		presentation := {}, external := {}, trusted := false, source_generation := 0) -> Dictionary:
+		presentation := {}, external := {}, trusted := false, source_generation := 0, weekly := {}) -> Dictionary:
 	_writer.lock()
-	var result := _save(state, expected_token, allow_replacement, presentation, external, trusted, source_generation)
+	var result := _save(state, expected_token, allow_replacement, presentation, external, trusted, source_generation, weekly)
 	_writer.unlock()
 	return result
 
 
 func _save(state: Dictionary, expected_token: String, allow_replacement: bool,
-		presentation: Dictionary, external: Dictionary, trusted: bool, source_generation: int) -> Dictionary:
+		presentation: Dictionary, external: Dictionary, trusted: bool, source_generation: int, weekly: Dictionary) -> Dictionary:
 	var current := _read(path)
 	if current["token"] != expected_token:
 		return _failure("Сохранение изменилось на диске. Откройте кампанию заново.")
@@ -122,7 +126,9 @@ func _save(state: Dictionary, expected_token: String, allow_replacement: bool,
 		return _failure("Рабочее сохранение повреждено. Откройте меню восстановления.")
 	if not _make_directory(path.get_base_dir()):
 		return _failure("Не удалось открыть папку сохранений.")
-	if not trusted and not rules.validate(state):
+	if (weekly_engine != null) != (not weekly.is_empty()):
+		return _failure("Сохранение относится к другому режиму кампании.")
+	if not trusted and (not rules.validate(state) if weekly.is_empty() else WeeklyArchive.replay(weekly_engine, state, weekly).is_empty()):
 		return _failure("Состояние кампании не прошло проверку.")
 
 	var body := state
@@ -131,11 +137,13 @@ func _save(state: Dictionary, expected_token: String, allow_replacement: bool,
 		if external.is_empty():
 			external = SaveDocument.empty_external()
 		var generation := maxi(int(current.get("generation", 0)), source_generation) + 1
-		body = SaveDocument.create(state, presentation, external, timestamp, generation)
+		body = SaveDocument.create(state, presentation, external, timestamp, generation, weekly)
 		if not SaveDocument.valid(body, rules.world):
 			return _failure("Параметры сохранения не прошли проверку.")
 	var payload := JSON.stringify(body, "", true, true)
 	var content := JSON.stringify({"sha256": payload.sha256_text(), "payload": payload})
+	if content.to_utf8_buffer().size() > MAX_FILE_BYTES:
+		return _failure("Сохранение превышает допустимый размер. Рабочий файл сохранён.")
 	var temporary := path + "." + _nonce() + ".tmp"
 	if not _write_verified(temporary, content):
 		_remove(temporary)
@@ -250,7 +258,7 @@ func _migration_archives() -> Array[String]:
 	return matches
 
 
-func _read(location: String) -> Dictionary:
+func _read(location: String, allow_d_import := false) -> Dictionary:
 	var broken := {"ok": false, "exists": FileAccess.file_exists(location), "token": "", "path": location, "code": "missing"}
 	if not broken["exists"]:
 		return broken
@@ -284,15 +292,28 @@ func _read(location: String) -> Dictionary:
 	var version: Variant = decoded.get("save_version", decoded.get("format_version", 0))
 	if not TerritoryCampaign.bounded_integer(version, 1, 1_000_000_000):
 		return broken
-	if version > SaveDocument.VERSION:
+	if version > SaveDocument.WEEKLY_VERSION or (weekly_engine == null \
+			and version == SaveDocument.WEEKLY_VERSION and not decoded.has("weekly")):
 		broken["code"] = "future"
 		broken["save_version"] = version
 		return broken
+	if (version == SaveDocument.WEEKLY_VERSION and weekly_engine == null) \
+			or (version != SaveDocument.WEEKLY_VERSION and weekly_engine != null \
+				and (not allow_d_import or version != SaveDocument.VERSION)):
+		broken["code"] = "other_mode"
+		return broken
 	var wrapped: bool = decoded.has("save_version")
-	if wrapped and not SaveDocument.valid(decoded, rules.world):
+	if (version == SaveDocument.WEEKLY_VERSION and not wrapped) \
+			or (wrapped and not SaveDocument.valid(decoded, rules.world)):
 		return broken
 	var state: Dictionary = decoded["campaign"] if wrapped else decoded
-	if not rules.validate(state):
+	if version == SaveDocument.WEEKLY_VERSION:
+		var replayed := WeeklyArchive.replay(weekly_engine, state, decoded["weekly"])
+		if replayed.is_empty():
+			return broken
+		state = replayed["state"]
+		decoded["weekly"] = replayed["weekly"]
+	elif not rules.validate(state):
 		return broken
 	var accepted := _accepted(location, content, state, decoded if wrapped else {})
 	if location == path or location == path + ".bak":
@@ -308,7 +329,7 @@ func _accepted(location: String, content: String, state: Dictionary, doc: Dictio
 	return {"ok": true, "exists": true, "token": content.sha256_text(), "content": content,
 		"path": location, "state": state, "save_version": doc.get("save_version", state["format_version"]),
 		"updated_at": updated_at, "generation": doc.get("generation", 0),
-		"presentation": doc.get("presentation", {}), "external": doc.get("external", SaveDocument.empty_external())}
+		"presentation": doc.get("presentation", {}), "external": doc.get("external", SaveDocument.empty_external()), "weekly": doc.get("weekly", {})}
 
 
 func _copy(contents: String, destination: String) -> bool:

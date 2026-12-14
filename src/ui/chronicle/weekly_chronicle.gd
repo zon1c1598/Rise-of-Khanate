@@ -1,5 +1,8 @@
 extends Control
 
+signal return_to_map
+signal settlement_requested(profile: int)
+
 const Demo := preload("res://src/ui/chronicle/weekly_demo.gd")
 const Chart := preload("res://src/ui/chronicle/weekly_chart.gd")
 const CREST := preload("res://assets/stage02/ui/crest.png")
@@ -10,7 +13,11 @@ const RESOURCE_LABELS := ["Золото", "Провизия", "Военная м
 const AMOUNT_LABELS := ["Начальный\nостаток", "Начислено", "Пассивный\nдоход", "Стройка", "Завоевание",
 	"Игровые\nсписания", "Прочее", "Сверх\nсклада", "Конечный\nостаток"]
 
-var demo := Demo.new()
+var demo: Demo
+var saved_session: CampaignSession
+var map_logistics := false
+var _settling := false
+var _profile := 0
 var screen := 1
 var selected_week := 0
 var history_all := false
@@ -29,6 +36,7 @@ var _notice := ""
 
 
 func _ready() -> void:
+	demo = Demo.new(saved_session)
 	theme = VisualStyle.make_theme()
 	var backdrop := ColorRect.new()
 	backdrop.color = Color("#0e191b")
@@ -50,15 +58,16 @@ func _ready() -> void:
 	var brand := _column(header, 0)
 	brand.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_label(brand, "Летопись ханства", 42, VisualStyle.CREAM, true)
-	_label(brand, "Павлодарская область · демонстрационная кампания", 14, FINE)
-	_cases = OptionButton.new()
-	for title in Demo.CASES:
-		_cases.add_item(title)
-	header.add_child(_cases)
-	_cases.custom_minimum_size.x = 247
-	_cases.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_cases.item_selected.connect(_reset_demo)
-	var back := _button(header, "Назад в меню", func(): get_tree().change_scene_to_file("res://scenes/atlas.tscn"))
+	_label(brand, "Павлодарская область · " + ("сохраняемая тестовая кампания" if saved_session != null else "демонстрационная кампания"), 14, FINE)
+	if saved_session == null:
+		_cases = OptionButton.new()
+		for title in Demo.CASES:
+			_cases.add_item(title)
+		header.add_child(_cases)
+		_cases.custom_minimum_size.x = 247
+		_cases.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_cases.item_selected.connect(_reset_demo)
+	var back := _button(header, "На карту" if saved_session != null else "Назад в меню", _leave)
 	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 	var navigation := _row(main, 10)
@@ -73,7 +82,26 @@ func _ready() -> void:
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	main.add_child(_scroll)
-	_reset_demo(0)
+	if saved_session == null:
+		_reset_demo(0)
+	else:
+		show_tab(0 if demo.archive.is_empty() else 1)
+
+
+func _leave() -> void:
+	if _settling:
+		return
+	if saved_session != null:
+		return_to_map.emit()
+	else:
+		get_tree().change_scene_to_file("res://scenes/atlas.tscn")
+
+
+func settlement_finished(result: Dictionary) -> void:
+	_settling = false
+	demo.read_saved()
+	_notice = "" if result["ok"] else result["message"]
+	show_tab(1 if result["ok"] else 0)
 
 
 func _reset_demo(case_id: int) -> void:
@@ -129,9 +157,22 @@ func _current() -> void:
 	_badge(section, "Ожидание данных" if demo.waiting else "Неделя в процессе", VisualStyle.GOLD)
 	var text := "Расчёт откроется после получения игровых данных." if demo.waiting else "Следующее недельное начисление ещё не проведено."
 	_label(box, text, 16, FINE)
-	var close := _button(box, "Провести недельный расчёт", _close_week)
-	close.disabled = demo.waiting
+	var actions := _row(box, 10)
+	if saved_session != null:
+		var profiles := OptionButton.new()
+		for caption in WeeklyFixtures.LABELS:
+			profiles.add_item(caption)
+		profiles.select(_profile)
+		profiles.disabled = _settling
+		profiles.item_selected.connect(func(index: int): _profile = index)
+		actions.add_child(profiles)
+	var close := _button(actions, "Провести недельный расчёт", _close_week)
+	close.disabled = demo.waiting or _settling
 	close.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	if saved_session != null:
+		_label(box, "Гибкий день доступен с %s" % WeeklyModel.date(demo.snapshot["flex"]["next_day"]), 14, FINE)
+		if _settling or not _notice.is_empty():
+			_label(box, "Записываем недельный расчёт…" if _settling else _notice, 14, FINE if _settling else NEGATIVE)
 	var snapshot: Dictionary = demo.snapshot
 	var state: Dictionary = snapshot["campaign"]
 	_overview(_content, [["Под контролем", str(state["holdings"].size()), VisualStyle.CREAM],
@@ -214,11 +255,16 @@ func _permission() -> void:
 	_label(line, "Остаток  %d" % last.get("quota_remaining", 0), 16)
 	var affordable := 0
 	for amount in range(TerritoryCampaign.MAX_BATCH, 0, -1):
-		if demo.quote(amount).get("ok", false):
+		if _quote(amount).get("ok", false):
 			affordable = amount
 			break
 	_label(line, "Свободно по K  %d" % _available_cells(last), 16, POSITIVE)
 	_label(line, "Доступно за ход  %d" % affordable, 16, POSITIVE)
+	if saved_session != null:
+		var next := _quote(1)
+		_label(box, demo.purchase_message(next), 14, POSITIVE if next.get("ok", false) else FINE)
+		_label(box, "Смета и захват доступны на карте.", 14, FINE)
+		return
 	var controls := _row(box, 10)
 	var choices := OptionButton.new()
 	for amount in range(1, TerritoryCampaign.MAX_BATCH + 1):
@@ -307,7 +353,17 @@ func _available_cells(report: Dictionary) -> int:
 	return mini(report["available_for_capture"], demo.world.cells.size() - report["end"]["territories"])
 
 
+func _quote(amount: int) -> Dictionary:
+	return demo.quote(amount) if saved_session == null else saved_session.weekly_quote(amount, map_logistics)
+
+
 func _close_week() -> void:
+	if saved_session != null:
+		if not _settling:
+			_settling = true
+			_refresh()
+			settlement_requested.emit(_profile)
+		return
 	if demo.close_week():
 		_notice = ""
 		show_tab(1)

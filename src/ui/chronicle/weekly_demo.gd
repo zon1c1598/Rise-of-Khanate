@@ -2,10 +2,11 @@ extends RefCounted
 ## Isolated campaign controller. The archive contains closed reports from this run only.
 
 const MONDAY := "2027-01-04"
-const RESOURCE_COLUMNS := ["start", "earned", "passive", "building", "capture", "damage", "other", "overflow", "end"]
+const RESOURCE_COLUMNS := WeeklyArchive.RESOURCE_COLUMNS
 const CASES := ["Развитие и восстановление", "Первый расчёт", "Ожидание данных", "Освоенная область"]
 
-var world := WorldDefinition.new()
+var world: WorldDefinition
+var saved_session: CampaignSession
 var snapshot: Dictionary
 var archive: Array[Dictionary] = []
 var engine: WeeklyCampaign
@@ -13,9 +14,27 @@ var waiting := false
 var returned_total := 0
 
 
-func _init() -> void:
-	if world.load_map():
-		engine = WeeklyCampaign.new(world)
+func _init(session: CampaignSession = null) -> void:
+	saved_session = session
+	if saved_session != null:
+		world = saved_session.rules.world
+		engine = saved_session.weekly_engine
+		read_saved()
+	else:
+		world = WorldDefinition.new()
+		if world.load_map():
+			engine = WeeklyCampaign.new(world)
+
+
+func read_saved() -> void:
+	snapshot = WeeklyArchive.snapshot(saved_session.state, saved_session.weekly)
+	archive.assign(saved_session.weekly["archive"])
+	returned_total = 0
+	var base_history: Array = saved_session.weekly["base"]["history"]
+	for event: Dictionary in saved_session.state["history"].slice(base_history.size()):
+		if event["kind"] == "reclaimed":
+			returned_total += event["cells"].size()
+
 
 
 func reset(case_id: int) -> bool:
@@ -73,7 +92,7 @@ func close_week(ideal := false) -> bool:
 
 
 func quote(amount: int) -> Dictionary:
-	var offer := engine.purchase_quote(snapshot, amount, true)
+	var offer := engine.purchase_quote(snapshot, amount, true) if saved_session == null else saved_session.weekly_quote(amount, false)
 	offer["quantity"] = amount
 	return offer
 
@@ -133,39 +152,5 @@ func _apply(action: Dictionary) -> bool:
 	for event: Dictionary in state["history"].slice(old_event_count):
 		if event["kind"] == "reclaimed":
 			returned_total += event["cells"].size()
-	var report: Dictionary = snapshot["reports"].back().duplicate(true)
-	if action["kind"] == "week_close":
-		report["previous_K"] = archive.back()["K"] if not archive.is_empty() else WeeklyModel.CORE
-	else:
-		report["previous_K"] = archive.back()["previous_K"]
-	report["resource_rows"] = resource_rows(report, state["economy"]["ledger"])
-	if action["kind"] == "week_close":
-		archive.append(report)
-	else:
-		archive[archive.size() - 1] = report
+	WeeklyArchive.record_report(archive, snapshot, action["kind"] == "week_close")
 	return true
-
-
-static func resource_rows(report: Dictionary, ledger: Array) -> Dictionary:
-	var rows := {}
-	for resource: String in EconomyRules.RESOURCES:
-		var row := {}
-		for column: String in RESOURCE_COLUMNS:
-			row[column] = 0
-		row["start"] = report["start"]["resources"][resource]
-		row["end"] = report["end"]["resources"][resource]
-		rows[resource] = row
-	for index in range(report["ledger_start"], ledger.size()):
-		var entry: Dictionary = ledger[index]
-		var kind: String = entry["kind"]
-		for resource: String in EconomyRules.RESOURCES:
-			var amount: int = entry["delta"][resource]
-			var row: Dictionary = rows[resource]
-			row["overflow"] += int(entry.get("overflow", {}).get(resource, 0))
-			if amount > 0:
-				var passive := kind in ["weekly_passive", "weekly_buildings"] or kind.begins_with("weekly_fortress:")
-				row["passive" if passive else "earned"] += amount
-			elif amount < 0:
-				var bucket: String = {"construction": "building", "capture": "capture", "weekly_damage": "damage"}.get(kind, "other")
-				row[bucket] -= amount
-	return rows

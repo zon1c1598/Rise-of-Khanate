@@ -2,6 +2,8 @@ extends Node2D
 
 const CAPITAL := TerritoryCampaign.CAPITAL
 const LIVE_SCENE := "res://scenes/atlas.tscn"
+const WEEKLY_SCENE := "res://scenes/atlas_weekly.tscn"
+const CHRONICLE_SCENE := preload("res://scenes/weekly_chronicle.tscn")
 const SANDBOX_SCENE := "res://scenes/atlas_sandbox.tscn"
 const SNAPSHOTS_SCENE := "res://scenes/atlas_demo.tscn"
 const INPUT_LOCK_MS := 300
@@ -10,6 +12,7 @@ const AUTOSAVE_MS := 60_000
 enum Mode { LIVE, SANDBOX, SNAPSHOTS }
 
 @export var mode: Mode = Mode.LIVE
+@export var weekly_test := false
 @export_range(1, 10000) var starting_capture_cost := TerritoryCampaign.DEFAULT_COST
 
 @onready var layers := $MapLayers
@@ -32,6 +35,7 @@ var _confirm_new_token := ""
 var _next_autosave := 0
 var _quitting := false
 var _save_menu_thread: Thread
+var _chronicle: Control
 var selected_city: Dictionary = {}
 var selected_cell: Dictionary = {}
 var loaded := false
@@ -49,7 +53,9 @@ func _ready() -> void:
 		hud.snapshot_requested.connect(preview.set_snapshot)
 		hud.retreat_requested.connect(preview.retreat)
 	else:
-		session = CampaignSession.new(world, mode == Mode.SANDBOX, slot_path, true, true, balance_enabled)
+		if weekly_test and slot_path == CampaignStore.PATH:
+			slot_path = CampaignStore.WEEKLY_PATH
+		session = CampaignSession.new(world, mode == Mode.SANDBOX, slot_path, true, true, balance_enabled, weekly_test)
 		campaign = CampaignVisual.new()
 		campaign.reset(world.start_ids)
 	add_child(campaign)
@@ -57,6 +63,7 @@ func _ready() -> void:
 	camera.configure(world.bounds)
 	labels.configure(world, camera, campaign)
 	labels.surroundings = layers.surroundings
+	hud.weekly_mode = weekly_test
 	hud.configure(world, campaign, mode == Mode.SANDBOX)
 	hud.layer_changed.connect(_on_layer_changed)
 	hud.city_requested.connect(focus_city)
@@ -98,12 +105,20 @@ func _set_quantity(quantity: int) -> void:
 
 func _refresh_campaign() -> void:
 	var state := session.state
-	expansion_plan = {} if state.is_empty() else session.rules.capture_plan(state, _quantity, _use_logistics)
+	if state.is_empty():
+		expansion_plan = {}
+	elif weekly_test:
+		expansion_plan = session.weekly_quote(_quantity, _use_logistics)
+		var limits: Dictionary = session.weekly["snapshot"]["limits"].duplicate()
+		limits["week"] = session.weekly["snapshot"]["last_week"]
+		expansion_plan["weekly_limits"] = limits
+	else:
+		expansion_plan = session.rules.capture_plan(state, _quantity, _use_logistics)
 	var area := 0.0 if state.is_empty() else session.rules.area_km2(state["holdings"])
 	hud.refresh_live(state, expansion_plan, area, _input_locked, mode == Mode.SANDBOX)
 	var builder := session.rules.construction
 	var effects := builder.effects(state)
-	hud.economy_panel.show_data(state, session.rules.economy, _input_locked, _use_logistics, effects)
+	hud.economy_panel.show_data(state, session.rules.economy, _input_locked, _use_logistics, effects, session.weekly.get("snapshot", {}))
 	hud.update_construction(state, builder, session.rules.economy, _input_locked)
 	layers.show_plan([] if _input_locked else expansion_plan.get("cells", []), expansion_plan.get("ok", false))
 
@@ -135,11 +150,14 @@ func _purchase_building(offer: Dictionary) -> void:
 func _expand() -> void:
 	if _input_locked or not expansion_plan.get("ok", false) or hud.menu_overlay.visible:
 		return
-	_execute({
+	var command := {
 		"id": CampaignSession.new_id(), "at": CampaignSession.now(), "kind": "capture",
 		"reason": "Расширение по решению игрока", "revision": expansion_plan["revision"],
 		"quantity": _quantity, "cells": expansion_plan["cells"], "use_logistics": _use_logistics,
-	})
+	}
+	if weekly_test:
+		command["week"] = expansion_plan["week"]
+	_execute(command)
 
 
 func _on_economy_intent(action: String, payload: Dictionary) -> void:
@@ -347,6 +365,8 @@ func _open_menu() -> void:
 		message = "Дарованная столице земля ожидает основания ханства."
 	if balance_enabled and (available or recoverable):
 		message += "\n" + SavePanel.summary(slot["primary"] if available else slot["backup"], true)
+	if weekly_test:
+		message = "Недельная тестовая кампания\n" + message
 	hud.show_campaign_menu(available, recoverable, not session.state.is_empty(), message, true, false, balance_enabled)
 
 
@@ -354,6 +374,17 @@ func _on_menu_action(action: StringName) -> void:
 	if _input_locked or _quitting or _save_menu_thread != null or (session != null and session.save_in_progress()):
 		return
 	match action:
+		&"weekly_campaign":
+			if mode == Mode.LIVE and not weekly_test and session.state.is_empty():
+				get_tree().change_scene_to_file(WEEKLY_SCENE)
+		&"weekly_return":
+			if weekly_test:
+				if not session.state.is_empty() and not (await _write_view(_save_view(), ""))["ok"]:
+					return
+				get_tree().change_scene_to_file(LIVE_SCENE)
+		&"chronicle":
+			if weekly_test and not session.state.is_empty() and not is_instance_valid(_chronicle):
+				_open_weekly_chronicle()
 		&"weekly_reports":
 			if mode == Mode.LIVE and session.state.is_empty():
 				get_tree().change_scene_to_file("res://scenes/weekly_chronicle.tscn")
@@ -379,6 +410,33 @@ func _on_menu_action(action: StringName) -> void:
 		&"resume", &"new":
 			if mode == Mode.LIVE:
 				_open_saved_campaign(action)
+
+
+func _open_weekly_chronicle() -> void:
+	hud.journal_panel.hide()
+	hud.economy_panel.hide()
+	hud.construction_panel.hide()
+	_chronicle = CHRONICLE_SCENE.instantiate()
+	_chronicle.saved_session = session
+	_chronicle.map_logistics = _use_logistics
+	_chronicle.return_to_map.connect(_close_weekly_chronicle)
+	_chronicle.settlement_requested.connect(_settle_week)
+	$Interface.add_child(_chronicle)
+
+
+func _close_weekly_chronicle() -> void:
+	$Interface.remove_child(_chronicle)
+	_chronicle.queue_free()
+	_chronicle = null
+
+
+func _settle_week(profile: int) -> void:
+	var result := await _commit(WeeklyFixtures.close(session.weekly_period(), profile, CampaignSession.new_id()))
+	if result["ok"]:
+		campaign.present(session.state["holdings"], result["cells"])
+		_refresh_campaign()
+		hud.show_live_events(result["events"])
+	_chronicle.settlement_finished(result)
 
 
 func _open_saved_campaign(action: StringName) -> void:
@@ -588,7 +646,7 @@ func _process(delta: float) -> void:
 	if mode == Mode.LIVE and balance_enabled and not _quitting and not _input_locked and not writing \
 			and _save_menu_thread == null and not session.state.is_empty() and now >= _next_autosave:
 		_autosave(now)
-	if hud.menu_overlay.visible or not get_window().has_focus():
+	if hud.menu_overlay.visible or is_instance_valid(_chronicle) or not get_window().has_focus():
 		drag_button = MOUSE_BUTTON_NONE
 		return
 	var movement := Vector2(
@@ -610,7 +668,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not loaded or hud.menu_overlay.visible:
+	if not loaded or hud.menu_overlay.visible or is_instance_valid(_chronicle):
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_HOME:
 		camera.fit_region()

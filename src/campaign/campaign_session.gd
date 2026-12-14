@@ -13,17 +13,22 @@ var _token := ""
 var _busy := false
 var presentation: Dictionary = {}
 var external := SaveDocument.empty_external()
+var weekly_engine: WeeklyCampaign
+var weekly: Dictionary = {}
 var _worker: Thread
 
 
-func _init(world: WorldDefinition, test_mode := false, path := CampaignStore.PATH, with_economy := true, with_construction := true, with_balance := true) -> void:
+func _init(world: WorldDefinition, test_mode := false, path := CampaignStore.PATH, with_economy := true, with_construction := true, with_balance := true, weekly_test := false) -> void:
 	rules.configure(world)
 	sandbox = test_mode
 	economy_enabled = with_economy
 	construction_enabled = with_economy and with_construction
 	balance_enabled = construction_enabled and with_balance
 	if not sandbox:
-		store = CampaignStore.new(rules, path, balance_enabled)
+		if weekly_test and balance_enabled:
+			weekly_engine = WeeklyCampaign.new(world)
+		var slot := CampaignStore.WEEKLY_PATH if weekly_engine != null and path == CampaignStore.PATH else path
+		store = CampaignStore.new(rules, slot, balance_enabled, weekly_engine)
 
 
 func begin(cost := TerritoryCampaign.DEFAULT_COST, confirmed := false) -> Dictionary:
@@ -50,7 +55,10 @@ func begin(cost := TerritoryCampaign.DEFAULT_COST, confirmed := false) -> Dictio
 	var slot := store.inspect()
 	if (slot["primary"]["exists"] or slot["backup"]["exists"]) and not confirmed:
 		return {"ok": false, "code": "confirm", "message": "Создать новую кампанию вместо сохранённой?"}
-	return _install(founded, slot["primary"]["token"], confirmed, {}, SaveDocument.empty_external())
+	var journal := {} if weekly_engine == null else WeeklyArchive.open(weekly_engine, founded, _weekly_monday(founded))
+	if weekly_engine != null and journal.is_empty():
+		return _failure("Не удалось подготовить недельное состояние.")
+	return _install(founded, slot["primary"]["token"], confirmed, {}, SaveDocument.empty_external(), 0, journal)
 
 
 func resume() -> Dictionary:
@@ -61,7 +69,7 @@ func resume() -> Dictionary:
 		return _read_failure(primary)
 	if _needs_migration(primary["state"]) or (balance_enabled and primary["save_version"] < SaveDocument.VERSION):
 		return _replace_from(primary, primary["token"], false)
-	_accept(primary["state"], primary["token"], primary["presentation"], primary["external"])
+	_accept(primary["state"], primary["token"], primary["presentation"], primary["external"], primary["weekly"])
 	return {"ok": true}
 
 
@@ -120,6 +128,14 @@ func import_save(location: String, token: String, expected_primary: String, conf
 
 func _replace_from(source: Dictionary, expect: String, replace_invalid: bool) -> Dictionary:
 	var candidate: Dictionary = source["state"]
+	var journal: Dictionary = source["weekly"]
+	if weekly_engine != null and journal.is_empty():
+		if not store.archive_legacy(source):
+			return _failure("Не удалось сохранить исходную копию баланса D.")
+		journal = WeeklyArchive.open(weekly_engine, candidate, _weekly_monday(candidate))
+		if journal.is_empty():
+			return _failure("Для переноса нужен проверенный файл кампании с балансом D.")
+		return _install(candidate, expect, replace_invalid, source["presentation"], source["external"], source["generation"], journal)
 	var needs_rules := _needs_migration(candidate)
 	if needs_rules or (balance_enabled and source["save_version"] < SaveDocument.VERSION):
 		if not store.archive_legacy(source):
@@ -141,7 +157,7 @@ func _replace_from(source: Dictionary, expect: String, replace_invalid: bool) ->
 		if not rules.validate(candidate):
 			printerr("Save migration: replay validation failed for source schema ", source["save_version"])
 			return _failure("Обновление формата не прошло проверку. Оригинал кампании сохранён.")
-	return _install(candidate, expect, replace_invalid, source["presentation"], source["external"], source["generation"])
+	return _install(candidate, expect, replace_invalid, source["presentation"], source["external"], source["generation"], journal)
 
 
 func _needs_migration(saved: Dictionary) -> bool:
@@ -154,6 +170,8 @@ func _balance_available() -> bool:
 
 
 func execute(command: Dictionary, receipt := {}) -> Dictionary:
+	if weekly_engine != null and not receipt.is_empty():
+		return _failure("Недельный режим принимает только учебные события.")
 	var result := _prepare_operation(command)
 	if not result["ok"]:
 		return result
@@ -163,7 +181,7 @@ func execute(command: Dictionary, receipt := {}) -> Dictionary:
 	if sandbox:
 		state = result["state"]
 		return result
-	var persisted := _install(result["state"], _token, false, presentation, receipts)
+	var persisted := _install(result["state"], _token, false, presentation, receipts, 0, result.get("weekly", {}))
 	return result if persisted["ok"] else persisted
 
 
@@ -171,7 +189,7 @@ func execute_background(command: Dictionary, view: Dictionary, tree: SceneTree) 
 	var plan := _prepare_operation(command)
 	if not plan["ok"]:
 		return plan
-	var persisted := await _background(plan["state"], view, external, tree)
+	var persisted := await _background(plan["state"], view, external, tree, plan.get("weekly", {}))
 	if persisted["ok"] and not persisted.get("warning", "").is_empty():
 		plan["warning"] = persisted["warning"]
 	return plan if persisted["ok"] else persisted
@@ -184,7 +202,7 @@ func save_progress(view: Dictionary, tree: SceneTree) -> Dictionary:
 		if CampaignStore._file_token(store.path) != _token:
 			return _failure("Сохранение изменилось на диске. Откройте кампанию заново.")
 		return {"ok": true, "unchanged": true}
-	return await _background(state, view, external, tree)
+	return await _background(state, view, external, tree, weekly)
 
 
 func save_in_progress() -> bool:
@@ -194,7 +212,60 @@ func save_in_progress() -> bool:
 func _prepare_operation(command: Dictionary) -> Dictionary:
 	if _busy or state.is_empty():
 		return _failure("Сначала откройте кампанию и дождитесь завершения записи.")
-	return rules.apply(state, command)
+	if weekly_engine == null:
+		return rules.apply(state, command)
+	var action := command.duplicate(true)
+	var snapshot := WeeklyArchive.snapshot(state, weekly)
+	if action.get("kind") != "week_close" and not action.has("week"):
+		action["week"] = snapshot["last_week"]
+	var result := weekly_engine.apply(snapshot, action)
+	if not result["ok"]:
+		result["message"] = _weekly_error(result["code"])
+		return result
+	var next: Dictionary = result["snapshot"]
+	var updated: Dictionary = next["campaign"]
+	var events: Array = updated["history"].slice(state["history"].size())
+	var changed: Array = []
+	for event: Dictionary in events:
+		if event["kind"] in ["captured", "retreated"]:
+			changed.append_array(event["cells"])
+	return {"ok": true, "state": updated, "weekly": WeeklyArchive.append(weekly, next, action),
+		"cells": changed, "events": events}
+
+
+func weekly_quote(quantity: int, logistics: bool) -> Dictionary:
+	if weekly.is_empty():
+		return {}
+	var offer := weekly_engine.purchase_quote(WeeklyArchive.snapshot(state, weekly), quantity, logistics)
+	if not offer.get("ok", false) and not offer.has("message"):
+		offer["message"] = _weekly_error(offer["code"])
+	return offer
+
+
+func weekly_period() -> Dictionary:
+	var number: int = weekly["snapshot"]["last_week"] + 1
+	var day: int = weekly["snapshot"]["first_day"] + (number - 1) * 7
+	return {"week": number, "starts_on": WeeklyModel.date(day), "ends_on": WeeklyModel.date(day + 6)}
+
+
+static func _weekly_monday(base: Dictionary) -> String:
+	var latest: String = base["created_at"]
+	for row: Dictionary in base["economy"]["commands"]:
+		if row["at"] > latest:
+			latest = row["at"]
+	var unix := Time.get_unix_time_from_datetime_string(latest.left(10) + "T00:00:00Z")
+	var weekday: int = Time.get_datetime_dict_from_unix_time(unix)["weekday"]
+	return WeeklyModel.date(unix / WeeklyModel.DAY_SECONDS + posmod(7 - weekday, 7) + 1)
+
+
+static func _weekly_error(code: String) -> String:
+	match code:
+		"week_required": return "Откройте Летопись и завершите активную учебную неделю."
+		"weekly_limit": return "Не хватает недельного разрешения или места до предела K."
+		"freeze_limit": return "Достигнут предел нейтральных недель."
+		"duplicate", "week_order": return "Эта неделя или операция уже обработана."
+		"stale": return "Смета изменилась. Проверьте её заново."
+		_: return "Недельная операция отклонена. Проверьте данные и доступные ресурсы."
 
 
 func _with_receipt(receipt: Dictionary, operation_id: String, candidate: Dictionary) -> Dictionary:
@@ -208,10 +279,10 @@ func _with_receipt(receipt: Dictionary, operation_id: String, candidate: Diction
 	return SaveDocument.add_receipt(external, id, kind, operation_id, received_at, candidate)
 
 
-func _background(candidate: Dictionary, view: Dictionary, receipts: Dictionary, tree: SceneTree) -> Dictionary:
+func _background(candidate: Dictionary, view: Dictionary, receipts: Dictionary, tree: SceneTree, journal: Dictionary) -> Dictionary:
 	_busy = true
 	_worker = Thread.new()
-	var job := store.save.bind(candidate, _token, false, view, receipts, true)
+	var job := store.save.bind(candidate, _token, false, view, receipts, true, 0, journal)
 	if _worker.start(job) != OK:
 		_worker = null
 		_busy = false
@@ -222,26 +293,29 @@ func _background(candidate: Dictionary, view: Dictionary, receipts: Dictionary, 
 	_worker = null
 	_busy = false
 	if result["ok"]:
-		_accept(candidate, result["token"], view, receipts)
+		_accept(candidate, result["token"], view, receipts, journal)
 	return result
 
 
 func _install(candidate: Dictionary, expect: String, replace_invalid: bool, view: Dictionary,
-		receipts: Dictionary, generation := 0) -> Dictionary:
-	var result := store.save(candidate, expect, replace_invalid, view, receipts, true, generation)
+		receipts: Dictionary, generation := 0, journal := {}) -> Dictionary:
+	var result := store.save(candidate, expect, replace_invalid, view, receipts, true, generation, journal)
 	if result["ok"]:
-		_accept(candidate, result["token"], view, receipts)
+		_accept(candidate, result["token"], view, receipts, journal)
 	return result
 
 
-func _accept(candidate: Dictionary, token: String, view: Dictionary, receipts: Dictionary) -> void:
+func _accept(candidate: Dictionary, token: String, view: Dictionary, receipts: Dictionary, journal: Dictionary) -> void:
 	state = candidate
 	_token = token
 	presentation = view
 	external = receipts
+	weekly = journal
 
 
 static func _read_failure(source: Dictionary) -> Dictionary:
+	if source.get("code") == "other_mode":
+		return _failure("Файл относится к другому режиму кампании.")
 	if source.get("code") == "future":
 		return _failure("Сохранение создано в более новой версии игры. Обновите приложение.")
 	return _failure("Сохранение отсутствует, повреждено или несовместимо.")
