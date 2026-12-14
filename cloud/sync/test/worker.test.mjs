@@ -8,6 +8,7 @@ import {Miniflare} from "miniflare";
 import {closesAt} from "../src/http.mjs";
 import {verifyWeek} from "../src/weeks.mjs";
 import {afterDelivery} from "../src/outbox.mjs";
+import {migrationStatements} from "../tools/local-workout.mjs";
 
 const HERE = new URL("../",import.meta.url);
 const ORIGIN = "https://sync.invalid";
@@ -27,22 +28,6 @@ function scored(week, revision = 1) {
         mode:"ordinary",s_bp:8000})),t_bp:6000,valid_sets:{back:12,chest:12,legs:13,shoulders:6,biceps:4,triceps:5,abs:6},
       cardio_credited:true,nutrition_threshold_exceeded:false
     }};
-}
-
-function splitMigration(sql) {
-  const statements = [];
-  let pending = [];
-  for (const line of sql.split("\n")) {
-    if (!line.trim() || line.trimStart().startsWith("--") || /^PRAGMA/.test(line)) continue;
-    pending.push(line);
-    const trigger = /^CREATE TRIGGER/.test(pending[0]);
-    if (trigger ? /^END;\s*$/.test(line) : line.trimEnd().endsWith(";")) {
-      statements.push(pending.join("\n"));
-      pending = [];
-    }
-  }
-  assert.deepEqual(pending,[]);
-  return statements;
 }
 
 function checkpoint(actions) {
@@ -94,7 +79,7 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
   const db = await mf.getD1Database("SYNC_DB");
   for (const name of ["0001_contract.sql","0002_backend.sql"]) {
     const sql = await readFile(new URL("migrations/"+name,HERE),"utf8");
-    await db.batch(splitMigration(sql).map(row=>db.prepare(row)));
+    await db.batch(migrationStatements(sql).map(row=>db.prepare(row)));
   }
   async function call(method,path,input,headers = {}) {
     const init = {method,headers:{...headers}};
@@ -121,6 +106,10 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
     assert.equal(expect(await call("POST","/v1/pairing/decision",{user_code:challenge.user_code,approve:true,world_id:WORLD},phone),200).status,"approved");
     const tokens = expect(await call("POST","/v1/pairing/token",{device_code:challenge.device_code}),200);
     assert.equal(tokens.status,"approved");
+    const connection = expect(await call("GET","/v1/source/connection",undefined,phone),200);
+    assert.equal(connection.writer.label,"Synthetic PC");
+    assert.equal(connection.account_id,ACCOUNT);
+    expect(await call("GET","/v1/source/connection",undefined,bearer(tokens.access_token)),401);
     assert.equal(expect(await call("POST","/v1/pairing/token",{device_code:challenge.device_code}),200).status,"expired_token");
     return tokens;
   }

@@ -77,9 +77,16 @@ export async function pairingPage(request, env) {
   const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   const nonce = secret(18);
   return new Response('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<title>Привязка Rise of Khanate</title><h1>Привязка компьютера</h1><p>Сверьте код на компьютере.</p><p>' +
-    escape(row.label) + ' · ' + escape(code) + '</p><main id="pair" data-code="' + escape(code) + '" data-csrf="' + escape(session.csrf) +
-    '"><button id="yes">Подтвердить</button> <button id="no">Отклонить</button><p id="status"></p></main><script nonce="' + nonce + '">' +
+    '<title>Привязка Rise of Khanate</title><style nonce="' + nonce + '">' +
+    'body{margin:0;padding:24px;background:#12151b;color:#edf0f5;font:16px/1.5 system-ui,sans-serif}' +
+    'main{max-width:34rem;margin:24px auto;border:1px solid #364050;border-radius:14px;background:#202630;padding:20px}' +
+    'h1{margin:0;font-size:1.45rem}code{font-size:1.15rem;overflow-wrap:anywhere}' +
+    'button{min-height:44px;margin:0 4px 8px 0;padding:8px 14px;border:0;border-radius:8px;font:inherit;font-weight:650}' +
+    '#yes{background:#d5b161;color:#171309}#no{background:#343d4a;color:#edf0f5}</style>' +
+    '<main id="pair" data-code="' + escape(code) + '" data-csrf="' + escape(session.csrf) +
+    '"><h1>Привязка компьютера</h1><p>Сверьте код на компьютере.</p><p>' + escape(row.label) +
+    '<br><code>' + escape(code) + '</code></p><button id="yes">Подтвердить</button> <button id="no">Отклонить</button>' +
+    '<p id="status" role="status"></p></main><script nonce="' + nonce + '">' +
     'const root = document.querySelector("#pair"); async function decide(approve) {' +
     'document.querySelectorAll("button").forEach(b=>b.disabled=true); let message="Не удалось отправить решение";' +
     'try { const r=await fetch("/v1/pairing/decision",{method:"POST",headers:{"Content-Type":"application/json","X-CSRF-Token":root.dataset.csrf},' +
@@ -87,7 +94,8 @@ export async function pairingPage(request, env) {
     '} catch {} document.querySelector("#status").textContent=message; }' +
     'document.querySelector("#yes").onclick=()=>decide(true);document.querySelector("#no").onclick=()=>decide(false);</script></html>', {
     headers: {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer",
-      "Content-Security-Policy": "default-src 'none'; script-src 'nonce-" + nonce + "'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"}
+      "Content-Security-Policy": "default-src 'none'; script-src 'nonce-" + nonce + "'; style-src 'nonce-" + nonce +
+        "'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"}
   });
 }
 
@@ -159,6 +167,18 @@ export async function issuePublisher(request, env) {
   ]);
   requireThat(registered[1].meta.changes === 1, 409, "publisher_already_bound");
   return json({access_token:token, expires_in:ACCESS_SECONDS});
+}
+
+export async function sourceConnection(request, env) {
+  const origin = request.headers.get("origin");
+  const site = request.headers.get("sec-fetch-site");
+  requireThat((!origin || origin === env.PUBLIC_ORIGIN) && (!site || site === "same-origin" || site === "none"),
+    403, "unexpected_origin");
+  const session = await phone(request, env, false);
+  const writer = await one(env.SYNC_DB,
+    "SELECT d.device_id,p.label FROM devices d JOIN pairing_requests p ON d.device_id=p.device_id AND d.account_id=p.account_id " +
+    "WHERE d.account_id=? AND d.role='writer' AND d.revoked=0 AND p.state='redeemed'", session.account_id);
+  return json({account_id:session.account_id,csrf:session.csrf,writer:writer ?? null});
 }
 
 export async function refreshWriter(request, env) {
