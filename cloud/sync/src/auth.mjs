@@ -113,7 +113,7 @@ export async function decidePairing(request, env) {
   match(input.user_code, /^[A-Za-z0-9_-]{12}$/, "invalid_user_code");
   requireThat(typeof input.approve === "boolean", 422, "invalid_decision");
   if (input.world_id !== undefined) match(input.world_id, UUID);
-  const found = await one(env.SYNC_DB,"SELECT world_id FROM campaigns WHERE account_id=?", session.account_id);
+  const found = await one(env.SYNC_DB,"SELECT world_id FROM compact_heads WHERE account_id=? UNION ALL SELECT world_id FROM campaigns WHERE account_id=? LIMIT 1", session.account_id, session.account_id);
   requireThat(!found || input.world_id === undefined || found.world_id === input.world_id, 409, "wrong_world");
   const status = input.approve ? "approved" : "denied";
   const result = await query(env.SYNC_DB,

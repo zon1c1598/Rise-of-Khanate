@@ -1,7 +1,8 @@
+import {compactRoute} from "./compact.mjs";
 import { authorize, currentWriter, decidePairing, issuePublisher, pairingPage, pollPairing, refreshWriter, revoke, revokeCurrentWriter, sourceConnection, startPairing, startPhone } from "./auth.mjs";
 import { commitByRequest, confirmCheckpoint, finishEnrollment, readBackedPart, readHead, startEnrollment, submitCommit } from "./campaign.mjs";
 import { putPart, stageManifest, verifyManifest } from "./checkpoints.mjs";
-import { json, requireThat, UUID } from "./http.mjs";
+import { json, one, requireThat, UUID } from "./http.mjs";
 import { publicKeys } from "./witness.mjs";
 import { publishWeek, readWeeks } from "./weeks.mjs";
 
@@ -42,9 +43,18 @@ async function route(request, env) {
     case "DELETE /v1/devices/publisher": return revoke(request,env,"publisher");
     case "GET /v1/keys": return json(await publicKeys(env));
   }
+  if (path.startsWith("/v2/game/")) {
+    const auth = await authorize(request,env,"writer");
+    await rateLimit(request,env,method === "GET" ? "compact_read" : "compact_write",120,auth.account_id);
+    return compactRoute(request,env,auth,path);
+  }
   if (path.startsWith("/v1/game/")) {
     const auth = await authorize(request,env,"writer");
-    if (method !== "GET") await rateLimit(request,env,"writer",600,auth.account_id);
+    if (method !== "GET") {
+      await rateLimit(request,env,"writer",600,auth.account_id);
+      if (endpoint !== "DELETE /v1/game/device") requireThat(!await one(env.SYNC_DB,
+        "SELECT 1 FROM compact_heads WHERE account_id=?",auth.account_id),409,"compact_world_enrolled");
+    }
     switch (endpoint) {
       case "POST /v1/game/recover": return recoverLedger(env,auth);
       case "GET /v1/game/weeks": return readWeeks(request,env,auth);

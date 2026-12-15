@@ -105,6 +105,19 @@ static func valid_receipt(receipt: Variant) -> bool:
 		and day(receipt["next_week"]) - day(receipt["week_start"]) == 7
 
 
+static func valid_compact_receipt(receipt: Variant) -> bool:
+	if not receipt is Dictionary or receipt.get("contract_version") != 2 \
+			or not integer(receipt.get("sequence"), 0, 9000000000):
+		return false
+	for field in ["account_ref", "world_id", "head", "request_id", "operation_id"]:
+		if not matches(receipt.get(field), UUID):
+			return false
+	var parent: Variant = receipt.get("parent_head")
+	return (parent == null if receipt["sequence"] == 0 else matches(parent, UUID)) \
+		and matches(receipt.get("record_sha256"), HEX) and matches(receipt.get("state_sha256"), HEX) \
+		and matches(receipt.get("key_id"), KID) and matches(receipt.get("signature"), "^[A-Za-z0-9_-]{86}$")
+
+
 static func valid_key(jwk: Variant, pinned: String) -> bool:
 	return jwk is Dictionary and matches(pinned, KID) and jwk.get("kid") == pinned \
 		and jwk.get("alg") == "ES256" and jwk.get("use") == "sig" and jwk.get("kty") == "EC" \

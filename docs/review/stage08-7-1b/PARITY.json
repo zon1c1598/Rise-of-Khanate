@@ -1,0 +1,55 @@
+{
+  "profiles": [
+    {
+      "id": 0,
+      "operations": 1503,
+      "weeks": 520
+    },
+    {
+      "id": 1,
+      "operations": 730,
+      "weeks": 260
+    },
+    {
+      "id": 2,
+      "operations": 707,
+      "weeks": 260
+    },
+    {
+      "id": 3,
+      "operations": 684,
+      "weeks": 260
+    }
+  ],
+  "operations": {
+    "week_close": 1300,
+    "construction": 127,
+    "capture": 2189,
+    "convoy": 8
+  },
+  "buildings": {
+    "palace": 5,
+    "farm": 5,
+    "market": 5,
+    "barracks": 5,
+    "stable": 5,
+    "walls": 5
+  },
+  "lostCells": 5700,
+  "retakenCells": 5550,
+  "lostFortresses": 283,
+  "retakenFortresses": 283,
+  "uniqueFortresses": [
+    "kz_pvl_akku",
+    "kz_pvl_aksu",
+    "kz_pvl_aktogay",
+    "kz_pvl_atameken",
+    "kz_pvl_bayanaul",
+    "kz_pvl_ekibastuz",
+    "kz_pvl_irtyshsk",
+    "kz_pvl_pavlodar",
+    "kz_pvl_sharbakty",
+    "kz_pvl_terenkol",
+    "kz_pvl_zhelezinka"
+  ]
+}

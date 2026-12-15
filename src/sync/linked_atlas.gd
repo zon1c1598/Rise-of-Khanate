@@ -1,7 +1,9 @@
 extends "res://src/map/atlas.gd"
 ## Entry point for the isolated linked synthetic campaign.
 
-var sync := LinkedCampaign.new()
+var _compact_protocol := "--sync-compact" in OS.get_cmdline_user_args()
+var sync: LinkedCampaign = CompactLinkedCampaign.new() if _compact_protocol else LinkedCampaign.new()
+var _notice_path := (CompactLinkedCampaign.ROOT_V2 if _compact_protocol else LinkedCampaign.ROOT) + "/shown-weeks.json"
 var status_label: Label
 var info_label: Label
 var pairing_label: Label
@@ -30,16 +32,15 @@ var _copy: Button
 var _chronicle_button: Button
 var _disconnect_confirm: ConfirmationDialog
 var _expired := false
-const NOTICES := LinkedCampaign.ROOT + "/shown-weeks.json"
 
 
 func _ready() -> void:
-	slot_path = LinkedCampaign.SLOT
+	slot_path = CompactLinkedCampaign.SLOT_V2 if _compact_protocol else LinkedCampaign.SLOT
 	super._ready()
 	if not loaded:
 		return
 	_build_sync_menu()
-	_notice_revisions = LinkedCampaign._read_json(NOTICES)
+	_notice_revisions = LinkedCampaign._read_json(_notice_path)
 	_open_menu()
 	add_child(sync)
 	sync.installed.connect(_installed)
@@ -48,6 +49,11 @@ func _ready() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--sync-key-id="):
 			pin = arg.trim_prefix("--sync-key-id=")
+		elif arg.begins_with("--sync-origin="):
+			var origin := arg.trim_prefix("--sync-origin=")
+			if SyncWire.matches(origin, "^https://[a-z0-9][a-z0-9.-]*[.]workers[.]dev$") \
+					or SyncWire.matches(origin, "^http://localhost:[1-9][0-9]{0,4}$"):
+				sync.transport.origin = origin
 		if arg == "--sync-manual":
 			_periodic = false
 	await sync.initialize(session, pin)
@@ -236,7 +242,7 @@ func _queue_summaries(opening: bool) -> void:
 	var archive: Array = session.weekly["archive"]
 	if opening and not _notice_revisions.has(world_id):
 		_notice_revisions[world_id] = archive.size()
-		LinkedCampaign._write_json(NOTICES, _notice_revisions)
+		LinkedCampaign._write_json(_notice_path, _notice_revisions)
 		return
 	var queued_through := int(_notice_revisions.get(world_id, 0))
 	if not _notices.is_empty():
@@ -253,7 +259,7 @@ func _show_summary() -> void:
 	var report: Dictionary = _notices.pop_front()
 	var world_id: String = session.state["campaign_id"]
 	_notice_revisions[world_id] = report["week"]
-	if not LinkedCampaign._write_json(NOTICES, _notice_revisions):
+	if not LinkedCampaign._write_json(_notice_path, _notice_revisions):
 		return
 	_summary_week = report["week"]
 	_summary_title.text = "Итоги недели %d" % _summary_week
@@ -359,7 +365,7 @@ func _status(message: String) -> void:
 	_chronicle_button.visible = known
 	sync_button.visible = linked
 	sync_button.disabled = running
-	var uninitialized := linked and not known and sync.online and not FileAccess.file_exists(LinkedCampaign.JOURNAL)
+	var uninitialized := linked and not known and sync.online and not FileAccess.file_exists(CompactLinkedCampaign.JOURNAL_V2 if _compact_protocol else LinkedCampaign.JOURNAL)
 	first_monday.visible = uninitialized
 	genesis_button.visible = uninitialized
 	genesis_button.disabled = running
