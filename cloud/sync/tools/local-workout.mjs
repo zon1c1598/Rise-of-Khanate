@@ -55,7 +55,7 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropRes
   });
   try {
     const db = await mf.getD1Database("SYNC_DB");
-    for (const name of ["0001_contract.sql", "0002_backend.sql", "0003_security.sql", "0004_checkpoint_cache.sql", "0005_compact_protocol.sql"]) {
+    for (const name of ["0001_contract.sql", "0002_backend.sql", "0003_security.sql", "0004_checkpoint_cache.sql", "0005_compact_protocol.sql", "0006_passkey_auth.sql"]) {
       const sql = await readFile(new URL("../migrations/" + name, import.meta.url), "utf8");
       await db.batch(migrationStatements(sql).map((statement) => db.prepare(statement)));
     }

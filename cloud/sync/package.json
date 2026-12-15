@@ -9,12 +9,14 @@
     "db:local": "wrangler d1 migrations apply SYNC_DB --local"
   },
   "dependencies": {
+    "@simplewebauthn/server": "14.2.0",
     "qrcode": "1.5.4"
   },
   "devDependencies": {
-    "wrangler": "4.54.0",
+    "esbuild": "0.27.2",
     "miniflare": "4.20251210.0",
-    "esbuild": "0.27.2"
+    "playwright-core": "1.66.0",
+    "wrangler": "4.54.0"
   },
   "engines": {
     "node": ">=22"
