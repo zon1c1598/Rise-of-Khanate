@@ -1,3 +1,4 @@
+import {expireTemporary} from "../src/limits.mjs";
 import assert from "node:assert/strict";
 import {randomUUID, webcrypto, createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
@@ -73,11 +74,12 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
   const privateJwk = await webcrypto.subtle.exportKey("jwk",keyPair.privateKey);
   const bindings = {SYNC_PROFILE:"synthetic",PUBLIC_ORIGIN:ORIGIN,BOOTSTRAP_TOKEN:BOOT,BOOTSTRAP_ACCOUNT:ACCOUNT,
     CURSOR_SECRET:"test-only-" + randomUUID(),SIGNING_PRIVATE_JWK:JSON.stringify(privateJwk)};
+  let rulesVerdict = true;
   const mf = new Miniflare({modules:true,script:bundle.outputFiles[0].text,compatibilityDate:"2025-12-10",
-    compatibilityFlags:["nodejs_compat"],bindings,d1Databases:["SYNC_DB"],r2Buckets:["WITNESS"]});
+    compatibilityFlags:["nodejs_compat"],bindings,serviceBindings:{VERIFIER:()=>Response.json({valid:rulesVerdict})},d1Databases:["SYNC_DB"],r2Buckets:["WITNESS"]});
   t.after(()=>mf.dispose());
   const db = await mf.getD1Database("SYNC_DB");
-  for (const name of ["0001_contract.sql","0002_backend.sql"]) {
+  for (const name of ["0001_contract.sql","0002_backend.sql", "0003_security.sql"]) {
     const sql = await readFile(new URL("migrations/"+name,HERE),"utf8");
     await db.batch(migrationStatements(sql).map(row=>db.prepare(row)));
   }
@@ -190,6 +192,10 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
     const fixture=checkpoint([firstOperation]);
     firstPoint={id:await stage(fixture),...fixture};
     const input=commitInput(genesis,WEEK,firstOperation,firstPoint);
+    rulesVerdict=false;
+    expect(await call("POST","/v1/game/commits",input,{...writer,...requestId()}),422);
+    assert.equal((await db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,0);
+    rulesVerdict=true;
     const id=randomUUID();
     const results=await Promise.all([id,randomUUID()].map(key=>call("POST","/v1/game/commits",input,{...writer,...requestId(key)})));
     assert.deepEqual(results.map(result=>result.status).sort((a,b)=>a-b),[200,409],JSON.stringify(results));
@@ -268,13 +274,48 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
     assert.equal(expect(await call("GET","/v1/game/commits/by-request/"+request,undefined,writer),200).receipt.commit_id,commitId);
     assert.equal(expect(await call("GET","/v1/game/head",undefined,writer),200).next_week,LATER);
     // Restore only D1's pointer, simulating a stale server snapshot. Independent R2 stays ahead.
-    await db.prepare("UPDATE campaigns SET head=?,witnessed_head=? WHERE account_id=?").bind(
-      firstReceipt.commit_id,firstReceipt.commit_id,ACCOUNT).run();
+    await db.prepare("UPDATE campaigns SET head=?,witnessed_head=?,next_week=? WHERE account_id=?").bind(
+      firstReceipt.commit_id,firstReceipt.commit_id,NEXT,ACCOUNT).run();
     const hold=expect(await call("GET","/v1/game/head",undefined,writer),200);
     assert.equal(hold.status,"recovery_hold");
     assert.equal(hold.witnessed_head,commitId);
     expect(await call("POST","/v1/game/commits",pending,{...writer,...requestId()}),409);
     assert.equal(expect(await call("GET","/v1/game/checkpoints/"+point.id,undefined,writer),200).sha256,fixture.manifest.sha256);
+    await db.batch([
+      db.prepare("DELETE FROM settled_weeks WHERE commit_id=?").bind(commitId),
+      db.prepare("DELETE FROM game_commits WHERE commit_id=?").bind(commitId)
+    ]);
+    await bucket.put(broken,"damaged backed bytes");
+    expect(await call("POST","/v1/game/recover",undefined,writer),503);
+    assert.equal((await db.prepare("SELECT head FROM campaigns").first()).head,firstReceipt.commit_id);
+    assert.equal((await db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,1);
+    await bucket.put(broken,Uint8Array.from(fixture.parts[0]).buffer);
+    const recovered=expect(await call("POST","/v1/game/recover",undefined,writer),200);
+    assert.equal(recovered.restored,1);
+    assert.equal(recovered.witnessed_head,commitId);
+    const staged=(await call("POST","/v1/game/checkpoints",fixture.manifest,{...writer,...requestId()})).data.checkpoint_id;
+    await db.prepare("UPDATE staged_at SET created_ms=0 WHERE checkpoint_id IN (?,?)").bind(staged,point.id).run();
+    await expireTemporary({SYNC_DB:db});
+    assert.equal(await db.prepare("SELECT checkpoint_id FROM checkpoints WHERE checkpoint_id=?").bind(staged).first(),null);
+    assert.equal((await db.prepare("SELECT verified FROM checkpoints WHERE checkpoint_id=?").bind(point.id).first()).verified,1);
+
+    assert.equal((await db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,2);
+    assert.equal(expect(await call("POST","/v1/game/commits",pending,{...writer,...requestId(request)}),200).receipt.commit_id,commitId);
+    const other=randomUUID(), otherDevice=randomUUID(), token=Buffer.alloc(32,17).toString("base64url");
+    await db.batch([
+      db.prepare("INSERT INTO accounts(account_id) VALUES (?)").bind(other),
+      db.prepare("INSERT INTO devices VALUES (?,?,'writer',0)").bind(other,otherDevice),
+      db.prepare("INSERT INTO access_tokens VALUES (?,?,?,'writer',0,?)").bind(SHA(token),other,otherDevice,Date.now()+15000)
+    ]);
+    expect(await call("GET","/v1/game/checkpoints/"+point.id,undefined,bearer(token)),404);
+    expect(await call("GET","/v1/game/commits/by-request/"+request,undefined,bearer(token)),404);
+    await db.prepare("UPDATE access_tokens SET role='publisher' WHERE token_hash=?").bind(SHA(token)).run();
+    expect(await call("POST","/v1/source/weeks",scored(LATER),{...bearer(token),...requestId()}),401);
+    const address="192.0.2.42";
+    await db.prepare("INSERT INTO request_counters VALUES (?,?,24)")
+      .bind(SHA("POST /v1/pairing:"+address),Math.floor(Date.now()/60000)).run();
+    expect(await call("POST","/v1/pairing",{device_label:"rate test"},{"CF-Connecting-IP":address}),429);
+
   });
 
   await t.test("refresh rotation, token replay and revocation fence",async()=>{

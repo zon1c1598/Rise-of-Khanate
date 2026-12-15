@@ -1,0 +1,33 @@
+import {digest, Problem, one, query} from "./http.mjs";
+
+export async function rateLimit(request, env, category, allowance, account) {
+  const minute = Math.floor(Date.now()/60000);
+  // This header is supplied by the Cloudflare edge. Local requests without it share a bucket.
+  const origin = request.headers.get("cf-connecting-ip") ?? "local";
+  const bucket = await digest(category + ":" + (account ?? origin));
+  const row = await one(env.SYNC_DB,"INSERT INTO request_counters VALUES (?,?,1) " +
+    "ON CONFLICT(bucket,minute) DO UPDATE SET used=used+1 WHERE used<? RETURNING used",bucket,minute,allowance);
+  if (!row) throw new Problem(429,"rate_limit");
+}
+
+export async function expireTemporary(env) {
+  const minute = Math.floor(Date.now()/60000);
+  const db = env.SYNC_DB;
+  const now = Date.now();
+  const expired = "(SELECT account_id,checkpoint_id FROM staged_at JOIN checkpoints USING(account_id,checkpoint_id) "+
+    "WHERE created_ms<? AND verified=0 ORDER BY created_ms LIMIT 50)";
+  await db.batch([
+    query(db,"DELETE FROM request_counters WHERE (bucket,minute) IN "+
+      "(SELECT bucket,minute FROM request_counters WHERE minute<? ORDER BY minute LIMIT 500)",minute-60),
+    ...["checkpoint_chunks","backend_manifests","checkpoints"].map(table=>query(db,
+      "DELETE FROM "+table+" WHERE (account_id,checkpoint_id) IN "+expired,now-86400000)),
+    query(db,"DELETE FROM pairing_requests WHERE device_code_hash IN "+
+      "(SELECT device_code_hash FROM pairing_requests WHERE expires_at_ms<? LIMIT 200)",now),
+    query(db,"DELETE FROM phone_sessions WHERE token_hash IN "+
+      "(SELECT token_hash FROM phone_sessions WHERE expires_at_ms<? LIMIT 200)",now),
+    query(db,"DELETE FROM access_tokens WHERE token_hash IN "+
+      "(SELECT token_hash FROM access_tokens WHERE expires_at_ms<? LIMIT 200)",now),
+    query(db,"DELETE FROM refresh_tokens WHERE token_hash IN "+
+      "(SELECT token_hash FROM refresh_tokens WHERE expires_at_ms<? LIMIT 200)",now)
+  ]);
+}

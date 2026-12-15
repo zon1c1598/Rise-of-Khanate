@@ -7,6 +7,8 @@ import { build } from "esbuild";
 import { Miniflare } from "miniflare";
 import { canonical } from "../src/http.mjs";
 
+import { godotVerifier } from "./verifier-service.mjs";
+
 export const ORIGIN = "http://localhost:48184";
 
 export function migrationStatements(sql) {
@@ -40,6 +42,7 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropRes
   const keyId = createHash("sha256").update(canonical({kty, crv, x, y})).digest("hex").slice(0,32);
   const mf = new Miniflare({
     modules: true, script: bundle.outputFiles[0].text, compatibilityDate: "2025-12-10",
+    serviceBindings: {VERIFIER:godotVerifier()},
     compatibilityFlags: ["nodejs_compat"], d1Databases: ["SYNC_DB"], r2Buckets: ["WITNESS"],
     bindings: {
       SYNC_PROFILE: "synthetic", PUBLIC_ORIGIN: origin, BOOTSTRAP_ACCOUNT: randomUUID(),
@@ -49,7 +52,7 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropRes
   });
   try {
     const db = await mf.getD1Database("SYNC_DB");
-    for (const name of ["0001_contract.sql", "0002_backend.sql"]) {
+    for (const name of ["0001_contract.sql", "0002_backend.sql", "0003_security.sql"]) {
       const sql = await readFile(new URL("../migrations/" + name, import.meta.url), "utf8");
       await db.batch(migrationStatements(sql).map((statement) => db.prepare(statement)));
     }
@@ -83,7 +86,7 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropRes
       server.once("error", reject);
       server.listen(port, "127.0.0.1", resolve);
     });
-    return { bootstrap, db, keyId, close: async () => {
+    return { bootstrap, db, keyId, dispatch: mf.dispatchFetch.bind(mf), close: async () => {
       await new Promise((resolve) => server.close(resolve));
       await mf.dispose();
     } };

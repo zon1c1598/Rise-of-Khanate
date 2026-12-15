@@ -1,0 +1,26 @@
+Linux x86-64 · Node.js 24.22.3 · Godot 4.7.2 Standard HEADLESS
+Wrangler 4.54.0: deploy --dry-run, no deployment
+Miniflare 4.20251210.0: 29/29 tests, local D1/R2 and independent Godot verifier
+
+simulate_balance_v1_audit: 130/130
+test_atlas: 85/85
+test_balance: 92/92
+test_balance_ui: 9/9
+test_campaign_ui: 33/33
+test_construction: 74/74
+test_construction_ui: 7/7
+test_economy: 62/62
+test_economy_ui: 14/14
+test_save_reliability: 76/76
+test_save_ui: 16/16
+VIS-001 after | 11 settlements | 651 samples | max drift 0.0000 screen px
+test_settlement_layout: 59/59
+test_sync_weekly_engine_probe: 8/8
+test_territory: 55/55
+test_weekly_campaign: 47/47
+test_weekly_chronicle: 29/29
+test_weekly_saves: 33/33
+geography: 14/14
+contract: 17/17
+
+Regression total: 860/860 plus VIS-001

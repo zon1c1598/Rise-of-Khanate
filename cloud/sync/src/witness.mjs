@@ -83,11 +83,16 @@ export async function attest(env, account, descriptor, checkpoint) {
 export async function backedPart(env, account, id, index) {
   const head = await witnessHead(env,account);
   requireThat(head?.receipt.checkpoint_id === id,404,"checkpoint_not_current");
+  return checkpointPart(env,head.receipt,index);
+}
+
+export async function checkpointPart(env, receipt, index) {
+  const account = receipt.account_ref, id = receipt.checkpoint_id;
   const manifestObject = await env.WITNESS.get(checkpointKey(account,id,"manifest"));
   requireThat(manifestObject,503,"witness_checkpoint_missing");
   const manifest = await manifestObject.json();
-  requireThat(manifest.world_id === head.receipt.world_id && manifest.sha256 === head.receipt.checkpoint_sha256 &&
-    await digest(canonical(manifest)) === head.receipt.manifest_sha256,503,"witness_checkpoint_corrupt");
+  requireThat(manifest.world_id === receipt.world_id && manifest.sha256 === receipt.checkpoint_sha256 &&
+    await digest(canonical(manifest)) === receipt.manifest_sha256,503,"witness_checkpoint_corrupt");
   if (index === null) return manifest;
   requireThat(manifest.parts[index],404,"unknown_part");
   const object = await env.WITNESS.get(checkpointKey(account,id,index));
@@ -96,4 +101,24 @@ export async function backedPart(env, account, id, index) {
   requireThat(buffer.byteLength === manifest.parts[index].octets &&
     await digest(buffer) === manifest.parts[index].sha256,503,"witness_checkpoint_corrupt");
   return buffer;
+}
+
+
+const registryKey = (account,id) => "registry/" + account + "/" + id;
+
+export async function registryRecord(env,account,id) {
+  const object = await env.WITNESS.get(registryKey(account,id));
+  return object ? checkedReceipt(env,await object.json(),account) : null;
+}
+
+export async function preserveRegistry(env, descriptor, row, revisions) {
+  const data = {account_ref:descriptor.account_ref, commit_id:descriptor.commit_id,
+    world_id:descriptor.world_id, checkpoint_sha256:descriptor.checkpoint_sha256, row, revisions};
+  const path = registryKey(data.account_ref,data.commit_id);
+  if (!await registryRecord(env,data.account_ref,data.commit_id)) {
+    await env.WITNESS.put(path,canonical(await seal(env,data)),{onlyIf:new Headers({"If-None-Match":"*"})});
+  }
+  const recorded = await registryRecord(env,data.account_ref,data.commit_id);
+  requireThat(recorded && Object.keys(data).every(k => canonical(recorded[k]) === canonical(data[k])),
+    503,"registry_record_conflict");
 }
