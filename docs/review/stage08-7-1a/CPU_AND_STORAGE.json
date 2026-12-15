@@ -1,0 +1,220 @@
+{
+  "node": "v24.22.3",
+  "kind": "thread CPU from OS; not Cloudflare billing CPU",
+  "platform": "linux",
+  "architecture": "x64",
+  "coverage": {
+    "operations": 57,
+    "kinds": {
+      "week_close": 20,
+      "capture": 6,
+      "construction": 31
+    },
+    "buildingLevels": {
+      "farm": 5,
+      "market": 5,
+      "barracks": 5,
+      "walls": 5,
+      "stable": 5,
+      "palace": 5
+    }
+  },
+  "horizons": [
+    {
+      "week": 52,
+      "generation": 123,
+      "encodedBytes": 861923,
+      "gzippedPartsBytes": 45741,
+      "parts": 4,
+      "holdings": 82,
+      "ledgerRows": 1029,
+      "forecastNoReuseD1OldBytes": 49653796,
+      "forecastNoReuseArchiveBytes": 3393397,
+      "sampledUniqueCompressedBytes": 850353,
+      "compactRules": {
+        "iterations": 50,
+        "batch": 64,
+        "cpuP50ms": 0.1252,
+        "cpuP95ms": 0.4375,
+        "wallP50ms": 0.1313,
+        "wallP95ms": 0.4451
+      },
+      "rulesThroughV6Objects": {
+        "iterations": 50,
+        "batch": 32,
+        "cpuP50ms": 0.3723,
+        "cpuP95ms": 0.9063,
+        "wallP50ms": 0.3173,
+        "wallP95ms": 0.8748
+      },
+      "decodeAndHashOneV6": {
+        "iterations": 30,
+        "batch": 1,
+        "cpuP50ms": 8.004,
+        "cpuP95ms": 12.644,
+        "wallP50ms": 8.6482,
+        "wallP95ms": 11.1162
+      },
+      "compressParts": {
+        "iterations": 8,
+        "batch": 1,
+        "cpuP50ms": 8.003,
+        "cpuP95ms": 12.156,
+        "wallP50ms": 8.169,
+        "wallP95ms": 13.2315
+      }
+    },
+    {
+      "week": 156,
+      "generation": 294,
+      "encodedBytes": 2415639,
+      "gzippedPartsBytes": 105904,
+      "parts": 10,
+      "holdings": 81,
+      "ledgerRows": 3026,
+      "forecastNoReuseD1OldBytes": 366960532,
+      "forecastNoReuseArchiveBytes": 18780857,
+      "sampledUniqueCompressedBytes": 1692056,
+      "compactRules": {
+        "iterations": 50,
+        "batch": 64,
+        "cpuP50ms": 0.1875,
+        "cpuP95ms": 0.5391,
+        "wallP50ms": 0.1826,
+        "wallP95ms": 0.5732
+      },
+      "rulesThroughV6Objects": {
+        "iterations": 50,
+        "batch": 32,
+        "cpuP50ms": 0.3737,
+        "cpuP95ms": 0.5408,
+        "wallP50ms": 0.318,
+        "wallP95ms": 0.4983
+      },
+      "decodeAndHashOneV6": {
+        "iterations": 30,
+        "batch": 1,
+        "cpuP50ms": 19.969,
+        "cpuP95ms": 51.992,
+        "wallP50ms": 18.9186,
+        "wallP95ms": 52.7747
+      },
+      "compressParts": {
+        "iterations": 8,
+        "batch": 1,
+        "cpuP50ms": 15.999,
+        "cpuP95ms": 20.004,
+        "wallP50ms": 16.1447,
+        "wallP95ms": 19.991
+      }
+    },
+    {
+      "week": 260,
+      "generation": 458,
+      "encodedBytes": 3966224,
+      "gzippedPartsBytes": 161939,
+      "parts": 16,
+      "holdings": 81,
+      "ledgerRows": 5017,
+      "forecastNoReuseD1OldBytes": 1014349139,
+      "forecastNoReuseArchiveBytes": 46234731,
+      "sampledUniqueCompressedBytes": 2067671,
+      "compactRules": {
+        "iterations": 50,
+        "batch": 64,
+        "cpuP50ms": 0.125,
+        "cpuP95ms": 0.1881,
+        "wallP50ms": 0.1414,
+        "wallP95ms": 0.2357
+      },
+      "rulesThroughV6Objects": {
+        "iterations": 50,
+        "batch": 32,
+        "cpuP50ms": 0.3752,
+        "cpuP95ms": 0.7499,
+        "wallP50ms": 0.425,
+        "wallP95ms": 0.7348
+      },
+      "decodeAndHashOneV6": {
+        "iterations": 30,
+        "batch": 1,
+        "cpuP50ms": 31.86,
+        "cpuP95ms": 48.491,
+        "wallP50ms": 30.0689,
+        "wallP95ms": 55.2275
+      },
+      "compressParts": {
+        "iterations": 8,
+        "batch": 1,
+        "cpuP50ms": 24.003,
+        "cpuP95ms": 31.971,
+        "wallP50ms": 25.7427,
+        "wallP95ms": 29.9232
+      }
+    },
+    {
+      "week": 520,
+      "generation": 868,
+      "encodedBytes": 7841487,
+      "gzippedPartsBytes": 300871,
+      "parts": 30,
+      "holdings": 81,
+      "ledgerRows": 9992,
+      "forecastNoReuseD1OldBytes": 4229358809,
+      "forecastNoReuseArchiveBytes": 172845601,
+      "sampledUniqueCompressedBytes": 2355024,
+      "compactRules": {
+        "iterations": 50,
+        "batch": 64,
+        "cpuP50ms": 0.125,
+        "cpuP95ms": 0.1876,
+        "wallP50ms": 0.1355,
+        "wallP95ms": 0.2537
+      },
+      "rulesThroughV6Objects": {
+        "iterations": 50,
+        "batch": 32,
+        "cpuP50ms": 0.5,
+        "cpuP95ms": 0.7479,
+        "wallP50ms": 0.5081,
+        "wallP95ms": 0.6608
+      },
+      "decodeAndHashOneV6": {
+        "iterations": 30,
+        "batch": 1,
+        "cpuP50ms": 59.999,
+        "cpuP95ms": 79.998,
+        "wallP50ms": 60.5248,
+        "wallP95ms": 81.0064
+      },
+      "compressParts": {
+        "iterations": 8,
+        "batch": 1,
+        "cpuP50ms": 51.993,
+        "cpuP95ms": 68.051,
+        "wallP50ms": 51.9317,
+        "wallP95ms": 65.5738
+      }
+    }
+  ],
+  "micro": {
+    "javascriptK10000": {
+      "iterations": 40,
+      "batch": 24,
+      "cpuP50ms": 0.1663,
+      "cpuP95ms": 0.1823,
+      "wallP50ms": 0.1148,
+      "wallP95ms": 0.1773
+    },
+    "wasmK10000": {
+      "iterations": 40,
+      "batch": 24,
+      "cpuP50ms": 0.1667,
+      "cpuP95ms": 0.3334,
+      "wallP50ms": 0.1637,
+      "wallP95ms": 0.3173
+    },
+    "sentinel": 604006
+  },
+  "maxRssKiB": 446028
+}

@@ -1,6 +1,6 @@
 import {canonical,digest,json,one,query,requireThat} from "./http.mjs";
-import {checkedPayload,databaseManifest} from "./checkpoints.mjs";
-import {checkpointPart,registryRecord,witnessedReceipt,witnessHead} from "./witness.mjs";
+import {checkedPayload,compactCheckpointStatements,databaseManifest} from "./checkpoints.mjs";
+import {checkpointPart,checkpointParts,registryRecord,witnessedReceipt,witnessHead} from "./witness.mjs";
 
 const COMMIT_FIELDS = ["account_id","commit_id","parent_head","expected_epoch","writer_id","request_id",
   "request_hash","operation_id","kind","assigned_week","source_revision","checkpoint_id","committed_at_ms"];
@@ -47,11 +47,10 @@ export async function recoverLedger(env,auth) {
     total += manifest.octets;
     requireThat(total <= MAX_BYTES,409,"recovery_batch_too_large");
     const bytes = new Uint8Array(manifest.octets);
-    const chunks = [];
+    const chunks = await checkpointParts(env,receipt,manifest);
     let offset = 0;
     for (const part of manifest.parts) {
-      const chunk = await checkpointPart(env,receipt,part.index);
-      chunks.push(chunk);
+      const chunk = chunks[part.index];
       bytes.set(new Uint8Array(chunk),offset);
       offset += chunk.byteLength;
     }
@@ -95,6 +94,7 @@ export async function recoverLedger(env,auth) {
       placeholders(COMMIT_FIELDS.length)+")",...COMMIT_FIELDS.map(name=>row[name])));
     statements.push(query(db,"UPDATE campaigns SET head=?,witnessed_head=?,next_week=? WHERE account_id=?",
       receipt.commit_id,receipt.commit_id,receipt.next_week,account));
+    if (receipt.commit_id !== latest.commit_id) statements.push(...compactCheckpointStatements(db,receipt));
   }
   requireThat((await witnessHead(env,account))?.receipt.commit_id === latest.commit_id,409,"recovery_head_changed");
   statements.push(query(db,"DELETE FROM restore_locks WHERE account_id=?",account));

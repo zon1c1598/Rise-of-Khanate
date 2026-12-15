@@ -15,12 +15,15 @@ export async function expireTemporary(env) {
   const db = env.SYNC_DB;
   const now = Date.now();
   const expired = "(SELECT account_id,checkpoint_id FROM staged_at JOIN checkpoints USING(account_id,checkpoint_id) "+
-    "WHERE created_ms<? AND verified=0 ORDER BY created_ms LIMIT 50)";
+    "WHERE created_ms<? AND NOT EXISTS (SELECT 1 FROM genesis_points g WHERE g.account_id=checkpoints.account_id AND g.checkpoint_id=checkpoints.checkpoint_id) "+
+    "AND NOT EXISTS (SELECT 1 FROM game_commits c WHERE c.account_id=checkpoints.account_id AND c.checkpoint_id=checkpoints.checkpoint_id) "+
+    "AND NOT EXISTS (SELECT 1 FROM checkpoint_cold a WHERE a.account_id=checkpoints.account_id AND a.checkpoint_id=checkpoints.checkpoint_id) "+
+    "ORDER BY created_ms LIMIT 50)";
   await db.batch([
     query(db,"DELETE FROM request_counters WHERE (bucket,minute) IN "+
       "(SELECT bucket,minute FROM request_counters WHERE minute<? ORDER BY minute LIMIT 500)",minute-60),
     ...["checkpoint_chunks","backend_manifests","checkpoints"].map(table=>query(db,
-      "DELETE FROM "+table+" WHERE (account_id,checkpoint_id) IN "+expired,now-86400000)),
+      "DELETE FROM "+table+" WHERE (account_id,checkpoint_id) IN "+expired,Math.floor(now/1000)*1000-86400000)),
     query(db,"DELETE FROM pairing_requests WHERE device_code_hash IN "+
       "(SELECT device_code_hash FROM pairing_requests WHERE expires_at_ms<? LIMIT 200)",now),
     query(db,"DELETE FROM phone_sessions WHERE token_hash IN "+
