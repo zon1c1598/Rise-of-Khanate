@@ -3,7 +3,6 @@ import { body, digest, fields, json, key, match, one, query, requireThat, sameSe
 
 const ACCESS_SECONDS = 900;
 const REFRESH_MS = 30 * 86400000;
-const PHONE_MS = 3600000;
 const PAIR_MS = 300000;
 const POLL_MS = 2000;
 const TOKEN = /^[A-Za-z0-9_-]{43}$/;
@@ -15,37 +14,29 @@ export async function authorize(request, env, role) {
   requireThat(token && TOKEN.test(token), 401, "missing_access_token");
   const row = await one(env.SYNC_DB,
     "SELECT t.* FROM access_tokens t JOIN devices d USING(account_id,device_id) JOIN accounts a USING(account_id) " +
-    "WHERE token_hash=? AND t.expires_at_ms>? AND d.revoked=0 AND t.role=d.role AND (t.role='publisher' OR t.epoch=a.epoch)",
-    await digest(token), Date.now());
+    "WHERE token_hash=? AND t.expires_at_ms>? AND d.revoked=0 AND t.role=d.role AND (t.role='publisher' OR t.epoch=a.epoch)" +
+    (env.PASSKEY_AUTH ? " AND t.account_id=? AND EXISTS (SELECT 1 FROM owner_devices m WHERE m.account_id=t.account_id AND m.device_id=t.device_id)" +
+      " AND (t.role='writer' OR EXISTS(SELECT 1 FROM owner_publisher_sessions p JOIN owner_sessions s ON s.token_hash=p.session_hash "+
+      "WHERE p.token_hash=t.token_hash AND s.expires_at_ms>?))" : ""),
+    await digest(token), Date.now(), ...(env.PASSKEY_AUTH ? [env.PASSKEY_OWNER_ID,Date.now()] : []));
   requireThat(row, 401, "invalid_access_token");
   requireThat(row.role === role, 403, "wrong_role");
   return row;
 }
 
-async function phone(request, env, csrf = true) {
+export async function phone(request, env, csrf = true) {
   const token = request.headers.get("cookie")?.match(/(?:^|;\s*)__Host-session=([^;]+)/)?.[1];
   requireThat(token && TOKEN.test(token), 401, "missing_phone_session");
-  const session = await one(env.SYNC_DB,
-    "SELECT * FROM phone_sessions WHERE token_hash=? AND expires_at_ms>?", await digest(token), Date.now());
+  const sql = env.PASSKEY_AUTH
+    ? "SELECT s.*,o.generation FROM owner_sessions s JOIN owner_identity o USING(account_id) WHERE token_hash=? AND expires_at_ms>? AND account_id=?"
+    : "SELECT * FROM phone_sessions WHERE token_hash=? AND expires_at_ms>?";
+  const session = await one(env.SYNC_DB,sql,await digest(token),Date.now(),...(env.PASSKEY_AUTH ? [env.PASSKEY_OWNER_ID] : []));
   requireThat(session, 401, "expired_phone_session");
   if (csrf) {
     requireThat(request.headers.get("origin") === env.PUBLIC_ORIGIN &&
       await sameSecret(request.headers.get("x-csrf-token"), session.csrf), 403, "csrf");
   }
   return session;
-}
-
-export async function startPhone(request, env) {
-  requireThat(typeof env.BOOTSTRAP_TOKEN === "string" && env.BOOTSTRAP_TOKEN.length >= 32 &&
-    await sameSecret(bearer(request), env.BOOTSTRAP_TOKEN), 401, "invalid_test_bootstrap");
-  const account = match(env.BOOTSTRAP_ACCOUNT, UUID, "invalid_test_account");
-  const token = secret();
-  const csrf = secret();
-  await env.SYNC_DB.batch([
-    query(env.SYNC_DB, "INSERT OR IGNORE INTO accounts(account_id) VALUES (?)", account),
-    query(env.SYNC_DB, "INSERT INTO phone_sessions VALUES (?,?,?,?)", await digest(token), account, csrf, Date.now() + PHONE_MS)
-  ]);
-  return json({csrf}, 201, {"Set-Cookie": "__Host-session=" + token + "; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=3600"});
 }
 
 export async function startPairing(request, env) {
@@ -116,9 +107,11 @@ export async function decidePairing(request, env) {
   const found = await one(env.SYNC_DB,"SELECT world_id FROM compact_heads WHERE account_id=? UNION ALL SELECT world_id FROM campaigns WHERE account_id=? LIMIT 1", session.account_id, session.account_id);
   requireThat(!found || input.world_id === undefined || found.world_id === input.world_id, 409, "wrong_world");
   const status = input.approve ? "approved" : "denied";
+  const live = env.PASSKEY_AUTH ? " AND EXISTS(SELECT 1 FROM owner_sessions WHERE token_hash=? AND expires_at_ms>?)" : "";
   const result = await query(env.SYNC_DB,
-    "UPDATE pairing_requests SET state=?,account_id=?,target_world_id=? WHERE user_code_hash=? AND expires_at_ms>? AND state='pending'",
-    status, session.account_id, found?.world_id ?? input.world_id ?? null, await digest(input.user_code), Date.now()).run();
+    "UPDATE pairing_requests SET state=?,account_id=?,target_world_id=?,owner_approval=? WHERE user_code_hash=? AND expires_at_ms>? AND state='pending'" + live,
+    status, session.account_id, found?.world_id ?? input.world_id ?? null,env.PASSKEY_AUTH ? session.token_hash : null,
+    await digest(input.user_code), Date.now(),...(env.PASSKEY_AUTH ? [session.token_hash,Date.now()] : [])).run();
   requireThat(result.meta.changes === 1, 409, "pairing_not_pending");
   return json({status});
 }
@@ -141,12 +134,16 @@ export async function pollPairing(request, env) {
   const claim = uuid();
   const access = secret(), refresh = secret();
   const claimExists = " EXISTS(SELECT 1 FROM pairing_requests WHERE device_code_hash=? AND redeem_claim=?)";
+  const ownerApproval = env.PASSKEY_AUTH ?
+    " AND account_id=? AND EXISTS(SELECT 1 FROM owner_sessions s WHERE s.account_id=pairing_requests.account_id AND s.token_hash=owner_approval AND s.expires_at_ms>?)" : "";
   const [accepted] = await db.batch([
-    query(db, "UPDATE pairing_requests SET state='redeemed',redeem_claim=? WHERE device_code_hash=? AND state='approved' AND expires_at_ms>?",
-      claim, tokenHash, now),
+    query(db, "UPDATE pairing_requests SET state='redeemed',redeem_claim=? WHERE device_code_hash=? AND state='approved' AND expires_at_ms>?" + ownerApproval,
+      claim, tokenHash, now,...(env.PASSKEY_AUTH ? [env.PASSKEY_OWNER_ID,now] : [])),
     query(db, "UPDATE devices SET revoked=1 WHERE account_id=? AND role='writer' AND" + claimExists, row.account_id, tokenHash, claim),
     query(db, "UPDATE accounts SET epoch=epoch+1,approved_world=? WHERE account_id=? AND" + claimExists, row.target_world_id, row.account_id, tokenHash, claim),
     query(db, "INSERT INTO devices SELECT ?,?,'writer',0 WHERE" + claimExists, row.account_id, row.device_id, tokenHash, claim),
+    ...(env.PASSKEY_AUTH ? [query(db,"INSERT INTO owner_devices SELECT ?,? WHERE"+claimExists,
+      row.account_id,row.device_id,tokenHash,claim)] : []),
     query(db, "UPDATE campaigns SET writer_id=?,writer_epoch=(SELECT epoch FROM accounts WHERE account_id=?) WHERE account_id=? AND" + claimExists,
       row.device_id, row.account_id, row.account_id, tokenHash, claim),
     query(db, "INSERT INTO access_tokens SELECT ?,account_id,?,'writer',epoch,? FROM accounts WHERE account_id=? AND" + claimExists,
@@ -165,14 +162,20 @@ export async function issuePublisher(request, env) {
   fields(input, ["device_id"]);
   match(input.device_id, UUID);
   const db = env.SYNC_DB;
-  const token = secret();
+  const token = secret(), hash = await digest(token);
+  const live = env.PASSKEY_AUTH ? " AND EXISTS(SELECT 1 FROM owner_sessions WHERE token_hash=? AND expires_at_ms>?)" : "";
+  const args = env.PASSKEY_AUTH ? [session.token_hash,Date.now()] : [];
   const registered = await db.batch([
-    query(db, "INSERT OR IGNORE INTO devices VALUES (?,?,'publisher',0)", session.account_id, input.device_id),
+    query(db, "INSERT OR IGNORE INTO devices SELECT ?,?,'publisher',0 WHERE 1"+live, session.account_id, input.device_id,...args),
+    ...(env.PASSKEY_AUTH ? [query(db,"INSERT OR IGNORE INTO owner_devices SELECT account_id,device_id FROM devices "+
+      "WHERE account_id=? AND device_id=? AND role='publisher' AND revoked=0"+live,session.account_id,input.device_id,...args)] : []),
     query(db, "INSERT INTO access_tokens SELECT ?,account_id,device_id,'publisher',0,? FROM devices " +
-      "WHERE account_id=? AND device_id=? AND role='publisher' AND revoked=0",
-      await digest(token), Date.now() + ACCESS_SECONDS * 1000, session.account_id, input.device_id)
+      "WHERE account_id=? AND device_id=? AND role='publisher' AND revoked=0"+live,
+      hash, Date.now() + ACCESS_SECONDS * 1000, session.account_id, input.device_id,...args),
+    ...(env.PASSKEY_AUTH ? [query(db,"INSERT INTO owner_publisher_sessions SELECT token_hash,? FROM access_tokens WHERE token_hash=?",
+      session.token_hash,hash)] : [])
   ]);
-  requireThat(registered[1].meta.changes === 1, 409, "publisher_already_bound");
+  requireThat(registered.at(-1).meta.changes === 1, 409, "publisher_already_bound");
   return json({access_token:token, expires_in:ACCESS_SECONDS});
 }
 
@@ -197,7 +200,9 @@ export async function refreshWriter(request, env) {
   const [changed] = await db.batch([
     query(db, "UPDATE refresh_tokens AS t SET consumed_at_ms=?,claim=? WHERE token_hash=? AND consumed_at_ms IS NULL AND expires_at_ms>? " +
       "AND EXISTS(SELECT 1 FROM accounts a JOIN devices d USING(account_id) WHERE a.account_id=t.account_id AND d.device_id=t.device_id " +
-      "AND d.revoked=0 AND d.role='writer' AND a.epoch=t.writer_epoch)", now, claim, hash, now),
+      "AND d.revoked=0 AND d.role='writer' AND a.epoch=t.writer_epoch)" +
+      (env.PASSKEY_AUTH ? " AND account_id=? AND EXISTS(SELECT 1 FROM owner_devices m WHERE m.account_id=t.account_id AND m.device_id=t.device_id)" : ""),
+      now, claim, hash, now,...(env.PASSKEY_AUTH ? [env.PASSKEY_OWNER_ID] : [])),
     query(db, "INSERT INTO access_tokens SELECT ?,account_id,device_id,'writer',writer_epoch,? FROM refresh_tokens WHERE token_hash=? AND claim=?",
       await digest(access), now + ACCESS_SECONDS * 1000, hash, claim),
     query(db, "INSERT INTO refresh_tokens(token_hash,account_id,device_id,family_id,ordinal,writer_epoch,expires_at_ms)" +
@@ -230,8 +235,10 @@ export async function revoke(request, env, role) {
   if (expected !== null) match(expected,UUID,"invalid_device");
   await query(db, "INSERT OR IGNORE INTO revocations SELECT account_id,?,?,epoch+? FROM accounts WHERE account_id=? " +
     "AND (? IS NULL OR EXISTS(SELECT 1 FROM devices d WHERE d.account_id=accounts.account_id AND d.device_id=? " +
-    "AND d.role='writer' AND d.revoked=0))",
-    requestId, role, role === "writer" ? 1 : 0, session.account_id, expected, expected).run();
+    "AND d.role='writer' AND d.revoked=0))" +
+    (env.PASSKEY_AUTH ? " AND EXISTS(SELECT 1 FROM owner_sessions WHERE token_hash=? AND expires_at_ms>?)" : ""),
+    requestId, role, role === "writer" ? 1 : 0, session.account_id, expected, expected,
+    ...(env.PASSKEY_AUTH ? [session.token_hash,Date.now()] : [])).run();
   const result = await one(db,"SELECT role,target_epoch FROM revocations WHERE account_id=? AND request_id=?", session.account_id, requestId);
   requireThat(result?.role === role,409,"request_body_mismatch");
   return json({writer_epoch:result.target_epoch});

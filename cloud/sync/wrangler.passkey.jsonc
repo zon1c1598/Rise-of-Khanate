@@ -1,0 +1,27 @@
+// Local-only two-D1 prototype. Replace neither IDs nor origins for this stage.
+{
+  "name": "rok-passkey",
+  "main": "src/worker-passkey.mjs",
+  "compatibility_date": "2025-12-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "triggers": {"crons": ["19 3 * * *"]},
+  "vars": {
+    "SYNC_PROFILE": "passkey",
+    "PUBLIC_ORIGIN": "https://rok-passkey.example-account.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "SYNC_DB",
+      "database_name": "rok-synthetic-local",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    },
+    {
+      "binding": "WITNESS_DB",
+      "database_name": "rok-synthetic-local-witness-db",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "witness-migrations"
+    }
+  ]
+}

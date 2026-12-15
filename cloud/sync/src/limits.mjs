@@ -20,6 +20,10 @@ export async function expireTemporary(env) {
     "AND NOT EXISTS (SELECT 1 FROM checkpoint_cold a WHERE a.account_id=checkpoints.account_id AND a.checkpoint_id=checkpoints.checkpoint_id) "+
     "ORDER BY created_ms LIMIT 50)";
   await db.batch([
+    ...(env.PASSKEY_AUTH ? [
+      query(db,"DELETE FROM owner_challenges WHERE challenge_hash IN (SELECT challenge_hash FROM owner_challenges WHERE expires_at_ms<? LIMIT 1000)",now),
+      query(db,"DELETE FROM owner_sessions WHERE token_hash IN (SELECT token_hash FROM owner_sessions WHERE expires_at_ms<? LIMIT 200)",now)
+    ] : []),
     query(db,"DELETE FROM request_counters WHERE (bucket,minute) IN "+
       "(SELECT bucket,minute FROM request_counters WHERE minute<? ORDER BY minute LIMIT 500)",minute-60),
     ...["checkpoint_chunks","backend_manifests","checkpoints"].map(table=>query(db,
