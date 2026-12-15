@@ -5,6 +5,9 @@ import { json, requireThat, UUID } from "./http.mjs";
 import { publicKeys } from "./witness.mjs";
 import { publishWeek, readWeeks } from "./weeks.mjs";
 
+import { rateLimit, expireTemporary } from "./limits.mjs";
+import { recoverLedger } from "./recovery.mjs";
+
 function pathMatch(path, prefix, suffix = "") {
   if (!path.startsWith(prefix) || !path.endsWith(suffix)) return null;
   const middle = path.slice(prefix.length, suffix.length ? -suffix.length : path.length);
@@ -18,6 +21,14 @@ async function route(request, env) {
   const {pathname:path} = url;
   const {method} = request;
   const endpoint = method + " " + path;
+  const edgeLimits = {"POST /v1/test/phone-session": 12, "POST /v1/pairing": 24,
+    "POST /v1/pairing/token": 45, "POST /v1/pairing/decision": 24, "POST /v1/tokens/refresh": 24};
+  if (edgeLimits[endpoint]) await rateLimit(request,env,endpoint,edgeLimits[endpoint]);
+  if (endpoint === "POST /v1/source/weeks") {
+    const auth = await authorize(request,env,"publisher");
+    await rateLimit(request,env,"publication",90,auth.account_id);
+    return publishWeek(request,env,auth);
+  }
   switch (endpoint) {
     case "POST /v1/test/phone-session": return startPhone(request,env);
     case "POST /v1/pairing": return startPairing(request,env);
@@ -30,11 +41,12 @@ async function route(request, env) {
     case "DELETE /v1/devices/writer": return revoke(request,env,"writer");
     case "DELETE /v1/devices/publisher": return revoke(request,env,"publisher");
     case "GET /v1/keys": return json(await publicKeys(env));
-    case "POST /v1/source/weeks": return publishWeek(request,env,await authorize(request,env,"publisher"));
   }
   if (path.startsWith("/v1/game/")) {
     const auth = await authorize(request,env,"writer");
+    if (method !== "GET") await rateLimit(request,env,"writer",600,auth.account_id);
     switch (endpoint) {
+      case "POST /v1/game/recover": return recoverLedger(env,auth);
       case "GET /v1/game/weeks": return readWeeks(request,env,auth);
       case "GET /v1/game/head": return readHead(env,auth);
       case "GET /v1/game/device": return currentWriter(env,auth);
@@ -63,6 +75,9 @@ async function route(request, env) {
 }
 
 export default {
+  async scheduled(_event,bindings) {
+    if (bindings.SYNC_PROFILE === "synthetic") await expireTemporary(bindings);
+  },
   async fetch(request, bindings) {
     try {
       requireThat(bindings.SYNC_DB && bindings.WITNESS,503,"missing_storage_bindings");
@@ -71,7 +86,8 @@ export default {
     } catch (error) {
       const status = Number.isInteger(error.status) ? error.status : 503;
       const code = typeof error.code === "string" && error.status ? error.code : "temporarily_unavailable";
-      return json({code,message:code},status,status === 503 ? {"Retry-After":"2"} : {});
+      return json({code,message:code},status,status === 429 ? {"Retry-After":String(60-Math.floor(Date.now()/1000)%60)} :
+        status === 503 ? {"Retry-After":"2"} : {});
     }
   }
 };

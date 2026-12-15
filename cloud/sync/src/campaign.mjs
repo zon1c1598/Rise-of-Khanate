@@ -1,6 +1,8 @@
-import { body, canonical, DAY, digest, fields, HEX, json, key, match, monday, one, query, requireThat, uuid, UUID } from "./http.mjs";
+import { body, canonical, DAY, digest, fields, HEX, json, key, match, monday, one, query, requireThat, rows, uuid, UUID } from "./http.mjs";
 import { checkedPayload, databaseManifest } from "./checkpoints.mjs";
-import { attest, backedPart, witnessHead, witnessedReceipt } from "./witness.mjs";
+import { attest, backedPart, preserveRegistry, witnessHead, witnessedReceipt } from "./witness.mjs";
+
+import { verifyRules } from "./verification.mjs";
 
 const KINDS = ["week_close","capture","construction","convoy"];
 const readCampaign = (db,account) => one(db,"SELECT * FROM campaigns WHERE account_id=?",account);
@@ -18,6 +20,10 @@ async function readyCommit(env, auth, input, row, checkpoint) {
     next_week:nextMonday(row.assigned_week),
     contract_version:1,issued_at:new Date(row.committed_at_ms).toISOString()
   };
+  const revisions = row.kind === "week_close" ? await rows(env.SYNC_DB,
+    "SELECT * FROM weekly_revisions WHERE account_id=? AND week_start=? AND revision<=? ORDER BY revision",
+    row.account_id,row.assigned_week,row.source_revision) : [];
+  await preserveRegistry(env,descriptor,row,revisions);
   const receipt = await attest(env,auth.account_id,descriptor,checkpoint);
   await query(env.SYNC_DB, "UPDATE campaigns SET witnessed_head=? WHERE account_id=? AND head=? AND witnessed_head IN (?,?)",
     row.commit_id,auth.account_id,row.commit_id,row.parent_head,row.commit_id).run();
@@ -62,6 +68,7 @@ export async function finishEnrollment(request, env, auth) {
   const checkpoint = await checkedPayload(env,manifest);
   requireThat(checkpoint.payload.weekly.monday === campaign.next_week && checkpoint.payload.weekly.snapshot.last_week === 0 &&
     checkpoint.payload.weekly.actions.length === 0 && checkpoint.payload.weekly.archive.length === 0,422,"invalid_genesis");
+  await verifyRules(env,{mode:"genesis",candidate:checkpoint.payload,proposal:{week_start:campaign.next_week}});
   const witness = await witnessHead(env,account);
   requireThat(!witness || witness.receipt.commit_id === input.genesis_id,409,"recovery_hold");
   await query(db,"INSERT OR IGNORE INTO genesis_points VALUES (?,?,?,?,?,?)",account,input.checkpoint_id,campaign.next_week,requestId,Date.now(),auth.epoch).run();
@@ -136,8 +143,7 @@ function proposal(input) {
     intent.target_level >= 1 && intent.target_level <= 5,422,"construction_intent");
 }
 
-// This checks binding between a synthetic proposal and the uploaded v6 document.
-// Only a future independent evaluator may verify the actual game effects.
+// Cheap binding checks precede the independent evaluator.
 function checkSyntheticBinding(input, checkpoint) {
   const payload = checkpoint.payload;
   const action = payload.weekly.actions.at(-1);
@@ -199,18 +205,29 @@ export async function submitCommit(request,env,auth) {
     requireThat(independent?.receipt.commit_id === campaign.witnessed_head && campaign.head === campaign.witnessed_head,
       409,"recovery_hold_or_pending");
     requireThat(campaign.head === input.expected_head,409,"stale_head");
+    if (independent.receipt.parent_head) {
+      const sealed = await one(db,"SELECT kind,assigned_week FROM game_commits WHERE account_id=? AND commit_id=?",account,campaign.head);
+      const prior = sealed && await one(db,"SELECT commit_id FROM settled_weeks WHERE account_id=? AND week_start=?",account,sealed.assigned_week);
+      requireThat(sealed && prior && (sealed.kind !== "week_close" || prior.commit_id === campaign.head),409,"recovery_hold");
+    }
     requireThat(manifest?.verified === 1 && input.checkpoint_sha256 === manifest.sha256 && manifest.world_id === input.world_id,
       409,"checkpoint_unverified");
     const checkpoint = await checkedPayload(env,manifest);
     const action = checkSyntheticBinding(input,checkpoint);
+    let event = null;
     if (input.kind === "week_close") {
-      const revision = await one(db,"SELECT status,event_id FROM weekly_revisions WHERE account_id=? AND week_start=? AND revision=?",
+      const revision = await one(db,"SELECT status,event_id,payload_json FROM weekly_revisions WHERE account_id=? AND week_start=? AND revision=?",
         account,input.week_start,input.revision);
       requireThat(revision && action.status === (revision.status === "rated" ? "active" : revision.status),422,"checkpoint_week_status_mismatch");
       if (Object.hasOwn(action,"source_event")) {
         requireThat(action.source_event === revision.event_id,422,"checkpoint_week_event_mismatch");
       }
+      event = JSON.parse(revision.payload_json);
     }
+    const base = await databaseManifest(db,account,independent.receipt.checkpoint_id);
+    requireThat(base?.verified === 1 && base.sha256 === independent.receipt.checkpoint_sha256,409,"recovery_hold");
+    const parent = await checkedPayload(env,base);
+    await verifyRules(env,{mode:"operation",previous:parent.payload,candidate:checkpoint.payload,proposal:input,event});
     try {
       await query(db,"INSERT INTO game_commits VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",account,uuid(),input.expected_head,
         auth.epoch,auth.device_id,requestId,hash,input.operation_id,input.kind,input.week_start,input.revision ?? null,

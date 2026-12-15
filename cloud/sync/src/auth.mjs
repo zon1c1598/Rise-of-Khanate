@@ -15,7 +15,7 @@ export async function authorize(request, env, role) {
   requireThat(token && TOKEN.test(token), 401, "missing_access_token");
   const row = await one(env.SYNC_DB,
     "SELECT t.* FROM access_tokens t JOIN devices d USING(account_id,device_id) JOIN accounts a USING(account_id) " +
-    "WHERE token_hash=? AND t.expires_at_ms>? AND revoked=0 AND (t.role='publisher' OR t.epoch=a.epoch)",
+    "WHERE token_hash=? AND t.expires_at_ms>? AND d.revoked=0 AND t.role=d.role AND (t.role='publisher' OR t.epoch=a.epoch)",
     await digest(token), Date.now());
   requireThat(row, 401, "invalid_access_token");
   requireThat(row.role === role, 403, "wrong_role");
@@ -197,7 +197,7 @@ export async function refreshWriter(request, env) {
   const [changed] = await db.batch([
     query(db, "UPDATE refresh_tokens AS t SET consumed_at_ms=?,claim=? WHERE token_hash=? AND consumed_at_ms IS NULL AND expires_at_ms>? " +
       "AND EXISTS(SELECT 1 FROM accounts a JOIN devices d USING(account_id) WHERE a.account_id=t.account_id AND d.device_id=t.device_id " +
-      "AND d.revoked=0 AND a.epoch=t.writer_epoch)", now, claim, hash, now),
+      "AND d.revoked=0 AND d.role='writer' AND a.epoch=t.writer_epoch)", now, claim, hash, now),
     query(db, "INSERT INTO access_tokens SELECT ?,account_id,device_id,'writer',writer_epoch,? FROM refresh_tokens WHERE token_hash=? AND claim=?",
       await digest(access), now + ACCESS_SECONDS * 1000, hash, claim),
     query(db, "INSERT INTO refresh_tokens(token_hash,account_id,device_id,family_id,ordinal,writer_epoch,expires_at_ms)" +
