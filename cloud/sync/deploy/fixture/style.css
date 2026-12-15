@@ -1,0 +1,4 @@
+body { margin:0; color:#f5eddb; background:#161913; font:17px/1.5 system-ui,sans-serif; }
+main { max-width:34rem; padding:2rem 1.5rem; margin:8vh auto; }
+h1,a { color:#f2cf87; }
+button { background:#f2cf87; color:#161913; font:inherit; min-height:44px; border:0; padding:0.5rem 1rem; border-radius:0.4rem; }

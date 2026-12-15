@@ -1,0 +1,32 @@
+{
+  "method": "Miniflare real HTTP Worker through V8 sampler 200µs, idle/program/root excluded, cap each sample gap 400µs",
+  "node": "v24.22.3",
+  "loginOptions": {
+    "samples": 32,
+    "cpuP50ms": 1.2,
+    "cpuP95ms": 2.821,
+    "wallP95ms": 28.919,
+    "maxHeapBytes": 6024740
+  },
+  "loginFinish": {
+    "samples": 32,
+    "cpuP50ms": 2.286,
+    "cpuP95ms": 4.626,
+    "wallP95ms": 16.101,
+    "maxHeapBytes": 5867812
+  },
+  "sessionStatus": {
+    "samples": 32,
+    "cpuP50ms": 1.2,
+    "cpuP95ms": 2.245,
+    "wallP95ms": 16.423,
+    "maxHeapBytes": 5922772
+  },
+  "compactHead": {
+    "samples": 32,
+    "cpuP50ms": 1.496,
+    "cpuP95ms": 2.586,
+    "wallP95ms": 13.062,
+    "maxHeapBytes": 5979460
+  }
+}

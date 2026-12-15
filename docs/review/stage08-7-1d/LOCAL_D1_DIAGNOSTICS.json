@@ -1,0 +1,18 @@
+{
+  "SYNC_DB": {
+    "values": {
+      "paused": 0,
+      "reason": "ready",
+      "daily_limit": 1000,
+      "writes_today": 0
+    },
+    "physical_bytes": null
+  },
+  "WITNESS_DB": {
+    "values": {
+      "compact_bytes": 0,
+      "legacy_bytes": 0
+    },
+    "physical_bytes": null
+  }
+}
