@@ -1,0 +1,45 @@
+{
+  "mode": "local Miniflare second D1, persisted with restart, wall time",
+  "results": [
+    {
+      "week": 52,
+      "octets": 861923,
+      "parts": 4,
+      "writeWallMs": 366,
+      "readWallMs": 202,
+      "writeQueries": 11,
+      "readQueries": 3,
+      "persistentWitnessBytes": 48690
+    },
+    {
+      "week": 156,
+      "octets": 2415639,
+      "parts": 10,
+      "writeWallMs": 398,
+      "readWallMs": 201,
+      "writeQueries": 11,
+      "readQueries": 3,
+      "persistentWitnessBytes": 158966
+    },
+    {
+      "week": 260,
+      "octets": 3966224,
+      "parts": 16,
+      "writeWallMs": 590,
+      "readWallMs": 292,
+      "writeQueries": 11,
+      "readQueries": 3,
+      "persistentWitnessBytes": 327304
+    },
+    {
+      "week": 520,
+      "octets": 7841487,
+      "parts": 30,
+      "writeWallMs": 770,
+      "readWallMs": 492,
+      "writeQueries": 12,
+      "readQueries": 3,
+      "persistentWitnessBytes": 625568
+    }
+  ]
+}

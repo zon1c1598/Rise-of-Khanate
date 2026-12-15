@@ -1,5 +1,5 @@
 import { body, canonical, DAY, digest, fields, HEX, json, key, match, monday, one, query, requireThat, rows, uuid, UUID } from "./http.mjs";
-import { checkedPayload, databaseManifest } from "./checkpoints.mjs";
+import { checkedPayload, compactPredecessor, databaseManifest } from "./checkpoints.mjs";
 import { attest, backedPart, preserveRegistry, witnessHead, witnessedReceipt } from "./witness.mjs";
 
 import { verifyRules } from "./verification.mjs";
@@ -159,6 +159,15 @@ function checkSyntheticBinding(input, checkpoint) {
   return action;
 }
 
+async function compactAfterCommit(env, receipt) {
+  try {
+    await compactPredecessor(env,receipt);
+  } catch (error) {
+    // The commit is already durable. A failed cache cleanup must preserve the older copy.
+    console.warn("checkpoint_cache_retained",error.code ?? "storage_error");
+  }
+}
+
 const byRequest = (db,account,id) => one(db,"SELECT * FROM game_commits WHERE account_id=? AND request_id=?",account,id);
 
 async function commitStatus(env, auth, row) {
@@ -170,6 +179,7 @@ async function commitStatus(env, auth, row) {
   if (extId === row.commit_id) {
     await query(env.SYNC_DB,"UPDATE campaigns SET witnessed_head=? WHERE account_id=? AND head=? AND witnessed_head IN (?,?)",
       row.commit_id,auth.account_id,row.commit_id,row.parent_head,row.commit_id).run();
+    await compactAfterCommit(env,ext.receipt);
     return json({status:"witnessed",receipt:ext.receipt});
   }
   if (current.head !== row.commit_id) {
@@ -182,6 +192,7 @@ async function commitStatus(env, auth, row) {
   try {
     const checkpoint = await checkedPayload(env,manifest);
     const receipt = await readyCommit(env,auth,{world_id:current.world_id},row,checkpoint);
+    await compactAfterCommit(env,receipt);
     return json({status:"witnessed",receipt});
   } catch (error) {
     if (error.status === 409) throw error;

@@ -80,7 +80,7 @@ export default {
   },
   async fetch(request, bindings) {
     try {
-      requireThat(bindings.SYNC_DB && bindings.WITNESS,503,"missing_storage_bindings");
+      requireThat(bindings.SYNC_DB && (Boolean(bindings.WITNESS) !== Boolean(bindings.WITNESS_DB)),503,"missing_storage_bindings");
       const env = {...bindings,SYNC_DB:bindings.SYNC_DB.withSession("first-primary")};
       return await route(request,env);
     } catch (error) {

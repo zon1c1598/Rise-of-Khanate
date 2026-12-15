@@ -1,5 +1,7 @@
 import { body, bytes, canonical, digest, fields, HEX, json, key, match, one, query, requireThat, rows, uuid, UUID } from "./http.mjs";
 
+import {checkpointPart, checkpointParts, witnessedReceipt} from "./witness.mjs";
+
 const CAP = 8 * 1024 * 1024;
 const CHUNK = 256 * 1024;
 const integer = (value, min, max) => Number.isSafeInteger(value) && value >= min && value <= max;
@@ -40,7 +42,10 @@ export async function stageManifest(request, env, auth) {
         query(db,"INSERT INTO backend_manifests VALUES (?,?,?,?,?)",auth.account_id,id,requestId,input.world_id,payload)
       ]);
     } catch (error) {
-      if (!await read()) throw error;
+      if (!await read()) {
+        requireThat(!String(error).includes("checkpoint_cache_full"),503,"checkpoint_cache_full");
+        throw error;
+      }
     }
     prior = await read();
   }
@@ -76,9 +81,39 @@ async function readParts(env, account, id) {
   return rows(env.SYNC_DB,"SELECT part,sha256,bytes FROM checkpoint_chunks WHERE account_id=? AND checkpoint_id=? ORDER BY part",account,id);
 }
 
+export function compactCheckpointStatements(db, receipt) {
+  const id = receipt.checkpoint_id, account = receipt.account_ref;
+  return [
+    query(db,"INSERT OR IGNORE INTO checkpoint_cold VALUES (?,?,?)",account,id,receipt.commit_id),
+    query(db,"DELETE FROM checkpoint_chunks WHERE account_id=? AND checkpoint_id=?",account,id)
+  ];
+}
+
+export async function compactPredecessor(env, receipt) {
+  if (!receipt.parent_head) return;
+  const previous = await witnessedReceipt(env,receipt.account_ref,receipt.parent_head);
+  requireThat(previous?.world_id === receipt.world_id,503,"witness_checkpoint_missing");
+  const db = env.SYNC_DB;
+  if (await one(db,"SELECT 1 FROM checkpoint_cold WHERE account_id=? AND checkpoint_id=?",
+    receipt.account_ref,previous.checkpoint_id)) return;
+  const manifest = await checkpointPart(env,previous,null);
+  await checkpointParts(env,previous,manifest);
+  await db.batch(compactCheckpointStatements(db,previous));
+}
+
 export async function checkedPayload(env, stored) {
   const manifest = JSON.parse(stored.manifest_json);
-  const found = await readParts(env, stored.account_id, stored.checkpoint_id);
+  let found = await readParts(env, stored.account_id, stored.checkpoint_id);
+  if (!found.length) {
+    const cold = await one(env.SYNC_DB,"SELECT commit_id FROM checkpoint_cold WHERE account_id=? AND checkpoint_id=?",
+      stored.account_id,stored.checkpoint_id);
+    if (cold) {
+      const receipt = await witnessedReceipt(env,stored.account_id,cold.commit_id);
+      requireThat(receipt?.checkpoint_id === stored.checkpoint_id,503,"witness_checkpoint_missing");
+      const archived = await checkpointParts(env,receipt,manifest);
+      found = archived.map((buffer,part) => ({part,bytes:buffer}));
+    }
+  }
   requireThat(found.length === manifest.parts.length,409,"checkpoint_parts_incomplete");
   const joined = new Uint8Array(manifest.octets);
   let offset = 0;

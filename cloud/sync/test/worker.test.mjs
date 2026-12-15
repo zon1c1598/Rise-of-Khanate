@@ -65,7 +65,8 @@ test("Almaty named-zone boundary, invalid weeks, and durable outbox retry decisi
   assert.equal(afterDelivery(lost,{status:200},2010).state,"delivered");
 });
 
-test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
+for (const witnessD1 of [false,true]) {
+test("Worker HTTP integration against local Miniflare "+(witnessD1 ? "two D1 databases" : "D1 and R2"),async t=>{
   const [bundle,keyPair] = await Promise.all([
     build({entryPoints:[fileURLToPath(new URL("src/worker.mjs",HERE))],bundle:true,write:false,
       platform:"browser",format:"esm",target:"es2022"}),
@@ -76,12 +77,25 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
     CURSOR_SECRET:"test-only-" + randomUUID(),SIGNING_PRIVATE_JWK:JSON.stringify(privateJwk)};
   let rulesVerdict = true;
   const mf = new Miniflare({modules:true,script:bundle.outputFiles[0].text,compatibilityDate:"2025-12-10",
-    compatibilityFlags:["nodejs_compat"],bindings,serviceBindings:{VERIFIER:()=>Response.json({valid:rulesVerdict})},d1Databases:["SYNC_DB"],r2Buckets:["WITNESS"]});
+    compatibilityFlags:["nodejs_compat"],bindings,serviceBindings:{VERIFIER:()=>Response.json({valid:rulesVerdict})},d1Databases:witnessD1 ? ["SYNC_DB","WITNESS_DB"] : ["SYNC_DB"],r2Buckets:witnessD1 ? [] : ["WITNESS"]});
   t.after(()=>mf.dispose());
   const db = await mf.getD1Database("SYNC_DB");
-  for (const name of ["0001_contract.sql","0002_backend.sql", "0003_security.sql"]) {
+  for (const name of ["0001_contract.sql","0002_backend.sql", "0003_security.sql", "0004_checkpoint_cache.sql"]) {
     const sql = await readFile(new URL("migrations/"+name,HERE),"utf8");
     await db.batch(migrationStatements(sql).map(row=>db.prepare(row)));
+  }
+  const witness = witnessD1 ? await mf.getD1Database("WITNESS_DB") : await mf.getR2Bucket("WITNESS");
+  if (witnessD1) {
+    const sql = await readFile(new URL("witness-migrations/0001_objects.sql",HERE),"utf8");
+    await witness.batch(migrationStatements(sql).map(row=>witness.prepare(row)));
+  }
+  async function overwriteArchive(path,value) {
+    if (witnessD1) {
+      const content = typeof value === "string" ? new TextEncoder().encode(value) : new Uint8Array(value);
+      await witness.prepare("INSERT INTO witness_objects VALUES (?,?,?,?) ON CONFLICT(object_key) "+
+        "DO UPDATE SET etag=excluded.etag,metadata=excluded.metadata,data=excluded.data").bind(
+        path,SHA(content),"{}",content.buffer).run();
+    } else await witness.put(path,value);
   }
   async function call(method,path,input,headers = {}) {
     const init = {method,headers:{...headers}};
@@ -212,6 +226,18 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
     assert.equal(recovered.sha256,fixture.manifest.sha256);
     const bytes=await Promise.all(fixture.parts.map((_,i)=>call("GET","/v1/game/checkpoints/"+firstPoint.id+"/parts/"+i,undefined,writer)));
     assert.deepEqual(Buffer.concat(bytes.map(data=>expect(data,200))),fixture.file);
+    assert.equal((await db.prepare("SELECT count(*) n FROM checkpoint_chunks WHERE checkpoint_id!=?")
+      .bind(firstPoint.id).first()).n,0);
+    const path = "blocks-v1/"+ACCOUNT+"/"+fixture.manifest.parts[0].sha256;
+    if (witnessD1) {
+      const archived = await witness.prepare("SELECT length(data) octets,metadata FROM witness_objects WHERE object_key=?").bind(path).first();
+      assert.equal(JSON.parse(archived.metadata).codec,"gzip");
+      assert.ok(archived.octets < fixture.parts[0].length);
+    } else {
+      const archived = await witness.head(path);
+      assert.equal(archived.customMetadata.codec,"gzip");
+      assert.ok(archived.size < fixture.parts[0].length);
+    }
     const {signature,...fields}=firstReceipt;
     const canonical=value=>value===null||typeof value!=="object" ? JSON.stringify(value) : Array.isArray(value) ?
       "["+value.map(canonical).join(",")+"]" : "{"+Object.keys(value).sort().map(k=>JSON.stringify(k)+":"+canonical(value[k])).join(",")+"}";
@@ -262,15 +288,15 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
     const campaign=await db.prepare("SELECT writer_id,writer_epoch FROM campaigns").first();
     const pending=commitInput(firstReceipt.commit_id,NEXT,op,point,campaign.writer_epoch,2);
     const request=randomUUID();
-    const bucket=await mf.getR2Bucket("WITNESS");
-    const broken="checkpoints/"+ACCOUNT+"/"+point.id+"/0";
-    await bucket.put(broken,"injected failure after D1 commit");
+    const broken="blocks-v1/"+ACCOUNT+"/"+fixture.manifest.parts[0].sha256;
+    await overwriteArchive(broken,"injected failure after D1 commit");
     const provisional=expect(await call("POST","/v1/game/commits",pending,{...writer,...requestId(request)}),202);
     const commitId=provisional.commit_id;
     assert.equal(expect(await call("GET","/v1/game/head",undefined,writer),200).status,"pending_witness");
     assert.equal((await db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,2);
     assert.deepEqual(expect(await call("POST","/v1/game/commits",pending,{...writer,...requestId(request)}),202),provisional);
-    await bucket.delete(broken);
+    if (witnessD1) await overwriteArchive(broken,Uint8Array.from(fixture.parts[0]).buffer);
+    else await witness.delete(broken);
     assert.equal(expect(await call("GET","/v1/game/commits/by-request/"+request,undefined,writer),200).receipt.commit_id,commitId);
     assert.equal(expect(await call("GET","/v1/game/head",undefined,writer),200).next_week,LATER);
     // Restore only D1's pointer, simulating a stale server snapshot. Independent R2 stays ahead.
@@ -285,18 +311,27 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
       db.prepare("DELETE FROM settled_weeks WHERE commit_id=?").bind(commitId),
       db.prepare("DELETE FROM game_commits WHERE commit_id=?").bind(commitId)
     ]);
-    await bucket.put(broken,"damaged backed bytes");
+    await overwriteArchive(broken,"damaged backed bytes");
     expect(await call("POST","/v1/game/recover",undefined,writer),503);
     assert.equal((await db.prepare("SELECT head FROM campaigns").first()).head,firstReceipt.commit_id);
     assert.equal((await db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,1);
-    await bucket.put(broken,Uint8Array.from(fixture.parts[0]).buffer);
+    await overwriteArchive(broken,Uint8Array.from(fixture.parts[0]).buffer);
     const recovered=expect(await call("POST","/v1/game/recover",undefined,writer),200);
     assert.equal(recovered.restored,1);
     assert.equal(recovered.witnessed_head,commitId);
     const staged=(await call("POST","/v1/game/checkpoints",fixture.manifest,{...writer,...requestId()})).data.checkpoint_id;
-    await db.prepare("UPDATE staged_at SET created_ms=0 WHERE checkpoint_id IN (?,?)").bind(staged,point.id).run();
+    const orphan=await stage(checkpoint([...committedActions,op]));
+    await db.prepare("UPDATE staged_at SET created_ms=0 WHERE checkpoint_id IN (?,?,?)").bind(staged,point.id,orphan).run();
+    const beforeCleanup=(await db.prepare("SELECT octets FROM checkpoint_cache_budget").first()).octets;
     await expireTemporary({SYNC_DB:db});
     assert.equal(await db.prepare("SELECT checkpoint_id FROM checkpoints WHERE checkpoint_id=?").bind(staged).first(),null);
+    assert.equal(await db.prepare("SELECT checkpoint_id FROM checkpoints WHERE checkpoint_id=?").bind(orphan).first(),null);
+    const afterCleanup=(await db.prepare("SELECT octets FROM checkpoint_cache_budget").first()).octets;
+    assert.ok(afterCleanup < beforeCleanup);
+    await db.prepare("UPDATE checkpoint_cache_budget SET octets=50331648").run();
+    const overBudget=expect(await call("POST","/v1/game/checkpoints",fixture.manifest,{...writer,...requestId()}),503);
+    assert.equal(overBudget.code,"checkpoint_cache_full");
+    await db.prepare("UPDATE checkpoint_cache_budget SET octets=?").bind(afterCleanup).run();
     assert.equal((await db.prepare("SELECT verified FROM checkpoints WHERE checkpoint_id=?").bind(point.id).first()).verified,1);
 
     assert.equal((await db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,2);
@@ -330,3 +365,4 @@ test("Worker HTTP integration against local Miniflare D1 and R2",async t=>{
     expect(await call("GET","/v1/game/head",undefined,bearer(newTokens.access_token)),200);
   });
 });
+}
