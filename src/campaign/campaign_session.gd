@@ -52,8 +52,8 @@ func begin(cost := TerritoryCampaign.DEFAULT_COST, confirmed := false) -> Dictio
 	return _install(base, slot["primary"]["token"], confirmed, {}, SaveDocument.empty_external(), 0, journal)
 
 
-func _found(id: String, cost: int) -> Dictionary:
-	var founded := rules.found(id, now(), cost, sandbox)
+func _found(id: String, cost: int, at := "") -> Dictionary:
+	var founded := rules.found(id, now() if at.is_empty() else at, cost, sandbox)
 	if economy_enabled:
 		if rules.economy.registry.get_version(EconomyRules.DEFAULT_VERSION).is_empty():
 			return _failure("Конфигурация экономики недоступна.")
@@ -69,8 +69,10 @@ func _found(id: String, cost: int) -> Dictionary:
 	return {"ok": true, "state": founded}
 
 
-func prepare_linked_world(id: String, monday: String) -> Dictionary:
-	var founded := _found(id, TerritoryCampaign.DEFAULT_COST)
+func prepare_linked_world(id: String, monday: String, created_at := "") -> Dictionary:
+	if not created_at.is_empty() and not TerritoryCampaign.valid_date(created_at):
+		return _failure("Некорректная дата основания.")
+	var founded := _found(id, TerritoryCampaign.DEFAULT_COST, created_at)
 	if not founded["ok"]:
 		return founded
 	var journal := WeeklyArchive.open(weekly_engine, founded["state"], monday)

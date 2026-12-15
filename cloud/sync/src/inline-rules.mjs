@@ -1,6 +1,7 @@
 import data from "./inline-data.json" with {type:"json"};
 
 const {economy, construction, core, cities, cells, capital} = data;
+export const compactRulesVersion = "weekly1/economy8/construction2/" + data.map;
 const neighbors = new Map(cells.map(([id, around]) => [id, around]));
 const cityInfo = new Map(cities.map(([id, cell, rank]) => [id, {cell, rank:construction.ranks.indexOf(rank)+1}]));
 const resources = ["gold","provisions","power","logistics"];
@@ -302,4 +303,15 @@ export function checkTransition({previous,candidate,proposal,event}) {
       same(actualReport.returned_fortresses,[...priorReport.returned_fortresses,...expected.report.returned_fortresses]),"report_mismatch");
   }
   return true;
+}
+
+// The starting position is derived exclusively from the game assets.
+export function initialPosition(firstDay, worldId) {
+  requireRule(Number.isSafeInteger(firstDay),"calendar");
+  return {holdings:[...core],lost:[],ever:[...core],order:[],historical:core.length,
+    first:{[construction.capital]:{first_control:worldId+":founded",reward_keys:[]}},
+    resources:{...economy.opening},warehouse:vector(key => construction.warehouses[key][0]),wall:0,
+    buildings:{},gameDay:0,convoy:0,revision:0,lastWeek:0,firstDay,originalDay:0,
+    limits:{hold:core.length,remaining:0},flex:{last_day:-1,next_day:firstDay},
+    freeze:{year:0,used:0,consecutive:0},evaluated:[],status:null};
 }

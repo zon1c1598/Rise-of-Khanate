@@ -1,0 +1,49 @@
+{
+  "method": "Local full HTTP, seeded checkpoints. V8 sampler 200 µs excluding idle/program/root and capping sampling gaps at 400 µs. Linux schedstat counts entire workerd process, including emulated D1.",
+  "results": [
+    {
+      "horizon": 52,
+      "actualWeek": 52,
+      "kind": "capture",
+      "operations": 32,
+      "sampledJsCpuP50ms": 4.457,
+      "sampledJsCpuP95ms": 6.052,
+      "wallP95ms": 24.772,
+      "workerdProcessCpuP95ms": 25.724,
+      "v8UsedHeapBytes": 3144496
+    },
+    {
+      "horizon": 156,
+      "actualWeek": 156,
+      "kind": "capture",
+      "operations": 32,
+      "sampledJsCpuP50ms": 4.624,
+      "sampledJsCpuP95ms": 6.579,
+      "wallP95ms": 28.078,
+      "workerdProcessCpuP95ms": 29.566,
+      "v8UsedHeapBytes": 3610940
+    },
+    {
+      "horizon": 260,
+      "actualWeek": 260,
+      "kind": "capture",
+      "operations": 32,
+      "sampledJsCpuP50ms": 3.872,
+      "sampledJsCpuP95ms": 5.393,
+      "wallP95ms": 25.274,
+      "workerdProcessCpuP95ms": 36.054,
+      "v8UsedHeapBytes": 4454260
+    },
+    {
+      "horizon": 520,
+      "actualWeek": 520,
+      "kind": "capture",
+      "operations": 32,
+      "sampledJsCpuP50ms": 3.851,
+      "sampledJsCpuP95ms": 5.166,
+      "wallP95ms": 25.936,
+      "workerdProcessCpuP95ms": 26.737,
+      "v8UsedHeapBytes": 4767964
+    }
+  ]
+}

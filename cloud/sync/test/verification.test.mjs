@@ -47,7 +47,7 @@ test("independent Godot evaluator matches normal campaign and rejects modified v
   }
   await t.test("actual Worker uses the independent evaluator before committing a week",async()=>{
     const origin = "http://localhost:48184";
-    const backend = await startWorkoutWorker({origin,port:0});
+    const backend = await startWorkoutWorker({origin,port:0,witnessD1:true});
     try {
       const world = original.genesis.candidate.world_id;
       const week = original.week_close.event.week_start;
@@ -91,8 +91,28 @@ test("independent Godot evaluator matches normal campaign and rejects modified v
         writer_epoch:head.writer_epoch,week_start:week,revision:1};
       await send("POST","/v1/game/commits",{...input,...await upload(forged)},{...writer,...nonce()},422);
       assert.equal((await backend.db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,0);
-      await send("POST","/v1/game/commits",{...input,...await upload(original.week_close.candidate)},{...writer,...nonce()},200);
+      const oldClose = (await send("POST","/v1/game/commits",{...input,...await upload(original.week_close.candidate)},
+        {...writer,...nonce()},200)).data.receipt;
       assert.equal((await backend.db.prepare("SELECT count(*) n FROM settled_weeks").first()).n,1);
+      const oldCapture = (await send("POST","/v1/game/commits",{...original.capture.proposal,world_id:world,expected_head:oldClose.commit_id,
+        writer_epoch:head.writer_epoch,week_start:week,...await upload(original.capture.candidate)},{...writer,...nonce()},200)).data.receipt;
+      const migration = {world_id:world,writer_epoch:head.writer_epoch,legacy_head:oldCapture.commit_id};
+      await send("POST","/v2/game/migration",{...migration,genesis_id:genesis},{...writer,...nonce()},200);
+      await send("POST","/v2/game/migration",{...migration,intent:{kind:"convoy"}},{...writer,...nonce()},409);
+      const blocked = (await send("GET","/v2/game/head",undefined,writer,200)).data;
+      assert.equal(blocked.status,"migrating");
+      await send("POST","/v1/game/commits",input,{...writer,...nonce()},409);
+      await send("POST","/v2/game/migration",{...migration,intent:{kind:"week_close"}},{...writer,...nonce()},200);
+      await send("POST","/v2/game/migration",{...migration,intent:{...original.capture.proposal.intent,quantity:4}},
+        {...writer,...nonce()},422);
+      await send("POST","/v2/game/migration",{...migration,intent:original.capture.proposal.intent},{...writer,...nonce()},200);
+      const compact = (await send("GET","/v2/game/head",undefined,writer,200)).data;
+      assert.equal(compact.status,"ready");
+      assert.deepEqual(compact.state.resources,original.capture.candidate.campaign.resources);
+      const captured = (await send("POST","/v2/game/operations",{world_id:world,writer_epoch:head.writer_epoch,
+        expected_head:compact.receipt.head,operation_id:randomUUID(),intent:{kind:"capture",quantity:2,use_logistics:true}},
+        {...writer,...nonce()},200)).data;
+      assert.equal(captured.record.action.cells.length,2);
     } finally { await backend.close(); }
   });
 });

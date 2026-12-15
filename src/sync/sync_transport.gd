@@ -5,6 +5,8 @@ signal access_lost
 
 const GAME := "/v1/game"
 var authority: SyncAuthority
+var compact := false
+var origin := SyncWire.ORIGIN
 var pairing: Dictionary = {}
 var deadline := 0
 var next_poll := 0
@@ -31,7 +33,7 @@ func raw(path: String, method := HTTPClient.METHOD_GET, value: Variant = null,
 	elif value != null:
 		bytes = SyncWire.canonical(value).to_utf8_buffer()
 		headers.append("Content-Type: application/json")
-	if request.request_raw(SyncWire.ORIGIN + path, headers, method, bytes) != OK:
+	if request.request_raw(origin + path, headers, method, bytes) != OK:
 		request.queue_free()
 		return {"status":0, "body":{}, "bytes":PackedByteArray(), "code":"offline"}
 	var outcome: Array = await request.request_completed
@@ -54,12 +56,13 @@ func game(path: String, method := HTTPClient.METHOD_GET, value: Variant = null, 
 		var refresh := await renew_access()
 		if refresh["status"] != 200:
 			return refresh
-	var reply := await raw(GAME + path, method, value, id, authority.access, digest)
+	var prefix := "/v2/game" if compact and path.get_slice("?", 0) not in ["/device", "/weeks"] else GAME
+	var reply := await raw(prefix + path, method, value, id, authority.access, digest)
 	if reply["status"] == 401:
 		var refresh := await renew_access()
 		if refresh["status"] != 200:
 			return refresh
-		reply = await raw(GAME + path, method, value, id, authority.access, digest)
+		reply = await raw(prefix + path, method, value, id, authority.access, digest)
 	return reply
 
 
@@ -82,7 +85,7 @@ func start_pairing() -> Dictionary:
 	var info: Dictionary = reply["body"]
 	if reply["status"] != 201 or not SyncWire.matches(info.get("device_code"), SyncWire.TOKEN) \
 			or not SyncWire.matches(info.get("user_code"), "^[A-Za-z0-9_-]{12}$") \
-			or info.get("verification_uri_complete") != SyncWire.ORIGIN + "/pair?user_code=" + info["user_code"] \
+			or info.get("verification_uri_complete") != origin + "/pair?user_code=" + info["user_code"] \
 			or not SyncWire.integer(info.get("expires_in"), 1, 600) or not SyncWire.integer(info.get("interval"), 1, 60) \
 			or not info.get("qr_svg") is String or info["qr_svg"].length() > 30000:
 		return {}

@@ -80,7 +80,7 @@ test("Worker HTTP integration against local Miniflare "+(witnessD1 ? "two D1 dat
     compatibilityFlags:["nodejs_compat"],bindings,serviceBindings:{VERIFIER:()=>Response.json({valid:rulesVerdict})},d1Databases:witnessD1 ? ["SYNC_DB","WITNESS_DB"] : ["SYNC_DB"],r2Buckets:witnessD1 ? [] : ["WITNESS"]});
   t.after(()=>mf.dispose());
   const db = await mf.getD1Database("SYNC_DB");
-  for (const name of ["0001_contract.sql","0002_backend.sql", "0003_security.sql", "0004_checkpoint_cache.sql"]) {
+  for (const name of ["0001_contract.sql","0002_backend.sql", "0003_security.sql", "0004_checkpoint_cache.sql", "0005_compact_protocol.sql"]) {
     const sql = await readFile(new URL("migrations/"+name,HERE),"utf8");
     await db.batch(migrationStatements(sql).map(row=>db.prepare(row)));
   }

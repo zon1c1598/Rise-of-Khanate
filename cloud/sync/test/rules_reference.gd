@@ -19,7 +19,7 @@ func _initialize() -> void:
 	_add(cases, session, SyncWire.weekly_command(event, 1), {"kind":"week_close"}, event)
 	var offer := session.weekly_quote(5, true)
 	assert(offer["ok"])
-	_add(cases, session, {"kind":"capture", "id":"probe-capture", "week":1, "quantity":5,
+	_add(cases, session, {"kind":"capture", "id":"00000000-0000-4000-8000-000000000873", "week":1, "quantity":5,
 		"use_logistics":true, "revision":offer["revision"], "cells":offer["cells"]},
 		{"kind":"capture", "quantity":5, "use_logistics":true})
 	var policy := session.rules.economy.registry.get_version(TerritoryCampaign.BALANCE_VERSION)

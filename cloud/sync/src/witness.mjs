@@ -6,13 +6,20 @@ const encoder = new TextEncoder();
 const algorithm = {name:"ECDSA",namedCurve:"P-256"};
 const signature = {name:"ECDSA",hash:"SHA-256"};
 
-async function keys(env, privateNeeded = false) {
+let cachedSigning;
+
+async function signingMaterial(source) {
   let raw;
-  try { raw = JSON.parse(env.SIGNING_PRIVATE_JWK); } catch {}
+  try { raw = JSON.parse(source); } catch {}
   requireThat(raw?.kty === "EC" && raw.crv === "P-256" && raw.x && raw.y && raw.d,503,"signing_key_not_configured");
   const publicJwk = {kty:"EC",crv:"P-256",x:raw.x,y:raw.y};
-  const kid = (await digest(canonical(publicJwk))).slice(0,32);
-  return {publicJwk,kid,privateKey:privateNeeded ? await crypto.subtle.importKey("jwk",raw,algorithm,false,["sign"]) : null};
+  return {raw,publicJwk,kid:(await digest(canonical(publicJwk))).slice(0,32)};
+}
+
+async function keys(env) {
+  const source = env.SIGNING_PRIVATE_JWK;
+  if (!cachedSigning || cachedSigning.source !== source) cachedSigning = {source,material:signingMaterial(source)};
+  return cachedSigning.material;
 }
 
 export async function publicKeys(env) {
@@ -20,20 +27,23 @@ export async function publicKeys(env) {
   return {keys:[{...publicJwk,kid,use:"sig",alg:"ES256"}]};
 }
 
-async function seal(env, fields) {
-  const {privateKey,kid} = await keys(env,true);
+export async function seal(env, fields) {
+  const material = await keys(env);
+  material.signer ??= crypto.subtle.importKey("jwk",material.raw,algorithm,false,["sign"]);
+  const {kid} = material;
   const signed = {...fields,key_id:kid};
-  const sig = await crypto.subtle.sign(signature,privateKey,encoder.encode(canonical(signed)));
+  const sig = await crypto.subtle.sign(signature,await material.signer,encoder.encode(canonical(signed)));
   return {...signed,signature:b64(sig)};
 }
 
-async function checkedReceipt(env, receipt, account) {
-  const {publicJwk,kid} = await keys(env);
+export async function checkedReceipt(env, receipt, account) {
+  const material = await keys(env);
+  const {publicJwk,kid} = material;
   requireThat(receipt?.account_ref === account && receipt.key_id === kid && typeof receipt.signature === "string",
     503,"witness_invalid");
   const {signature:encoded,...fields} = receipt;
-  const key = await crypto.subtle.importKey("jwk",publicJwk,algorithm,false,["verify"]);
-  requireThat(await crypto.subtle.verify(signature,key,unb64(encoded),encoder.encode(canonical(fields))),503,"witness_invalid");
+  material.verifier ??= crypto.subtle.importKey("jwk",publicJwk,algorithm,false,["verify"]);
+  requireThat(await crypto.subtle.verify(signature,await material.verifier,unb64(encoded),encoder.encode(canonical(fields))),503,"witness_invalid");
   return receipt;
 }
 

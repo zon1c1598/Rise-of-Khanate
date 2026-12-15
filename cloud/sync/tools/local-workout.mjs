@@ -27,7 +27,8 @@ export function migrationStatements(sql) {
   return statements;
 }
 
-export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropResponse = () => false, witnessD1 = false } = {}) {
+export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropResponse = () => false, witnessD1 = false, compactOnly = false } = {}) {
+  if (compactOnly && !witnessD1) throw Error("Compact protocol needs two D1 databases");
   const publicUrl = new URL(origin);
   if (publicUrl.hostname !== "localhost" || !["http:", "https:"].includes(publicUrl.protocol)
       || publicUrl.origin !== origin) throw new Error("Use a localhost origin for the synthetic Worker");
@@ -42,7 +43,7 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropRes
   const keyId = createHash("sha256").update(canonical({kty, crv, x, y})).digest("hex").slice(0,32);
   const mf = new Miniflare({
     modules: true, script: bundle.outputFiles[0].text, compatibilityDate: "2025-12-10",
-    serviceBindings: {VERIFIER:godotVerifier()},
+    serviceBindings: compactOnly ? {} : {VERIFIER:godotVerifier()},
     compatibilityFlags: ["nodejs_compat"],
     d1Databases: witnessD1 ? ["SYNC_DB", "WITNESS_DB"] : ["SYNC_DB"], r2Buckets: witnessD1 ? [] : ["WITNESS"],
     bindings: {
@@ -54,14 +55,16 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropRes
   });
   try {
     const db = await mf.getD1Database("SYNC_DB");
-    for (const name of ["0001_contract.sql", "0002_backend.sql", "0003_security.sql", "0004_checkpoint_cache.sql"]) {
+    for (const name of ["0001_contract.sql", "0002_backend.sql", "0003_security.sql", "0004_checkpoint_cache.sql", "0005_compact_protocol.sql"]) {
       const sql = await readFile(new URL("../migrations/" + name, import.meta.url), "utf8");
       await db.batch(migrationStatements(sql).map((statement) => db.prepare(statement)));
     }
     if (witnessD1) {
       const archive = await mf.getD1Database("WITNESS_DB");
-      const sql = await readFile(new URL("../witness-migrations/0001_objects.sql",import.meta.url),"utf8");
-      await archive.batch(migrationStatements(sql).map(statement => archive.prepare(statement)));
+      for (const name of ["0001_objects.sql","0002_compact_protocol.sql"]) {
+        const sql = await readFile(new URL("../witness-migrations/"+name,import.meta.url),"utf8");
+        await archive.batch(migrationStatements(sql).map(statement => archive.prepare(statement)));
+      }
     }
     const server = createServer(async (request, reply) => {
       if (request.headers.host !== publicUrl.host) {
@@ -104,7 +107,7 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropRes
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const local = await startWorkoutWorker({witnessD1:process.argv.includes("--two-d1")});
+  const local = await startWorkoutWorker({witnessD1:process.argv.includes("--two-d1"),compactOnly:process.argv.includes("--compact-only")});
   console.log("Изолированный Worker для " + ORIGIN);
   console.log("Открытый идентификатор ключа Godot (--sync-key-id=): " + local.keyId);
   console.log("Тестовый ключ этого запуска: " + local.bootstrap);

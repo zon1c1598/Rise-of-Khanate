@@ -1,0 +1,53 @@
+Linux x86-64 · Node 24.22.3 · Godot 4.7.2 Standard headless
+Wrangler 4.54.0 · Miniflare 4.20251210.0
+
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44705.176161
+
+Godot regression summary
+test_atlas.gd.log | Godot visual atlas | headless | window 64x64 | 85/85 checks passed
+test_balance.gd.log | Stage 06 balance | 92/92 checks passed
+test_balance_ui.gd.log | Balance UI | (64, 64) | 9/9 checks passed
+test_campaign_ui.gd.log | Campaign UI | headless | window 64x64 | 33/33 checks passed
+test_construction.gd.log | Construction | 74/74 checks passed
+test_construction_ui.gd.log | Construction UI | (64, 64) | 7/7 checks passed
+test_economy.gd.log | Economy rules and storage | 62/62 checks passed
+test_economy_ui.gd.log | Economy UI | headless | 64x64 | 14/14 checks passed
+test_save_reliability.gd.log | Save reliability | 76/76 checks passed
+test_save_ui.gd.log | Save UI | (64, 64) | 16/16 checks passed
+test_settlement_anchors.gd.log | VIS-001 after | 11 settlements | 646 samples | max drift 0.0000 screen px
+test_settlement_layout.gd.log | Settlement layout | 58/59 checks passed
+test_sync_weekly_engine_probe.gd.log | Stage 08.2 Godot probe | 8/8 checks passed
+test_territory.gd.log | Territory engine | 55/55 checks passed
+test_weekly_campaign.gd.log | Stage 06.2 | 47/47 checks passed
+test_weekly_chronicle.gd.log | Weekly chronicle | headless | 64x64 | 29/29 checks passed
+test_weekly_saves.gd.log | Stage 06.4 | headless | 33/33 checks passed
+simulate_balance_v1_audit.gd.log | Stage 06.1 | 130/130 checks passed
+Layout with explicit resolution, 1366×768 | Settlement layout | 59/59 checks passed
+Layout with explicit resolution, 1920×1080 | Settlement layout | 59/59 checks passed
+Layout reference branch, 1366×768 | Settlement layout | 59/59 checks passed
+
+Compact restore, replay and v6 restart
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Compact transcript and v6 restart | 8 signed entries, full history restored
+
+Geography and sync v1 contract
+----------------------------------------------------------------------
+Ran 14 tests in 1.765s
+
+OK
+----------------------------------------------------------------------
+Ran 17 tests in 0.181s
+
+OK
+
+Wrangler dry-run compact configuration
+Total Upload: 249.35 KiB / gzip: 53.82 KiB
+--dry-run: exiting now.

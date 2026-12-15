@@ -12,7 +12,7 @@ var expires_at := 0
 
 
 func verify(receipt: Dictionary) -> bool:
-	if not SyncWire.valid_key(jwk, pinned_key) or not SyncWire.valid_receipt(receipt) or receipt["key_id"] != pinned_key:
+	if not SyncWire.valid_key(jwk, pinned_key) or not (SyncWire.valid_receipt(receipt) or SyncWire.valid_compact_receipt(receipt)) or receipt["key_id"] != pinned_key:
 		return false
 	var fields := receipt.duplicate()
 	fields.erase("signature")
