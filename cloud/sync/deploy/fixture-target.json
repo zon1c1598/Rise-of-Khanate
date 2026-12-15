@@ -1,0 +1,8 @@
+{
+  "worker": "rok-deployment-rehearsal",
+  "subdomain": "example-account",
+  "account_id": "00000000000000000000000000000000",
+  "owner_id": "00000000-0000-4000-8000-000000000087",
+  "primary": {"name":"rok-rehearsal-primary","id":"00000000-0000-4000-8000-000000000001"},
+  "witness": {"name":"rok-rehearsal-witness","id":"00000000-0000-4000-8000-000000000002"}
+}

@@ -1,0 +1,45 @@
+Rise of Khanate. Этап 8.7.1г. Локальные результаты автоматических проверок.
+Linux. Node.js 24.22.3, Godot 4.7.2 Standard, Wrangler 4.54.0, Chromium.
+
+npm --prefix cloud/sync test
+✔ two real D1 databases execute and restore compact campaigns without a Godot binding (2606.544287ms)
+✔ generated artifact has isolated assets, two D1s and no billable bindings (8.802378ms)
+✔ Workers Logs report separates CPU from wall time, errors and missing samples (1.170147ms)
+✔ independent rules compare with Godot and reject altered operations (732.419175ms)
+✔ passkeys protect a single compact campaign across login, QR and recovery (10088.973395ms)
+✔ Chromium creates and uses a platform passkey through the owner page (4183.546998ms)
+✔ local workerd profiles the additional authorization CPU (5491.769576ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51188.405886
+
+Godot. Успешно 829 проверок. VIS-001 приведён отдельно.
+Stage 06.1 | 130/130 checks passed
+Godot visual atlas | headless | window 64x64 | 85/85 checks passed
+Stage 06 balance | 92/92 checks passed
+Balance UI | (64, 64) | 9/9 checks passed
+Campaign UI | headless | window 64x64 | 33/33 checks passed
+Construction | 74/74 checks passed
+Construction UI | (64, 64) | 7/7 checks passed
+Economy rules and storage | 62/62 checks passed
+Economy UI | headless | 64x64 | 14/14 checks passed
+Save reliability | 76/76 checks passed
+Save UI | (64, 64) | 16/16 checks passed
+VIS-001 after | 11 settlements | 645 samples | max drift 0.0000 screen px
+Settlement layout | 59/59 checks passed
+Stage 08.2 Godot probe | 8/8 checks passed
+Territory engine | 55/55 checks passed
+Stage 06.2 | 47/47 checks passed
+Weekly chronicle | headless | 64x64 | 29/29 checks passed
+Stage 06.4 | headless | 33/33 checks passed
+
+Python. География 14/14. Проверка контракта синхронизации 17/17.
+Wrangler dry-run. 1034.00 KiB, gzip 193.96 KiB. Две D1 и Assets.
+Миграции обеих D1 применены в Wrangler local. Диагностика выполнена.
+В сценарии Miniflare пустые две D1 восстановлены из подписанного тестового журнала.
+Испытания проведены локально. CPU, размер баз и биллинг аккаунта Cloudflare не измерялись.

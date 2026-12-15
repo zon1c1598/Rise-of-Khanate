@@ -1,12 +1,16 @@
 import assert from "node:assert/strict";
-import {readFile,readdir} from "node:fs/promises";
+import {cp,mkdtemp,readFile,readdir,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {test} from "node:test";
+import {execFileSync} from "node:child_process";
 import {createHash,generateKeyPairSync,sign} from "node:crypto";
 import {build} from "esbuild";
 import {Miniflare} from "miniflare";
 import {isoCBOR} from "@simplewebauthn/server/helpers";
 import {digest,secret} from "../src/http.mjs";
+import {exportArchive,restoreStatements} from "../deploy/archive.mjs";
 import {migrationStatements} from "../tools/local-workout.mjs";
 
 const ORIGIN="https://rok.example-owner.workers.dev";
@@ -50,15 +54,22 @@ function authenticator() {
   };
 }
 
-async function setup(t,{profile=false}={}) {
+async function setup(t,{profile=false,kp,withAssets=false}={}) {
   const bundle=await build({entryPoints:[fileURLToPath(new URL("../src/worker-passkey.mjs",import.meta.url))],
     platform:"browser",bundle:true,write:false,format:"esm",external:["node:*"]});
   assert.ok(!bundle.outputFiles[0].text.includes("invalid_test_bootstrap"));
-  const kp=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+  kp ??= await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
   const env={SYNC_PROFILE:"passkey",PUBLIC_ORIGIN:ORIGIN,PASSKEY_OWNER_ID:OWNER,
     PASSKEY_ENROLLMENT_HASH:await digest(SETUP),SIGNING_PRIVATE_JWK:JSON.stringify(await crypto.subtle.exportKey("jwk",kp.privateKey))};
+  let assets;
+  if (withAssets) {
+    const directory=await mkdtemp(join(tmpdir(),"rok-assets-"));
+    t.after(()=>rm(directory,{recursive:true,force:true}));
+    await cp(new URL("../deploy/fixture/",import.meta.url),join(directory,"rpg"),{recursive:true});
+    assets={directory,binding:"ASSETS",routerConfig:{has_user_worker:true,invoke_user_worker_ahead_of_assets:true},assetConfig:{html_handling:"auto-trailing-slash"}};
+  }
   const mf=new Miniflare({modules:true,name:"passkey-test",script:bundle.outputFiles[0].text,compatibilityDate:"2025-12-10",compatibilityFlags:["nodejs_compat"],
-    bindings:env,d1Databases:["SYNC_DB","WITNESS_DB"],...(profile ? {inspectorPort:0} : {})});
+    bindings:env,d1Databases:["SYNC_DB","WITNESS_DB"],...(profile ? {inspectorPort:0} : {}),...(assets ? {assets} : {})});
   t.after(()=>mf.dispose());
   const db=await mf.getD1Database("SYNC_DB"), witness=await mf.getD1Database("WITNESS_DB");
   for (const [binding,folder] of [[db,"migrations"],[witness,"witness-migrations"]]) {
@@ -91,11 +102,11 @@ async function setup(t,{profile=false}={}) {
     return {response,value};
   }
   const clean=()=>db.prepare("DELETE FROM request_counters").run();
-  return {db,witness,call,browser,clean,mf};
+  return {db,witness,call,browser,clean,mf,kp};
 }
 
 test("passkeys protect a single compact campaign across login, QR and recovery",async t=>{
-  const {db,witness,call,browser,clean}=await setup(t);
+  const {db,witness,call,browser,clean,kp}=await setup(t);
   const auth=(path,post,client,status=200,extra={})=>call("/v2/auth/"+path,{post,browser:client,status,...extra});
   const begin=async (mode,client,input={})=>(await auth(mode+"/options",input,client)).value;
   const finish=(mode,client,cred,options,status=201,changes={})=>auth(mode+"/finish",{response:cred(options,mode,changes)},client,status);
@@ -181,6 +192,60 @@ test("passkeys protect a single compact campaign across login, QR and recovery",
   const settled=(await call("/v2/game/operations",{post:{world_id:world,expected_head:enrolled.receipt.head,writer_epoch:before.writer_epoch,
     operation_id:rating.event_id,intent:{kind:"week_close"},source_revision:1},token:pc.access_token,status:200})).value;
   const confirmed=(await call(heads,{token:pc.access_token,status:200})).value;
+  await db.prepare("UPDATE deployment_control SET daily_limit=1").run();
+  const limited=await call("/v2/game/recover",{post:{},token:pc.access_token,status:429});
+  assert.equal(limited.value.code,"daily_sync_budget");
+  assert.match(limited.response.headers.get("Retry-After"),/^\d+$/);
+  await db.prepare("UPDATE deployment_control SET paused=1,reason='operator',daily_limit=1000").run();
+  const blocked=await call("/v1/source/weeks",{post:rating,token:source.access_token,status:503});
+  assert.equal(blocked.value.code,"deployment_paused");
+  assert.deepEqual((await call(heads,{token:pc.access_token,status:200})).value.state,confirmed.state);
+  const diag=(await call("/v2/ops/diagnostics",{browser:phone,status:200})).value;
+  assert.equal(diag.paused,1);
+  assert.ok(diag.compact_bytes>0);
+  await call("/v2/ops/diagnostics",{status:401});
+  const jwk=(await call("/v1/keys",{status:200})).value.keys[0];
+  const trust={keyId:jwk.kid,expectedHead:confirmed.receipt.head};
+  const switchDb={SYNC_DB:db,WITNESS_DB:witness};
+  const archive=await exportArchive({account:OWNER,publicKey:jwk,trust,
+    select:async (binding,sql)=>(await switchDb[binding].prepare(sql).all()).results});
+  assert.equal(archive.records.length,2);
+  assert.equal(archive.feed.length,1);
+  const corrupt=structuredClone(archive);
+  corrupt.records[1].record_json+=" ";
+  await assert.rejects(restoreStatements(corrupt,trust),/Record digest mismatch/);
+  await assert.rejects(restoreStatements(archive,{...trust,expectedHead:enrolled.receipt.head}),/expected head/);
+  const plan=await restoreStatements(archive,trust);
+  const workplace=await mkdtemp(join(tmpdir(),"rok-restore-plan-"));
+  t.after(()=>rm(workplace,{recursive:true,force:true}));
+  const archiveFile=join(workplace,"backup.json"), restoreDir=join(workplace,"restore");
+  const content=JSON.stringify(archive);
+  await writeFile(archiveFile,content);
+  const cli=fileURLToPath(new URL("../deploy/owner.mjs",import.meta.url));
+  execFileSync(process.execPath,[cli,"restore-plan",archiveFile,"--archive-sha",await digest(content),
+    "--key-id",trust.keyId,"--head",trust.expectedHead,"--out",restoreDir]);
+  assert.equal(await readFile(join(restoreDir,"primary.sql"),"utf8"),plan.primary.join("\n")+"\n");
+  assert.equal(await readFile(join(restoreDir,"witness.sql"),"utf8"),plan.witness.join("\n")+"\n");
+  const blank=await setup(t,{kp});
+  for (const [store,statements] of [[blank.db,plan.primary],[blank.witness,plan.witness]]) {
+    await store.batch(statements.map(sql=>store.prepare(sql)));
+    await assert.rejects(store.batch(statements.map(sql=>store.prepare(sql))),/CHECK constraint failed/);
+  }
+  const old=(await blank.call(heads,{token:pc.access_token,status:401})).value;
+  assert.equal(old.code,"invalid_access_token");
+  const newPhone=blank.browser(), newKey=authenticator();
+  const blankAuth=(path,post,status=200)=>blank.call("/v2/auth/"+path,{post,browser:newPhone,status});
+  const newOptions=(await blankAuth("enroll/options",{code:SETUP})).value;
+  await blankAuth("enroll/finish",{response:newKey(newOptions,"enroll")},201);
+  const restoredPair=(await blank.call("/v1/pairing",{post:{device_label:"Restored PC"},status:201})).value;
+  await blank.call("/v1/pairing/decision",{post:{user_code:restoredPair.user_code,approve:true},browser:newPhone,status:200});
+  const newWriter=(await blank.call("/v1/pairing/token",{post:{device_code:restoredPair.device_code},status:200})).value.access_token;
+  const reinstated=(await blank.call(heads,{token:newWriter,status:200})).value;
+  assert.deepEqual(reinstated.receipt,confirmed.receipt);
+  assert.deepEqual(reinstated.state,confirmed.state);
+  assert.equal((await blank.db.prepare("SELECT count(*) n FROM publication_receipts").first()).n,1);
+  await blank.call("/v2/game/recover",{post:{},token:newWriter,status:503});
+  await db.prepare("UPDATE deployment_control SET paused=0,reason='ready'").run();
 
   await clean();
   const lostPhone=browser(), replacement=authenticator();
@@ -226,11 +291,11 @@ test("passkeys protect a single compact campaign across login, QR and recovery",
 test("Chromium creates and uses a platform passkey through the owner page",
   {skip:!process.env.ROK_CHROMIUM,timeout:60000},async t=>{
     const {chromium}=await import("playwright-core");
-    const {mf,call}=await setup(t);
+    const {mf,call}=await setup(t,{withAssets:true});
     const browser=await chromium.launch({executablePath:process.env.ROK_CHROMIUM,headless:true,
       args:["--no-sandbox","--disable-background-networking"]});
     t.after(()=>browser.close());
-    const context=await browser.newContext();
+    const context=await browser.newContext({serviceWorkers:"block"});
     await context.route("**/*",async route=>{
       const original=route.request();
       if (!original.url().startsWith(ORIGIN+"/")) return route.abort();
@@ -244,7 +309,19 @@ test("Chromium creates and uses a platform passkey through the owner page",
     await cdp.send("WebAuthn.addVirtualAuthenticator",{options:{protocol:"ctap2",ctap2Version:"ctap2_1",transport:"internal",
       hasResidentKey:true,hasUserVerification:true,isUserVerified:true,automaticPresenceSimulation:true}});
     page.on("dialog",dialog=>dialog.accept());
-    await page.goto(ORIGIN+"/account");
+    const manifest=await call("/rpg/manifest.webmanifest",{status:200,expectType:"text"});
+    assert.equal(JSON.parse(manifest.value).scope,"/rpg/");
+    const sw=await call("/rpg/sw.js",{status:200,expectType:"text"});
+    assert.equal(sw.response.headers.get("service-worker-allowed"),null);
+    assert.match(sw.value,/shell.includes/);
+    await call("/v1/test/phone-session",{status:404});
+    const redirect=await call("/rpg",{status:308,expectType:"text"});
+    assert.equal(redirect.response.headers.get("location"),"/rpg/");
+    await page.goto(ORIGIN+"/rpg/");
+    await page.getByRole("heading",{name:"Стенд связи Workout RPG"}).waitFor();
+    await page.getByRole("button",{name:"Проверить соединение"}).click();
+    await page.getByText("Войдите с ключом доступа.").waitFor();
+    await page.getByRole("link",{name:"Ключи доступа и устройства"}).click();
     await page.locator("summary").click();
     await page.locator("#code").fill(SETUP);
     await page.locator("[data-flow=enroll]").click();

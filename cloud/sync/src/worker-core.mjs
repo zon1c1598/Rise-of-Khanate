@@ -1,3 +1,4 @@
+import {deploymentMaintenance,diagnostics,requireWriteBudget,secureAsset} from "./deployment.mjs";
 import {compactRoute} from "./compact.mjs";
 import { authorize, currentWriter, decidePairing, issuePublisher, pairingPage, pollPairing, refreshWriter, revoke, revokeCurrentWriter, sourceConnection, startPairing } from "./auth.mjs";
 import { commitByRequest, confirmCheckpoint, finishEnrollment, readBackedPart, readHead, startEnrollment, submitCommit } from "./campaign.mjs";
@@ -22,6 +23,13 @@ async function route(request, env, auth) {
   const {pathname:path} = url;
   const {method} = request;
   const endpoint = method + " " + path;
+  if (auth.passkeys && path === "/rpg") {
+    return new Response(null,{status:308,headers:{Location:"/rpg/"}});
+  }
+  if (auth.passkeys && path.startsWith("/rpg/") && env.ASSETS && ["GET","HEAD"].includes(method)) {
+    return secureAsset(await env.ASSETS.fetch(request),path);
+  }
+  if (auth.passkeys && endpoint === "GET /v2/ops/diagnostics") return diagnostics(request,env);
   if (auth.passkeys && (path === "/account" || path.startsWith("/v2/auth/"))) {
     const response = await auth.passkeys(request,env,path);
     if (response) return response;
@@ -33,6 +41,10 @@ async function route(request, env, auth) {
   if (endpoint === "POST /v1/source/weeks") {
     const auth = await authorize(request,env,"publisher");
     await rateLimit(request,env,"publication",90,auth.account_id);
+    if (env.PASSKEY_AUTH) {
+      const denied=await requireWriteBudget(env);
+      if (denied) return denied;
+    }
     return publishWeek(request,env,auth);
   }
   switch (endpoint) {
@@ -57,6 +69,10 @@ async function route(request, env, auth) {
   if (path.startsWith("/v2/game/")) {
     const auth = await authorize(request,env,"writer");
     await rateLimit(request,env,method === "GET" ? "compact_read" : "compact_write",120,auth.account_id);
+    if (env.PASSKEY_AUTH && method === "POST") {
+      const denied=await requireWriteBudget(env);
+      if (denied) return denied;
+    }
     return compactRoute(request,env,auth,path);
   }
   if (path.startsWith("/v1/game/")) {
@@ -102,6 +118,7 @@ export function createWorker(auth) {
       if (bindings.SYNC_PROFILE === auth.profile) {
         auth.configure?.(bindings);
         await expireTemporary({...bindings,PASSKEY_AUTH:Boolean(auth.passkeys)});
+        if (auth.passkeys) await deploymentMaintenance(bindings);
       }
     },
     async fetch(request, bindings) {
@@ -111,10 +128,12 @@ export function createWorker(auth) {
         const env = {...bindings,SYNC_DB:bindings.SYNC_DB.withSession("first-primary"),PASSKEY_AUTH:Boolean(auth.passkeys)};
         return await route(request,env,auth);
       } catch (error) {
+        if (String(error).includes("deployment_paused")) return json({code:"deployment_paused",message:"deployment_paused"},503,
+          {"Retry-After":"60"});
         const status = Number.isInteger(error.status) ? error.status : 503;
         const code = typeof error.code === "string" && error.status ? error.code : "temporarily_unavailable";
         return json({code,message:code},status,status === 429 ? {"Retry-After":String(60-Math.floor(Date.now()/1000)%60)} :
-          status === 503 ? {"Retry-After":"2"} : {});
+          status === 503 ? {"Retry-After":code === "deployment_paused" ? "60" : "2"} : {});
       }
     }
   };

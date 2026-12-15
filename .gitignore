@@ -6,3 +6,4 @@ __pycache__/
 
 /references/*.import
 /docs/review/*.import
+/cloud/sync/.owner/
