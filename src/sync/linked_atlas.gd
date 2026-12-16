@@ -46,6 +46,8 @@ func _ready() -> void:
 	sync.installed.connect(_installed)
 	sync.status_changed.connect(_status)
 	var pin := ""
+	var local_https := ""
+	var local_certificate := ""
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--sync-key-id="):
 			pin = arg.trim_prefix("--sync-key-id=")
@@ -54,8 +56,19 @@ func _ready() -> void:
 			if SyncWire.matches(origin, "^https://[a-z0-9][a-z0-9.-]*[.]workers[.]dev$") \
 					or SyncWire.matches(origin, "^http://localhost:[1-9][0-9]{0,4}$"):
 				sync.transport.origin = origin
+			elif SyncWire.matches(origin, "^https://localhost:[1-9][0-9]{0,4}$"):
+				local_https = origin
+		elif arg.begins_with("--sync-ca="):
+			local_certificate = arg.trim_prefix("--sync-ca=")
 		if arg == "--sync-manual":
 			_periodic = false
+	if not local_https.is_empty():
+		var certificate := X509Certificate.new()
+		if not _compact_protocol or local_certificate.is_empty() or certificate.load(local_certificate) != OK:
+			_status("Для локального HTTPS требуется сертификат этого стенда.")
+			return
+		sync.transport.origin = local_https
+		sync.transport.local_tls = TLSOptions.client(certificate, "localhost")
 	await sync.initialize(session, pin)
 	_init_finished = true
 	_status(sync.status)

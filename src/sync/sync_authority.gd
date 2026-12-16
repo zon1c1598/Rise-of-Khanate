@@ -12,12 +12,20 @@ var expires_at := 0
 
 
 func verify(receipt: Dictionary) -> bool:
-	if not SyncWire.valid_key(jwk, pinned_key) or not (SyncWire.valid_receipt(receipt) or SyncWire.valid_compact_receipt(receipt)) or receipt["key_id"] != pinned_key:
+	return await verify_many([receipt])
+
+
+func verify_many(receipts: Array) -> bool:
+	if not SyncWire.valid_key(jwk, pinned_key) or receipts.is_empty() or receipts.size() > 8:
 		return false
-	var fields := receipt.duplicate()
-	fields.erase("signature")
-	var hash := Marshalls.raw_to_base64(SyncWire.canonical(fields).sha256_buffer())
-	var result := await call_windows({"mode":"verify", "x":jwk["x"], "y":jwk["y"], "hash":hash, "signature":receipt["signature"]})
+	var checks: Array[Dictionary] = []
+	for receipt: Dictionary in receipts:
+		if not (SyncWire.valid_receipt(receipt) or SyncWire.valid_compact_receipt(receipt)) or receipt["key_id"] != pinned_key:
+			return false
+		var fields := receipt.duplicate()
+		fields.erase("signature")
+		checks.append({"hash":Marshalls.raw_to_base64(SyncWire.canonical(fields).sha256_buffer()), "signature":receipt["signature"]})
+	var result := await call_windows({"mode":"verify", "x":jwk["x"], "y":jwk["y"], "checks":JSON.stringify(checks)})
 	return result.get("ok", false)
 
 
@@ -50,10 +58,10 @@ func clear() -> bool:
 	return result.get("ok", false)
 
 
-func call_windows(request: Dictionary) -> Dictionary:
+func call_windows(request: Dictionary, storage_path := "") -> Dictionary:
 	if OS.get_name() != "Windows":
 		return {}
-	request["path"] = ProjectSettings.globalize_path(vault_path)
+	request["path"] = ProjectSettings.globalize_path(vault_path if storage_path.is_empty() else storage_path)
 	var worker := Thread.new()
 	if worker.start(_pipe.bind(JSON.stringify(request))) != OK:
 		return {}

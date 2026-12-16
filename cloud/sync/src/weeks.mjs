@@ -53,15 +53,18 @@ export async function publishWeek(request, env, auth) {
     auth.account_id, requestId);
   const prior = await accepted();
   if (!prior) {
+    const liveSession = env.PASSKEY_AUTH ? " AND EXISTS(SELECT 1 FROM owner_publisher_sessions a " +
+      "JOIN owner_sessions s ON s.token_hash=a.session_hash WHERE a.token_hash=? AND s.account_id=? AND s.expires_at_ms>?)" : "";
+    const sessionArgs = env.PASSKEY_AUTH ? [auth.token_hash,auth.account_id,Date.now()] : [];
     try {
       const [written] = await db.batch([
         query(db, "INSERT INTO weekly_revisions(account_id,week_start,revision,event_id,policy,status,closes_at_ms,event_hash,payload_json)" +
-          " SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_id=? AND role='publisher' AND revoked=0)",
-          auth.account_id,event.week_start,event.revision,event.event_id,event.policy,event.status,end,hash,payload,auth.account_id,auth.device_id),
-        query(db, "INSERT INTO publication_receipts SELECT account_id,?,?,event_id FROM weekly_revisions WHERE account_id=? AND event_id=?",
+          " SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_id=? AND role='publisher' AND revoked=0)"+liveSession,
+          auth.account_id,event.week_start,event.revision,event.event_id,event.policy,event.status,end,hash,payload,auth.account_id,auth.device_id,...sessionArgs),
+        query(db, "INSERT INTO publication_receipts SELECT account_id,?,?,event_id FROM weekly_revisions WHERE changes()=1 AND account_id=? AND event_id=?",
           requestId,hash,auth.account_id,event.event_id)
       ]);
-      requireThat(written.meta.changes === 1,403,"publisher_revoked");
+      requireThat(written.meta.changes === 1,401,"publication_authority_changed");
     } catch (error) {
       const race = await accepted();
       if (!race) {

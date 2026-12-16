@@ -12,6 +12,7 @@ import {isoCBOR} from "@simplewebauthn/server/helpers";
 import {digest,secret} from "../src/http.mjs";
 import {exportArchive,restoreStatements} from "../deploy/archive.mjs";
 import {migrationStatements} from "../tools/local-workout.mjs";
+import {publishWeek} from "../src/weeks.mjs";
 
 const ORIGIN="https://rok.example-owner.workers.dev";
 const OWNER=crypto.randomUUID();
@@ -64,13 +65,15 @@ async function setup(t,{profile=false,kp,withAssets=false}={}) {
   let assets;
   if (withAssets) {
     const directory=await mkdtemp(join(tmpdir(),"rok-assets-"));
-    t.after(()=>rm(directory,{recursive:true,force:true}));
     await cp(new URL("../deploy/fixture/",import.meta.url),join(directory,"rpg"),{recursive:true});
     assets={directory,binding:"ASSETS",routerConfig:{has_user_worker:true,invoke_user_worker_ahead_of_assets:true},assetConfig:{html_handling:"auto-trailing-slash"}};
   }
   const mf=new Miniflare({modules:true,name:"passkey-test",script:bundle.outputFiles[0].text,compatibilityDate:"2025-12-10",compatibilityFlags:["nodejs_compat"],
     bindings:env,d1Databases:["SYNC_DB","WITNESS_DB"],...(profile ? {inspectorPort:0} : {}),...(assets ? {assets} : {})});
-  t.after(()=>mf.dispose());
+  t.after(async ()=>{
+    await mf.dispose();
+    if (assets) await rm(assets.directory,{recursive:true,force:true,maxRetries:4});
+  });
   const db=await mf.getD1Database("SYNC_DB"), witness=await mf.getD1Database("WITNESS_DB");
   for (const [binding,folder] of [[db,"migrations"],[witness,"witness-migrations"]]) {
     const dir=new URL("../"+folder+"/",import.meta.url);
@@ -288,13 +291,34 @@ test("passkeys protect a single compact campaign across login, QR and recovery",
   await auth("login/options",{},stranger,429,{ip:"192.0.2.240"});
 });
 
+test("publication checks an already authenticated publisher again after logout",async t=>{
+  const {db,call,browser}=await setup(t);
+  const client=browser();
+  const enrollment=(await call("/v2/auth/enroll/options",{post:{code:SETUP},browser:client,status:200})).value;
+  const response=authenticator()(enrollment,"enroll");
+  await call("/v2/auth/enroll/finish",{post:{response},browser:client,status:201});
+  const {access_token}= (await call("/v1/source/session",{post:{device_id:id()},browser:client,status:200})).value;
+  const tokenHash=await digest(access_token);
+  const validated=await db.prepare("SELECT * FROM access_tokens WHERE token_hash=?").bind(tokenHash).first();
+  await call("/v2/auth/logout",{post:{},browser:client,status:200});
+  const packet={contract_version:1,policy:"synthetic-82-v1",timezone:"Asia/Almaty",origin_check:"clear",
+    week_start:"2025-01-06",event_id:id(),revision:1,status:"frozen",reason:"explicit_freeze"};
+  const request=new Request(ORIGIN+"/v1/source/weeks",{method:"POST",
+    headers:{"Content-Type":"application/json","Idempotency-Key":id()},body:JSON.stringify(packet)});
+  await assert.rejects(publishWeek(request,{SYNC_DB:db,PASSKEY_AUTH:true},validated),
+    error=>error.status===401 && error.code==="publication_authority_changed");
+  assert.equal((await db.prepare("SELECT count(*) n FROM weekly_revisions").first()).n,0);
+  assert.equal((await db.prepare("SELECT count(*) n FROM publication_receipts").first()).n,0);
+});
+
 test("Chromium creates and uses a platform passkey through the owner page",
   {skip:!process.env.ROK_CHROMIUM,timeout:60000},async t=>{
     const {chromium}=await import("playwright-core");
+    let browser;
+    t.after(()=>browser?.close());
     const {mf,call}=await setup(t,{withAssets:true});
-    const browser=await chromium.launch({executablePath:process.env.ROK_CHROMIUM,headless:true,
+    browser=await chromium.launch({executablePath:process.env.ROK_CHROMIUM,headless:true,
       args:["--no-sandbox","--disable-background-networking"]});
-    t.after(()=>browser.close());
     const context=await browser.newContext({serviceWorkers:"block"});
     await context.route("**/*",async route=>{
       const original=route.request();

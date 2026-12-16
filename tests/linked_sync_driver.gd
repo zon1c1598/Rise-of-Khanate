@@ -43,6 +43,14 @@ func _act(request: Dictionary) -> Dictionary:
 	var session: CampaignSession = _atlas.session
 	var details := {}
 	match request["action"]:
+		"key_check":
+			var keys := await sync.transport.raw("/v1/keys")
+			details["http"] = keys.get("status")
+			details["request_result"] = keys.get("result")
+			details["origin"] = sync.transport.origin
+			details["cert_configured"] = sync.transport.local_tls != null
+			details["key_matches"] = keys.get("body", {}).get("keys", []).any(
+				func(key): return SyncWire.valid_key(key, sync.authority.pinned_key))
 		"pair":
 			await _atlas._pair()
 			details["code"] = sync.transport.pairing.get("user_code", "")
@@ -114,9 +122,11 @@ func _act(request: Dictionary) -> Dictionary:
 		if city["cell_id"] in holdings:
 			fortresses.append(city["id"])
 	var reports: Array = weekly.get("archive", [])
+	var compact := sync is CompactLinkedCampaign
 	return details.merged({"linked":not sync.authority.refresh.is_empty(), "online":sync.online, "busy":sync.busy or _atlas.ui_busy,
-		"message":sync.status, "pending":FileAccess.file_exists(LinkedCampaign.JOURNAL),
-		"hash":sync.active.get("checkpoint_sha256", ""), "slot":ProjectSettings.globalize_path(LinkedCampaign.SLOT),
+		"message":sync.status, "pending":FileAccess.file_exists(CompactLinkedCampaign.JOURNAL_V2 if compact else LinkedCampaign.JOURNAL),
+		"hash":sync.active.get("checkpoint_sha256", ""), "slot":ProjectSettings.globalize_path(session.store.path),
+		"head":sync.active.get("commit_id", ""), "sequence":(sync as CompactLinkedCampaign)._receipt.get("sequence", -1) if compact else -1,
 		"weeks":reports.size(), "holdings":holdings.size(), "resources":state.get("resources", {}),
 		"summary_week":_atlas._summary_week,
 		"fortresses":fortresses, "generation":sync.generation,

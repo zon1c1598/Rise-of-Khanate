@@ -120,6 +120,7 @@ color:#19150d;border:0;border-radius:5px;margin-right:8px}input{max-width:100%}a
 <h2>Сессии</h2><ul id="sessions"></ul><button id="logout">Выйти</button>
 <h2>Устройства</h2><ul id="devices"></ul><button id="codes">Заменить резервные коды</button>
 </section>
+<p><a href="/rpg/#settings">Вернуться в Workout RPG</a></p>
 <button id="use-key" hidden>Продолжить с ключом доступа</button><p role="status" id="message"></p><pre id="backup" hidden></pre>
 </main><script nonce="${nonce}">(${client.toString()})();</script></body></html>`,{headers:{
     "Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Referrer-Policy":"no-referrer",

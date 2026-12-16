@@ -7,16 +7,18 @@ const SLOT_V2 := ROOT_V2 + "/active.json"
 const JOURNAL_V2 := ROOT_V2 + "/pending.json"
 const KEY_V2 := ROOT_V2 + "/public-key.json"
 const LAST_HEAD := ROOT_V2 + "/last-head.json"
+const LOCAL_PROOF := ROOT_V2 + "/checkpoint.dpapi"
 
 var _receipt: Dictionary = {}
 var _last_result: Dictionary = {}
 var _floor_receipt: Dictionary = {}
+var _cache_sha := ""
 
 
 func initialize(linked_session: CampaignSession, pinned: String) -> void:
 	session = linked_session
 	authority.pinned_key = pinned
-	authority.vault_path = ROOT_V2 + "/authority.dpapi"
+	authority.vault_path = ROOT_V2.path_join("authority-" + transport.origin.sha256_text() + ".dpapi")
 	transport.authority = authority
 	transport.compact = true
 	add_child(authority)
@@ -27,15 +29,19 @@ func initialize(linked_session: CampaignSession, pinned: String) -> void:
 		_note("Компактный слот уже открыт или недоступен.")
 		return
 	var saved := _read_json(KEY_V2)
+	_floor_receipt = _read_json(LAST_HEAD)
 	if pinned.is_empty():
 		authority.pinned_key = saved.get("kid", "")
+	if FileAccess.file_exists(SLOT_V2) and saved.has("kid") and saved["kid"] != authority.pinned_key:
+		_note("Откройте кампанию с исходным ключом сервера.")
+		return
+	var floor_valid := false
 	if SyncWire.valid_key(saved, authority.pinned_key):
 		authority.jwk = saved
-		var floor_record := _read_json(LAST_HEAD)
-		if SyncWire.valid_compact_receipt(floor_record) and await authority.verify(floor_record):
-			_floor_receipt = floor_record
+		floor_valid = SyncWire.valid_compact_receipt(_floor_receipt) and await authority.verify(_floor_receipt)
+	_floor_receipt = _floor_receipt if floor_valid else {}
 	available = true
-	if FileAccess.file_exists(SLOT_V2) and session.resume().get("ok", false):
+	if floor_valid and await _load_local_checkpoint():
 		installed.emit({})
 	if not await authority.load_vault():
 		_note("Хранилище полномочий Windows недоступно.")
@@ -43,6 +49,23 @@ func initialize(linked_session: CampaignSession, pinned: String) -> void:
 		_note("Подключите компьютер в Workout RPG.")
 	else:
 		await synchronize()
+
+
+func _load_local_checkpoint() -> bool:
+	if not FileAccess.file_exists(SLOT_V2):
+		return false
+	var sealed := await authority.call_windows({"mode":"load"}, LOCAL_PROOF)
+	var local: Variant = JSON.parse_string(sealed.get("token", "null") if not sealed.get("token", "").is_empty() else "null")
+	var sha := FileAccess.get_sha256(SLOT_V2)
+	if not local is Dictionary or local.get("origin") != transport.origin or local.get("head") != _floor_receipt["head"] \
+			or local.get("sha256") != sha or not session.resume().get("ok", false):
+		return false
+	_cache_sha = sha
+	_receipt = _floor_receipt
+	last_sync = str(local.get("at", ""))
+	active = {"commit_id":_receipt["head"], "world_id":_receipt["world_id"], "checkpoint_sha256":sha, "issued_at":last_sync}
+	generation = int(session.store.primary().get("generation", 0))
+	return true
 
 
 func trusted_key() -> bool:
@@ -104,11 +127,17 @@ func _synchronize(first_week: String) -> void:
 		var input := {"world_id":SyncWire.uid(), "first_week":first_week, "writer_epoch":server["writer_epoch"]}
 		if not await _send_intent("/enrollment", input):
 			return
-	elif server.get("status") in ["recovery_hold", "pending_witness"]:
+	for attempt in 8:
+		if server.get("status") not in ["recovery_hold", "pending_witness"]:
+			break
 		var repaired := await transport.game("/recover", HTTPClient.METHOD_POST, {})
 		if repaired["status"] != 200:
 			_problem(repaired)
 			return
+		server = repaired["body"]
+	if server.get("status") == "recovery_hold":
+		_note("Восстановление журнала продолжается. Повторите сверку.")
+		return
 	if not await _refresh_head():
 		return
 	if device_name.is_empty():
@@ -192,6 +221,8 @@ func _read_head(view: Dictionary) -> bool:
 			or known["sequence"] > proof["sequence"] or (known["sequence"] == proof["sequence"] and known["head"] != proof["head"])):
 		_fail("Серверная точка относится к другому миру или более ранней операции.")
 		return false
+	if not _receipt.is_empty() and CampaignStore._file_token(SLOT_V2) != _cache_sha:
+		_receipt = {}
 	if _receipt.get("head") != proof["head"]:
 		var replay := CompactJournal.new(session, _receipt)
 		var sequence := int(_receipt.get("sequence", -1))
@@ -201,13 +232,18 @@ func _read_head(view: Dictionary) -> bool:
 			if page["status"] != 200 or not items is Array or items.is_empty():
 				_fail("Подписанная история неполна.")
 				return false
+			var proofs: Array[Dictionary] = []
+			for item: Variant in items:
+				if not item is Dictionary or not SyncWire.valid_compact_receipt(item.get("receipt")):
+					_fail("Квитанция в летописи повреждена.")
+					return false
+				proofs.append(item["receipt"])
+			if not await authority.verify_many(proofs):
+				_fail("Подпись записи летописи не прошла проверку.")
+				return false
 			for item: Dictionary in items:
 				if sequence >= int(proof["sequence"]):
 					break
-				var item_proof: Variant = item.get("receipt")
-				if not SyncWire.valid_compact_receipt(item_proof) or not await authority.verify(item_proof):
-					_fail("Подпись записи летописи не прошла проверку.")
-					return false
 				_last_result = replay.replay(item)
 				if _last_result.is_empty():
 					_fail("Godot не смог воспроизвести подписанную операцию.")
@@ -223,9 +259,17 @@ func _read_head(view: Dictionary) -> bool:
 		if not _write_json(LAST_HEAD, proof):
 			_fail("Не удалось закрепить подтверждённую квитанцию.")
 			return false
+		_cache_sha = FileAccess.get_sha256(SLOT_V2)
+		var at := CampaignSession.now()
+		var seal := await authority.call_windows({"mode":"save","token":JSON.stringify({
+			"origin":transport.origin,"head":proof["head"],"sha256":_cache_sha,"at":at})}, LOCAL_PROOF)
+		if not seal.get("ok", false):
+			_fail("Подтверждённый файл записан, но Windows не удалось закрепить точку для офлайн-открытия.")
+			return false
 		_receipt = proof
 		_floor_receipt = proof
-		active = {"commit_id":proof["head"],"issued_at":CampaignSession.now(),"world_id":proof["world_id"]}
+		active = {"commit_id":proof["head"],"issued_at":at,"world_id":proof["world_id"],"checkpoint_sha256":_cache_sha}
+		generation = int(session.store.primary().get("generation", 0))
 		installed.emit(_last_result)
 	head = server
 	online = true

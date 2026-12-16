@@ -7,6 +7,7 @@ const GAME := "/v1/game"
 var authority: SyncAuthority
 var compact := false
 var origin := SyncWire.ORIGIN
+var local_tls: TLSOptions
 var pairing: Dictionary = {}
 var deadline := 0
 var next_poll := 0
@@ -19,8 +20,14 @@ func raw(path: String, method := HTTPClient.METHOD_GET, value: Variant = null,
 	request.timeout = 8.0
 	request.max_redirects = 0
 	request.body_size_limit = SyncWire.CHUNK
+	if local_tls != null:
+		request.set_tls_options(local_tls)
 	add_child(request)
 	var headers := PackedStringArray()
+	var endpoint := origin
+	if local_tls != null:
+		endpoint = origin.replace("://localhost:", "://127.0.0.1:")
+		headers.append("Host: " + origin.trim_prefix("https://"))
 	if not id.is_empty():
 		headers.append("Idempotency-Key: " + id)
 	if not token.is_empty():
@@ -33,7 +40,7 @@ func raw(path: String, method := HTTPClient.METHOD_GET, value: Variant = null,
 	elif value != null:
 		bytes = SyncWire.canonical(value).to_utf8_buffer()
 		headers.append("Content-Type: application/json")
-	if request.request_raw(origin + path, headers, method, bytes) != OK:
+	if request.request_raw(endpoint + path, headers, method, bytes) != OK:
 		request.queue_free()
 		return {"status":0, "body":{}, "bytes":PackedByteArray(), "code":"offline"}
 	var outcome: Array = await request.request_completed
@@ -48,7 +55,8 @@ func raw(path: String, method := HTTPClient.METHOD_GET, value: Variant = null,
 			if parsed is Dictionary:
 				doc = parsed
 			break
-	return {"status":status, "body":doc, "bytes":content, "code":doc.get("code", "offline" if status == 0 else "")}
+	return {"status":status, "body":doc, "bytes":content, "result":outcome[0],
+		"code":doc.get("code", "offline" if status == 0 else "")}
 
 
 func game(path: String, method := HTTPClient.METHOD_GET, value: Variant = null, id := "", digest := "") -> Dictionary:

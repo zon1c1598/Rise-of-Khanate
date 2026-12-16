@@ -52,9 +52,8 @@ internal static class WindowsAuthority
     {
         var x = Base64Url(request["x"]);
         var y = Base64Url(request["y"]);
-        var signature = Base64Url(request["signature"]);
-        var hash = Convert.FromBase64String(request["hash"]);
-        if (x.Length != 32 || y.Length != 32 || signature.Length != 64 || hash.Length != 32)
+        var checks = Json.Deserialize<List<Dictionary<string, string>>>(request["checks"]);
+        if (x.Length != 32 || y.Length != 32 || checks.Count == 0 || checks.Count > 8)
             return false;
         // BCRYPT_ECCPUBLIC_BLOB: ECDSA P-256 magic, coordinate size, X, Y.
         var blob = new byte[72];
@@ -63,7 +62,16 @@ internal static class WindowsAuthority
         y.CopyTo(blob, 40);
         using (var key = CngKey.Import(blob, CngKeyBlobFormat.EccPublicBlob))
         using (var verifier = new ECDsaCng(key))
-            return verifier.VerifyHash(hash, signature);
+        {
+            foreach (var check in checks)
+            {
+                var signature = Base64Url(check["signature"]);
+                var hash = Convert.FromBase64String(check["hash"]);
+                if (signature.Length != 64 || hash.Length != 32 || !verifier.VerifyHash(hash, signature))
+                    return false;
+            }
+            return true;
+        }
     }
 
     private static byte[] Base64Url(string encoded)

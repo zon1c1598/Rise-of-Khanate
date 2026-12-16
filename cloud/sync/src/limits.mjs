@@ -29,7 +29,9 @@ export async function expireTemporary(env) {
     ...["checkpoint_chunks","backend_manifests","checkpoints"].map(table=>query(db,
       "DELETE FROM "+table+" WHERE (account_id,checkpoint_id) IN "+expired,Math.floor(now/1000)*1000-86400000)),
     query(db,"DELETE FROM pairing_requests WHERE device_code_hash IN "+
-      "(SELECT device_code_hash FROM pairing_requests WHERE expires_at_ms<? LIMIT 200)",now),
+      "(SELECT p.device_code_hash FROM pairing_requests p WHERE p.expires_at_ms<? AND "+
+      "(p.state<>'redeemed' OR NOT EXISTS (SELECT 1 FROM devices d WHERE d.account_id=p.account_id "+
+      "AND d.device_id=p.device_id AND d.role='writer' AND d.revoked=0)) LIMIT 200)",now),
     query(db,"DELETE FROM phone_sessions WHERE token_hash IN "+
       "(SELECT token_hash FROM phone_sessions WHERE expires_at_ms<? LIMIT 200)",now),
     query(db,"DELETE FROM access_tokens WHERE token_hash IN "+

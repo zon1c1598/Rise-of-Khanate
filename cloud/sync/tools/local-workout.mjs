@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID, webcrypto } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { createServer as createSecureServer } from "node:https";
 import { Readable } from "node:stream";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
@@ -27,15 +28,19 @@ export function migrationStatements(sql) {
   return statements;
 }
 
-export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropResponse = () => false, witnessD1 = false, compactOnly = false } = {}) {
+export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropResponse = () => false,
+  witnessD1 = false, compactOnly = false, passkey = null } = {}) {
   if (compactOnly && !witnessD1) throw Error("Compact protocol needs two D1 databases");
   const publicUrl = new URL(origin);
   if (publicUrl.hostname !== "localhost" || !["http:", "https:"].includes(publicUrl.protocol)
       || publicUrl.origin !== origin) throw new Error("Use a localhost origin for the synthetic Worker");
+  if (passkey && (!compactOnly || !passkey.tls || !passkey.assets || Number(publicUrl.port) !== port
+      || publicUrl.protocol !== "https:")) throw new Error("Local passkeys require the HTTPS port, PWA assets and two D1 databases");
   const bootstrap = randomBytes(32).toString("base64url");
+  const entry = passkey ? "./local-passkey-entry.mjs" : "../src/worker.mjs";
   const [bundle, keys] = await Promise.all([
-    build({ entryPoints: [fileURLToPath(new URL("../src/worker.mjs", import.meta.url))],
-      bundle: true, write: false, platform: "browser", format: "esm", target: "es2022" }),
+    build({ entryPoints: [fileURLToPath(new URL(entry, import.meta.url))],
+      bundle: true, write: false, platform: "browser", format: "esm", target: "es2022", external:["node:*"] }),
     webcrypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]),
   ]);
   const privateKey = await webcrypto.subtle.exportKey("jwk", keys.privateKey);
@@ -46,10 +51,16 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropRes
     serviceBindings: compactOnly ? {} : {VERIFIER:godotVerifier()},
     compatibilityFlags: ["nodejs_compat"],
     d1Databases: witnessD1 ? ["SYNC_DB", "WITNESS_DB"] : ["SYNC_DB"], r2Buckets: witnessD1 ? [] : ["WITNESS"],
+    ...(passkey ? {assets:{directory:passkey.assets,binding:"ASSETS",
+      routerConfig:{has_user_worker:true,invoke_user_worker_ahead_of_assets:true},
+      assetConfig:{html_handling:"auto-trailing-slash"}}} : {}),
     bindings: {
-      SYNC_PROFILE: "synthetic", PUBLIC_ORIGIN: origin, BOOTSTRAP_ACCOUNT: randomUUID(),
+      PUBLIC_ORIGIN: origin,
+      ...(passkey ? {SYNC_PROFILE:"passkey",PASSKEY_OWNER_ID:randomUUID(),
+        PASSKEY_ENROLLMENT_HASH:createHash("sha256").update(bootstrap).digest("hex")}
+        : {SYNC_PROFILE:"synthetic",BOOTSTRAP_ACCOUNT:randomUUID(),BOOTSTRAP_TOKEN:bootstrap}),
       INLINE_RULES_CROSSCHECK: witnessD1 ? "1" : "0",
-      BOOTSTRAP_TOKEN: bootstrap, CURSOR_SECRET: randomBytes(32).toString("base64url"),
+      CURSOR_SECRET: randomBytes(32).toString("base64url"),
       SIGNING_PRIVATE_JWK: JSON.stringify(privateKey),
     },
   });
@@ -59,14 +70,14 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropRes
       const sql = await readFile(new URL("../migrations/" + name, import.meta.url), "utf8");
       await db.batch(migrationStatements(sql).map((statement) => db.prepare(statement)));
     }
-    if (witnessD1) {
-      const archive = await mf.getD1Database("WITNESS_DB");
+    const archive = witnessD1 ? await mf.getD1Database("WITNESS_DB") : null;
+    if (archive) {
       for (const name of ["0001_objects.sql","0002_compact_protocol.sql"]) {
         const sql = await readFile(new URL("../witness-migrations/"+name,import.meta.url),"utf8");
         await archive.batch(migrationStatements(sql).map(statement => archive.prepare(statement)));
       }
     }
-    const server = createServer(async (request, reply) => {
+    const handle = async (request, reply) => {
       if (request.headers.host !== publicUrl.host) {
         reply.writeHead(403).end();
         return;
@@ -91,12 +102,13 @@ export async function startWorkoutWorker({ origin = ORIGIN, port = 8787, dropRes
         if (!reply.headersSent) reply.writeHead(503, { "Content-Type": "application/json" });
         reply.end('{"code":"local_worker_unavailable"}');
       }
-    });
+    };
+    const server = passkey ? createSecureServer(passkey.tls,handle) : createServer(handle);
     await new Promise((resolve, reject) => {
       server.once("error", reject);
       server.listen(port, "127.0.0.1", resolve);
     });
-    return { bootstrap, db, keyId, dispatch: mf.dispatchFetch.bind(mf), close: async () => {
+    return { bootstrap, db, archive, keyId, dispatch: mf.dispatchFetch.bind(mf), close: async () => {
       await new Promise((resolve) => server.close(resolve));
       await mf.dispose();
     } };

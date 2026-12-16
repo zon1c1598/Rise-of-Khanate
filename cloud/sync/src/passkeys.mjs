@@ -13,10 +13,11 @@ const SESSION_MS = 3600000;
 const CHALLENGE_MS = 180000;
 const ES256 = -7;
 
-export function passkeyOrigin(env) {
+export function passkeyOrigin(env, local = false) {
   const url = new URL(env.PUBLIC_ORIGIN);
-  requireThat(url.origin === env.PUBLIC_ORIGIN && url.protocol === "https:" && !url.port &&
-    /^(?:[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev)$/.test(url.hostname) &&
+  const expected = local ? url.hostname === "localhost" && Boolean(url.port)
+    : !url.port && /^[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(url.hostname);
+  requireThat(url.origin === env.PUBLIC_ORIGIN && url.protocol === "https:" && expected &&
     !env.BOOTSTRAP_ACCOUNT && !env.BOOTSTRAP_TOKEN && UUID.test(env.PASSKEY_OWNER_ID ?? ""),
     503,"passkey_configuration");
   return url;
