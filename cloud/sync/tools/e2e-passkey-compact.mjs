@@ -77,6 +77,15 @@ async function check(response,status,label) {
   return response.json();
 }
 
+async function retryDelay(response) {
+  const seconds=Number(response.headers()["retry-after"]);
+  assert.ok(Number.isInteger(seconds) && seconds>0 && seconds<=60,"bounded Retry-After");
+  if (await response.json().then(body=>body.code) !== "rate_limit") throw Error("Unexpected rate-limit bucket");
+  await response.dispose();
+  await delay(seconds*1000+150);
+  return seconds;
+}
+
 const date=(monday,days)=>new Date(Date.parse(monday)+days*86400000).toISOString().slice(0,10);
 const size=async (db,table)=>(await db.prepare("SELECT count(*) n FROM "+table).first()).n;
 
@@ -122,7 +131,12 @@ try {
     const challenge=await pc("pair");
     assert.ok(challenge.qr && challenge.code,"Godot QR: "+challenge.message);
     await pairPage(challenge.code);
-    await until(async ()=>{const state=await pc("state");return state.linked && !state.busy;},"Windows pairing");
+    let state;
+    try {
+      await until(async ()=>{state=await pc("state");return state.linked && !state.busy;},"Windows pairing",120000);
+    } catch (error) {
+      throw Error(error.message+": "+(state?.message ?? "no Windows status"),{cause:error});
+    }
     await getStatus("Устройство подключено");
   };
   const virtual=await browser.newCDPSession(page);
@@ -237,8 +251,17 @@ try {
   assert.equal((await pc("sync")).head,captured.head);
   console.log("Восстановление локального v6, DPAPI, отсутствие повторной выдачи и потеря ответа проверены");
 
-  // The longer history uses synthetic publications with real publisher and writer scopes.
-  // Clear rate counters only between setup batches to keep this fixture fast.
+  // Use normal limits for the entire run. A retry uses the same operation and idempotency key.
+  const throttles={count:0,seconds:0};
+  const paced=async send=>{
+    for (let attempt=0;attempt<4;attempt++) {
+      const response=await send();
+      if (response.status()!==429) return response;
+      throttles.count++;
+      throttles.seconds+=await retryDelay(response);
+    }
+    throw Error("Rate limit did not clear");
+  };
   const setupPair=await check(await api("/v1/pairing",{method:"POST",data:{device_label:"Синтетический стенд"}}),201,"fixture writer");
   await pairPage(setupPair.user_code);
   const proof=await check(await api("/v1/pairing/token",{method:"POST",data:{device_code:setupPair.device_code}}),200,"writer exchange");
@@ -248,21 +271,20 @@ try {
   const span=Number(process.env.ROK_WEEK_COUNT ?? 157);
   let head=now.receipt.head;
   for (let week=1;week<span;week++) {
-    if (week%30===0) await stand.db.prepare("DELETE FROM request_counters").run();
     const monday=date(first,week*7);
     const packet={...event,event_id:randomUUID(),week_start:monday,rating:{...event.rating,
       days:event.rating.days.map((day,index)=>({...day,date:date(monday,index)}))}};
-    await check(await pub(publisher,packet),200,"synthetic publication "+week);
-    const settled=await check(await writerApi(writer,"operations",{
+    await check(await paced(()=>pub(publisher,packet,packet.event_id)),200,"synthetic publication "+week);
+    const settled=await check(await paced(()=>writerApi(writer,"operations",{
       world_id:now.world_id,expected_head:head,writer_epoch:now.writer_epoch,operation_id:packet.event_id,
       intent:{kind:"week_close"},source_revision:1
-    }),200,"synthetic week "+week);
+    },packet.event_id)),200,"synthetic week "+week);
     head=settled.receipt.head;
   }
   assert.equal(await size(stand.db,"compact_records"),span+2);
   assert.equal(await size(stand.archive,"compact_witness_records"),span+2);
   const wrong={...event,event_id:randomUUID()};
-  assert.equal((await pub(publisher,wrong)).status(),409);
+  assert.equal((await paced(()=>pub(publisher,wrong,wrong.event_id))).status(),409);
   await addWeek(date(first,7),"recovery");
   await page.getByText("Очередь остановлена для сверки",{exact:true}).waitFor();
   const conflict=await page.getByRole("alert").filter({hasText:"Очередь остановлена"}).innerText();
@@ -307,6 +329,34 @@ try {
   assert.equal((await pc("sync")).head,head);
   await pc("quit");
   await writeFile(long.slot,originalBytes);
+  // Fill the actual account's read bucket before a Windows restore.
+  let restoreThrottled=false;
+  let restoreWait=0;
+  if (span >= 120) {
+    offline=true;
+    pc=await startGame(1920,1080);
+    assert.equal((await pc("state")).holdings,0);
+    const remaining=60-Math.floor(Date.now()/1000)%60;
+    if (remaining<25) await delay(remaining*1000+150);
+    offline=false;
+    const limit=await pc("fill_read_quota");
+    assert.equal(limit.http,429);
+    assert.equal(limit.history_http,429);
+    const retryAt=limit.retry_at;
+    restoreWait=Math.ceil((retryAt-Date.now())/1000);
+    assert.ok(restoreWait>0 && restoreWait<=60);
+    const blockedGame=await pc("sync");
+    assert.match(blockedGame.message,/лимит/i);
+    assert.notEqual(blockedGame.head,head);
+    assert.equal(blockedGame.holdings,0);
+    await delay(Math.max(0,retryAt-Date.now()+150));
+    const afterQuota=await pc("sync");
+    assert.equal(afterQuota.head,head);
+    assert.deepEqual(afterQuota.resources,long.resources);
+    restoreThrottled=true;
+    await pc("quit");
+    await writeFile(long.slot,originalBytes);
+  }
   pc=await startGame(1920,1080);
   const rebuilt=await pc("state");
   assert.equal(rebuilt.head,head,rebuilt.message);
@@ -319,7 +369,8 @@ try {
   await capture("restored-chart-1920",1920,1080);
   await pc("quit");
   console.log(JSON.stringify({result:"passed",weeks:span,sequence:long.sequence,portableV6Bytes:archiveSize,
-    holdings:long.holdings,primary:await size(stand.db,"compact_records"),witness:await size(stand.archive,"compact_witness_records")}));
+    holdings:long.holdings,primary:await size(stand.db,"compact_records"),witness:await size(stand.archive,"compact_witness_records"),
+    throttles,restoreThrottled,restoreWait}));
 } finally {
   for (const game of children) if (game.exitCode===null && game.signalCode===null) game.kill();
   await browser?.close();

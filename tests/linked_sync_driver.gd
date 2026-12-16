@@ -60,6 +60,16 @@ func _act(request: Dictionary) -> Dictionary:
 			await _atlas._enroll()
 		"sync":
 			await _atlas._synchronize()
+		"fill_read_quota":
+			for count in range(150):
+				var reply := await sync.transport.game("/head")
+				details["http"] = reply["status"]
+				if reply["status"] == 429:
+					details["history_http"] = (await sync.transport.game("/history?limit=8&after=-1"))["status"]
+					var now := int(Time.get_unix_time_from_system())
+					details["retry_at"] = (now - now % 60 + 60) * 1000
+				if reply["status"] != 200:
+					break
 		"refresh":
 			var renewed := await sync.transport.renew_access()
 			details["refreshed"] = renewed["status"] == 200

@@ -228,8 +228,11 @@ func _read_head(view: Dictionary) -> bool:
 		var sequence := int(_receipt.get("sequence", -1))
 		while sequence < int(proof["sequence"]):
 			var page := await transport.game("/history?limit=8&after=%d" % sequence)
+			if page["status"] != 200:
+				_problem(page)
+				return false
 			var items: Variant = page["body"].get("items")
-			if page["status"] != 200 or not items is Array or items.is_empty():
+			if not items is Array or items.is_empty():
 				_fail("Подписанная история неполна.")
 				return false
 			var proofs: Array[Dictionary] = []
