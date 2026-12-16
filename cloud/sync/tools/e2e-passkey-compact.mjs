@@ -78,7 +78,10 @@ async function startBrowser() {
 }
 
 async function check(response,status,label) {
-  if (response.status()!==status) assert.equal(response.status(),status,label+": "+await response.text());
+  if (response.status()!==status) {
+    const problem=await response.json().catch(()=>null);
+    assert.equal(response.status(),status,label+": "+(problem?.code ?? "unexpected_response"));
+  }
   return response.json();
 }
 
@@ -401,6 +404,35 @@ try {
   await pc("quit");
   await writeFile(long.slot,originalBytes);
   const recovery=[];
+  if (span >= 20 && process.env.ROK_CORRUPT_RECOVERY === "1") {
+    offline=true;
+    pc=await startGame(1920,1080);
+    offline=false;
+    recoveryReads=[];
+    historyDropAfter=2;
+    dropHistory=true;
+    assert.match((await pc("sync")).message,/нет связи/i);
+    const partial=await pc("recovery");
+    assert.equal(partial.recovery_sequence,15);
+    const child=children.at(-1);
+    child.kill();
+    await until(()=>child.exitCode!==null || child.signalCode!==null,"forced Windows shutdown");
+    const staged=relative(scratch,partial.recovery_path);
+    assert.ok(!isAbsolute(staged) && !staged.startsWith(".."));
+    await writeFile(partial.recovery_path,Buffer.concat([await readFile(partial.recovery_path),Buffer.from(" ")]));
+    offline=true;
+    pc=await startGame(1920,1080);
+    assert.equal((await pc("state")).holdings,0);
+    offline=false;
+    recoveryReads=[];
+    const resumedAt=performance.now();
+    assert.equal((await pc("sync")).head,head);
+    assert.equal(recoveryReads[0].after,7,"last authentic recovery checkpoint");
+    recovery.push({corruption:true,from:7,requests:recoveryReads.length,elapsedMs:Math.round(performance.now()-resumedAt)});
+    recoveryReads=null;
+    await pc("quit");
+    await writeFile(long.slot,originalBytes);
+  }
   if (span >= 120) {
     offline=true;
     pc=await startGame(1920,1080);
@@ -456,8 +488,15 @@ try {
     await pc("quit");
     await writeFile(long.slot,originalBytes);
   }
+  offline=true;
   pc=await startGame(1920,1080);
-  const rebuilt=await pc("state");
+  offline=false;
+  recoveryReads=[];
+  const rebuiltAt=performance.now();
+  const rebuilt=await pc("sync");
+  const cold={from:recoveryReads[0]?.after,requests:recoveryReads.length,elapsedMs:Math.round(performance.now()-rebuiltAt)};
+  assert.equal(cold.from,-1);
+  recoveryReads=null;
   assert.equal(rebuilt.head,head,rebuilt.message);
   assert.equal(rebuilt.weeks,span);
   assert.deepEqual(rebuilt.resources,long.resources);
@@ -469,7 +508,7 @@ try {
   await pc("quit");
   console.log(JSON.stringify({result:"passed",weeks:span,sequence:long.sequence,portableV6Bytes:archiveSize,
     holdings:long.holdings,primary:await size(stand.db,"compact_records"),witness:await size(stand.archive,"compact_witness_records"),
-    throttles,seededSourceWeeks,milestones,recovery}));
+    throttles,seededSourceWeeks,milestones,recovery,cold}));
 } finally {
   for (const game of children) if (game.exitCode===null && game.signalCode===null) game.kill();
   await browser?.close();
