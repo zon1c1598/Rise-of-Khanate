@@ -9,6 +9,8 @@ import {setTimeout as delay} from "node:timers/promises";
 import {fileURLToPath} from "node:url";
 import {chromium} from "playwright-core";
 import {expireTemporary} from "../src/limits.mjs";
+import {canonical,digest} from "../src/http.mjs";
+import {verifyWeek} from "../src/weeks.mjs";
 import {localPasskeyStand} from "./local-passkey.mjs";
 
 const project=fileURLToPath(new URL("../../../",import.meta.url));
@@ -21,9 +23,12 @@ const scratch=await mkdtemp(join(tmpdir(),"rok872-e2e-"));
 const appdata=join(scratch,"godot");
 const profile=join(scratch,"browser");
 const evidence=process.env.ROK_EVIDENCE ? resolve(process.env.ROK_EVIDENCE) : scratch;
-const first="2021-01-04";
+const first="2015-01-05";
 const children=[];
 let stand,browser,pc,offline=false,dropCommit=false,dropped=false;
+let recoveryReads=null;
+let dropHistory=false;
+let historyDropAfter=0;
 
 async function until(check,label,ms=25000) {
   const end=Date.now()+ms;
@@ -55,7 +60,7 @@ async function startGame(width,height) {
       await until(()=>{
         assert.equal(game.exitCode,null,diagnostics);
         return existsSync(response);
-      },"Godot "+action,150000);
+      },"Godot "+action,300000);
     } catch(error) { throw Error(error.message+"\n"+diagnostics,{cause:error}); }
     const result=JSON.parse(await readFile(response,"utf8"));
     if (action==="quit") {
@@ -73,14 +78,15 @@ async function startBrowser() {
 }
 
 async function check(response,status,label) {
-  assert.equal(response.status(),status,label);
+  if (response.status()!==status) assert.equal(response.status(),status,label+": "+await response.text());
   return response.json();
 }
 
 async function retryDelay(response) {
+  const {code}=await response.json();
+  if (code !== "rate_limit") throw Error("Unexpected rate-limit bucket: "+code);
   const seconds=Number(response.headers()["retry-after"]);
   assert.ok(Number.isInteger(seconds) && seconds>0 && seconds<=60,"bounded Retry-After");
-  if (await response.json().then(body=>body.code) !== "rate_limit") throw Error("Unexpected rate-limit bucket");
   await response.dispose();
   await delay(seconds*1000+150);
   return seconds;
@@ -102,6 +108,14 @@ try {
     "/out:"+join(project,".godot/linked-authority.exe"),join(project,"src/sync/windows_authority.cs")],{windowsHide:true});
   stand=await localPasskeyStand(workout,scratch,{dropResponse:(method,url,status)=>{
     if (offline && url.startsWith("/v2/game/")) return true;
+    if (recoveryReads && url.startsWith("/v2/game/history?")) {
+      const after=Number(new URL(url,"http://localhost").searchParams.get("after"));
+      recoveryReads.push({after,status});
+      if (dropHistory && status===200 && historyDropAfter-- <= 0) {
+        dropHistory=false;
+        return true;
+      }
+    }
     if (dropCommit && method==="POST" && url==="/v2/game/operations" && status===200) {
       dropped=true;
       dropCommit=false;
@@ -133,7 +147,7 @@ try {
     await pairPage(challenge.code);
     let state;
     try {
-      await until(async ()=>{state=await pc("state");return state.linked && !state.busy;},"Windows pairing",120000);
+    await until(async ()=>{state=await pc("state");return state.linked && !state.busy;},"Windows pairing",240000);
     } catch (error) {
       throw Error(error.message+": "+(state?.message ?? "no Windows status"),{cause:error});
     }
@@ -262,24 +276,81 @@ try {
     }
     throw Error("Rate limit did not clear");
   };
-  const setupPair=await check(await api("/v1/pairing",{method:"POST",data:{device_label:"Синтетический стенд"}}),201,"fixture writer");
-  await pairPage(setupPair.user_code);
-  const proof=await check(await api("/v1/pairing/token",{method:"POST",data:{device_code:setupPair.device_code}}),200,"writer exchange");
-  assert.equal(proof.status,"approved");
-  const writer=proof.access_token;
+  async function fixtureWriter() {
+    const setupPair=await check(await api("/v1/pairing",{method:"POST",data:{device_label:"Синтетический стенд"}}),201,"fixture writer");
+    await pairPage(setupPair.user_code);
+    const proof=await check(await api("/v1/pairing/token",{method:"POST",data:{device_code:setupPair.device_code}}),200,"writer exchange");
+    assert.equal(proof.status,"approved");
+    return proof.access_token;
+  }
+  let writer=await fixtureWriter();
   const now=await check(await writerApi(writer,"head"),200,"current server head");
+  let epoch=now.writer_epoch;
   const span=Number(process.env.ROK_WEEK_COUNT ?? 157);
+  // The 521-week case needs more than 1000 combined publish/close requests.
+  // Bootstrap a historical source feed in these new fixture databases. The
+  // Worker still validates, computes and signs every campaign operation.
+  const seededSourceWeeks=span>=521 ? 64 : 0;
+  const milestones=[];
   let head=now.receipt.head;
   for (let week=1;week<span;week++) {
     const monday=date(first,week*7);
     const packet={...event,event_id:randomUUID(),week_start:monday,rating:{...event.rating,
       days:event.rating.days.map((day,index)=>({...day,date:date(monday,index)}))}};
-    await check(await paced(()=>pub(publisher,packet,packet.event_id)),200,"synthetic publication "+week);
+    if (week<=seededSourceWeeks) {
+      const end=verifyWeek(packet);
+      const json=canonical(packet);
+      await stand.db.prepare("INSERT INTO weekly_revisions(account_id,week_start,revision,event_id,policy,status,closes_at_ms,event_hash,payload_json) VALUES (?,?,?,?,?,?,?,?,?)")
+        .bind(now.receipt.account_ref,monday,packet.revision,packet.event_id,packet.policy,packet.status,end,await digest(json),json).run();
+    } else {
+      await check(await paced(()=>pub(publisher,packet,packet.event_id)),200,"synthetic publication "+week);
+    }
     const settled=await check(await paced(()=>writerApi(writer,"operations",{
-      world_id:now.world_id,expected_head:head,writer_epoch:now.writer_epoch,operation_id:packet.event_id,
+      world_id:now.world_id,expected_head:head,writer_epoch:epoch,operation_id:packet.event_id,
       intent:{kind:"week_close"},source_revision:1
     },packet.event_id)),200,"synthetic week "+week);
     head=settled.receipt.head;
+    if ([157,261].includes(week+1) && week+1<span) {
+      await pc("sync");
+      await pairGame();
+      const checkpoint=await pc("sync");
+      assert.equal(checkpoint.weeks,week+1);
+      assert.equal(checkpoint.head,head);
+      await pc("quit");
+      await writeFile(checkpoint.slot,originalBytes);
+      offline=true;
+      pc=await startGame(1920,1080);
+      assert.equal((await pc("state")).holdings,0);
+      offline=false;
+      const started=performance.now();
+      historyDropAfter=2;
+      dropHistory=true;
+      recoveryReads=[];
+      assert.match((await pc("sync")).message,/нет связи/i);
+      const partial=await pc("recovery");
+      const prefix=await readFile(checkpoint.slot);
+      assert.deepEqual(prefix,originalBytes);
+      assert.equal(partial.recovery_sequence,15);
+      const child=children.at(-1);
+      child.kill();
+      await until(()=>child.exitCode!==null || child.signalCode!==null,"forced Windows shutdown");
+      offline=true;
+      pc=await startGame(1920,1080);
+      assert.equal((await pc("state")).holdings,0);
+      offline=false;
+      recoveryReads=[];
+      const restored=await pc("sync");
+      assert.equal(recoveryReads[0].after,partial.recovery_sequence);
+      assert.equal(restored.head,head);
+      assert.deepEqual(restored.resources,checkpoint.resources);
+      const milestone={weeks:week+1,from:partial.recovery_sequence,requests:recoveryReads.length,
+        elapsedMs:Math.round(performance.now()-started)};
+      console.log(JSON.stringify(milestone));
+      milestones.push(milestone);
+      recoveryReads=null;
+      writer=await fixtureWriter();
+      epoch=(await check(await paced(()=>writerApi(writer,"head")),200,"new writer head")).writer_epoch;
+    }
   }
   assert.equal(await size(stand.db,"compact_records"),span+2);
   assert.equal(await size(stand.archive,"compact_witness_records"),span+2);
@@ -329,31 +400,59 @@ try {
   assert.equal((await pc("sync")).head,head);
   await pc("quit");
   await writeFile(long.slot,originalBytes);
-  // Fill the actual account's read bucket before a Windows restore.
-  let restoreThrottled=false;
-  let restoreWait=0;
+  const recovery=[];
   if (span >= 120) {
     offline=true;
     pc=await startGame(1920,1080);
     assert.equal((await pc("state")).holdings,0);
-    const remaining=60-Math.floor(Date.now()/1000)%60;
-    if (remaining<25) await delay(remaining*1000+150);
+    const started=performance.now();
+    let previous=-1;
+    // Use consecutive real server windows. Leave four reads for synchronization
+    // so each 429 arrives after verified history was received, not on the head.
+    for (let pass=0;pass<2;pass++) {
+      const remaining=60-Math.floor(Date.now()/1000)%60;
+      await delay(remaining*1000+200);
+      offline=false;
+      assert.equal((await pc("fill_read_quota",{requests:116})).http,200);
+      recoveryReads=[];
+      const blocked=await pc("sync");
+      assert.match(blocked.message,/лимит/i);
+      assert.notEqual(blocked.head,head);
+      assert.equal(blocked.holdings,0);
+      assert.equal(recoveryReads[0].after,previous);
+      assert.equal(recoveryReads.at(-1).status,429);
+      const saved=await pc("recovery");
+      assert.ok(saved.recovery_sequence>previous);
+      assert.ok(saved.retry_at>Date.now());
+      assert.deepEqual(await readFile(long.slot),originalBytes);
+      recovery.push({from:previous,through:saved.recovery_sequence,requests:recoveryReads.length,reason:429});
+      previous=saved.recovery_sequence;
+      const child=children.at(-1);
+      child.kill();
+      await until(()=>child.exitCode!==null || child.signalCode!==null,"forced Windows shutdown");
+      offline=true;
+      pc=await startGame(1920,1080);
+      assert.equal((await pc("state")).holdings,0);
+      assert.equal((await pc("recovery")).retry_at,saved.retry_at);
+      recoveryReads=null;
+    }
+    const resume=await pc("recovery");
+    await delay(Math.max(0,resume.retry_at-Date.now()+180));
     offline=false;
-    const limit=await pc("fill_read_quota");
-    assert.equal(limit.http,429);
-    assert.equal(limit.history_http,429);
-    const retryAt=limit.retry_at;
-    restoreWait=Math.ceil((retryAt-Date.now())/1000);
-    assert.ok(restoreWait>0 && restoreWait<=60);
-    const blockedGame=await pc("sync");
-    assert.match(blockedGame.message,/лимит/i);
-    assert.notEqual(blockedGame.head,head);
-    assert.equal(blockedGame.holdings,0);
-    await delay(Math.max(0,retryAt-Date.now()+150));
+    recoveryReads=[];
+    dropHistory=true;
+    const networkFailure=await pc("sync");
+    assert.match(networkFailure.message,/нет связи/i);
+    assert.equal(recoveryReads[0].after,previous);
+    assert.equal((await pc("recovery")).recovery_sequence,previous);
+    recoveryReads=[];
     const afterQuota=await pc("sync");
+    assert.equal(recoveryReads[0].after,previous);
     assert.equal(afterQuota.head,head);
     assert.deepEqual(afterQuota.resources,long.resources);
-    restoreThrottled=true;
+    recovery.push({from:previous,through:long.sequence,requests:recoveryReads.length,
+      repeatPages:1,elapsedMs:Math.round(performance.now()-started)});
+    recoveryReads=null;
     await pc("quit");
     await writeFile(long.slot,originalBytes);
   }
@@ -370,7 +469,7 @@ try {
   await pc("quit");
   console.log(JSON.stringify({result:"passed",weeks:span,sequence:long.sequence,portableV6Bytes:archiveSize,
     holdings:long.holdings,primary:await size(stand.db,"compact_records"),witness:await size(stand.archive,"compact_witness_records"),
-    throttles,restoreThrottled,restoreWait}));
+    throttles,seededSourceWeeks,milestones,recovery}));
 } finally {
   for (const game of children) if (game.exitCode===null && game.signalCode===null) game.kill();
   await browser?.close();

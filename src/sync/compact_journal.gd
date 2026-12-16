@@ -5,11 +5,13 @@ extends RefCounted
 
 var session: CampaignSession
 var receipt: Dictionary = {}
+var base_head := ""
 
 
 func _init(target: CampaignSession, starting_receipt := {}) -> void:
 	session = CampaignSession.new(target.rules.world, false, target.store.path, true, true, true, true)
 	receipt = starting_receipt
+	base_head = str(starting_receipt.get("head", ""))
 	if not receipt.is_empty():
 		session.state = target.state
 		session.weekly = target.weekly

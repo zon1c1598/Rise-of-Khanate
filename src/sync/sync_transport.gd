@@ -12,6 +12,8 @@ var pairing: Dictionary = {}
 var deadline := 0
 var next_poll := 0
 var interval := 2000
+var compact_retry_path := ""
+var _retry := {}
 
 
 func raw(path: String, method := HTTPClient.METHOD_GET, value: Variant = null,
@@ -49,28 +51,49 @@ func raw(path: String, method := HTTPClient.METHOD_GET, value: Variant = null,
 	var content: PackedByteArray = outcome[3]
 	var filtered: PackedStringArray = outcome[2]
 	var doc := {}
+	var retry_after := 0
 	for header: String in filtered:
 		if header.to_lower().begins_with("content-type: application/json"):
 			var parsed: Variant = JSON.parse_string(content.get_string_from_utf8())
 			if parsed is Dictionary:
 				doc = parsed
-			break
+		elif header.to_lower().begins_with("retry-after:"):
+			var seconds := header.substr(12).strip_edges()
+			if seconds.is_valid_int():
+				retry_after = clampi(seconds.to_int(), 0, 86400)
 	return {"status":status, "body":doc, "bytes":content, "result":outcome[0],
-		"code":doc.get("code", "offline" if status == 0 else "")}
+		"code":doc.get("code", "offline" if status == 0 else ""), "retry_after":retry_after}
+
+
+func load_compact_retry() -> void:
+	var saved := LinkedCampaign._read_json(compact_retry_path)
+	if saved.get("origin") == origin:
+		for key in ["read", "write"]:
+			if SyncWire.integer(saved.get(key), 0, int(Time.get_unix_time_from_system()) + 86400):
+				_retry[key] = int(saved[key])
 
 
 func game(path: String, method := HTTPClient.METHOD_GET, value: Variant = null, id := "", digest := "") -> Dictionary:
+	var prefix := "/v2/game" if compact and path.get_slice("?", 0) not in ["/device", "/weeks"] else GAME
+	var bucket := "read" if method == HTTPClient.METHOD_GET else "write"
+	if prefix != GAME and int(_retry.get(bucket, 0)) > Time.get_unix_time_from_system():
+		return {"status":429, "body":{}, "code":"rate_limit"}
 	if authority.access.is_empty() or Time.get_ticks_msec() + 5000 >= authority.expires_at:
 		var refresh := await renew_access()
 		if refresh["status"] != 200:
 			return refresh
-	var prefix := "/v2/game" if compact and path.get_slice("?", 0) not in ["/device", "/weeks"] else GAME
 	var reply := await raw(prefix + path, method, value, id, authority.access, digest)
 	if reply["status"] == 401:
 		var refresh := await renew_access()
 		if refresh["status"] != 200:
 			return refresh
 		reply = await raw(prefix + path, method, value, id, authority.access, digest)
+	if prefix != GAME and reply["status"] == 429:
+		_retry[bucket] = ceili(Time.get_unix_time_from_system()) + maxi(1, reply.get("retry_after", 0))
+		if not compact_retry_path.is_empty():
+			var saved := _retry.duplicate()
+			saved["origin"] = origin
+			LinkedCampaign._write_json(compact_retry_path, saved)
 	return reply
 
 

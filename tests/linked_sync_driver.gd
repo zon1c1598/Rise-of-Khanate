@@ -61,7 +61,7 @@ func _act(request: Dictionary) -> Dictionary:
 		"sync":
 			await _atlas._synchronize()
 		"fill_read_quota":
-			for count in range(150):
+			for count in range(int(request.get("requests", 150))):
 				var reply := await sync.transport.game("/head")
 				details["http"] = reply["status"]
 				if reply["status"] == 429:
@@ -70,6 +70,15 @@ func _act(request: Dictionary) -> Dictionary:
 					details["retry_at"] = (now - now % 60 + 60) * 1000
 				if reply["status"] != 200:
 					break
+		"recovery":
+			for slot in range(2):
+				var path := CompactLinkedCampaign.RECOVERY + str(slot)
+				var data := LinkedCampaign._read_json(path + ".json")
+				var index := int(data.get("receipt", {}).get("sequence", -1))
+				if index > int(details.get("recovery_sequence", -1)):
+					details["recovery_sequence"] = index
+					details["recovery_path"] = ProjectSettings.globalize_path(path + ".json")
+			details["retry_at"] = int(sync.transport._retry.get("read", 0)) * 1000
 		"refresh":
 			var renewed := await sync.transport.renew_access()
 			details["refreshed"] = renewed["status"] == 200

@@ -8,11 +8,13 @@ const JOURNAL_V2 := ROOT_V2 + "/pending.json"
 const KEY_V2 := ROOT_V2 + "/public-key.json"
 const LAST_HEAD := ROOT_V2 + "/last-head.json"
 const LOCAL_PROOF := ROOT_V2 + "/checkpoint.dpapi"
+const RECOVERY := ROOT_V2 + "/recovery-"
 
 var _receipt: Dictionary = {}
 var _last_result: Dictionary = {}
 var _floor_receipt: Dictionary = {}
 var _cache_sha := ""
+var _recovery_slot := -1
 
 
 func initialize(linked_session: CampaignSession, pinned: String) -> void:
@@ -28,6 +30,8 @@ func initialize(linked_session: CampaignSession, pinned: String) -> void:
 			or DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(ROOT_V2)) != OK:
 		_note("Компактный слот уже открыт или недоступен.")
 		return
+	transport.compact_retry_path = ROOT_V2 + "/retry.json"
+	transport.load_compact_retry()
 	var saved := _read_json(KEY_V2)
 	_floor_receipt = _read_json(LAST_HEAD)
 	if pinned.is_empty():
@@ -84,7 +88,7 @@ func trusted_key() -> bool:
 
 
 func can_write() -> bool:
-	return online and not busy and not FileAccess.file_exists(JOURNAL_V2) and not _receipt.is_empty() \
+	return online and not busy and _recovery_slot < 0 and not FileAccess.file_exists(JOURNAL_V2) and not _receipt.is_empty() \
 		and not session.weekly["archive"].is_empty() and session.weekly["archive"].back()["status"] == "active"
 
 
@@ -205,6 +209,62 @@ func _refresh_head() -> bool:
 	return await _read_head(session.presentation)
 
 
+func _restore_progress(replay: CompactJournal, target: Dictionary) -> void:
+	var best := int(replay.receipt.get("sequence", -1))
+	for slot in range(2):
+		var path := RECOVERY + str(slot)
+		var sha := CampaignStore._file_token(path + ".json")
+		if not SyncWire.matches(sha, SyncWire.HEX):
+			continue
+		var sealed := await authority.call_windows({"mode":"load"}, path + ".dpapi")
+		var binding: Variant = CampaignStore._parse(sealed.get("token", ""))
+		if not binding is Dictionary or binding.get("sha") != sha or binding.get("origin") != transport.origin \
+				or binding.get("base") != replay.base_head:
+			continue
+		var content := FileAccess.get_file_as_string(path + ".json")
+		if content.sha256_text() != sha:
+			continue
+		var data: Variant = CampaignStore._parse(content)
+		if not data is Dictionary or not data.get("state") is Dictionary or not data.get("weekly") is Dictionary:
+			continue
+		var receipt: Variant = data.get("receipt")
+		if not SyncWire.valid_compact_receipt(receipt) or receipt["sequence"] <= best \
+				or receipt["sequence"] > target["sequence"] or receipt["world_id"] != target["world_id"] \
+				or receipt["account_ref"] != target["account_ref"] \
+				or (receipt["sequence"] == target["sequence"] and receipt["head"] != target["head"]) \
+				or not await authority.verify(receipt):
+			continue
+		best = int(receipt["sequence"])
+		replay.receipt = receipt
+		replay.session.state = CampaignStore._normalize_numbers(data["state"])
+		replay.session.weekly = CampaignStore._normalize_numbers(data["weekly"])
+		_recovery_slot = slot
+
+
+func _save_progress(replay: CompactJournal) -> bool:
+	var slot := 1 if _recovery_slot == 0 else 0
+	var path := RECOVERY + str(slot)
+	if not _write_json(path + ".json", {"state":replay.session.state, "weekly":replay.session.weekly, "receipt":replay.receipt}):
+		return false
+	var sha := CampaignStore._file_token(path + ".json")
+	if not SyncWire.matches(sha, SyncWire.HEX):
+		return false
+	var seal := await authority.call_windows({"mode":"save", "token":JSON.stringify({
+		"origin":transport.origin, "base":replay.base_head, "sha":sha})}, path + ".dpapi")
+	if not seal.get("ok", false):
+		return false
+	_recovery_slot = slot
+	return true
+
+
+func _clear_progress() -> void:
+	_recovery_slot = -1
+	for slot in range(2):
+		var path := RECOVERY + str(slot)
+		_remove(path + ".json")
+		_remove(path + ".dpapi")
+
+
 func _read_head(view: Dictionary) -> bool:
 	var reply := await transport.game("/head")
 	if reply["status"] != 200:
@@ -225,14 +285,16 @@ func _read_head(view: Dictionary) -> bool:
 		_receipt = {}
 	if _receipt.get("head") != proof["head"]:
 		var replay := CompactJournal.new(session, _receipt)
-		var sequence := int(_receipt.get("sequence", -1))
+		_last_result = {}
+		await _restore_progress(replay, proof)
+		var sequence := int(replay.receipt.get("sequence", -1))
 		while sequence < int(proof["sequence"]):
 			var page := await transport.game("/history?limit=8&after=%d" % sequence)
 			if page["status"] != 200:
 				_problem(page)
 				return false
 			var items: Variant = page["body"].get("items")
-			if not items is Array or items.is_empty():
+			if not items is Array or items.is_empty() or items.size() > 8:
 				_fail("Подписанная история неполна.")
 				return false
 			var proofs: Array[Dictionary] = []
@@ -252,7 +314,11 @@ func _read_head(view: Dictionary) -> bool:
 					_fail("Godot не смог воспроизвести подписанную операцию.")
 					return false
 				sequence += 1
+			if not await _save_progress(replay):
+				_fail("Не удалось сохранить ход восстановления. Подтверждённая кампания сохранена.")
+				return false
 		if replay.receipt["head"] != proof["head"] or not replay.matches_state(server.get("state_json")):
+			_clear_progress()
 			_fail("Состояние сервера расходится с воспроизведением Godot.")
 			return false
 		var saved := replay.save(session, view)
@@ -271,6 +337,7 @@ func _read_head(view: Dictionary) -> bool:
 			return false
 		_receipt = proof
 		_floor_receipt = proof
+		_clear_progress()
 		active = {"commit_id":proof["head"],"issued_at":at,"world_id":proof["world_id"],"checkpoint_sha256":_cache_sha}
 		generation = int(session.store.primary().get("generation", 0))
 		installed.emit(_last_result)
