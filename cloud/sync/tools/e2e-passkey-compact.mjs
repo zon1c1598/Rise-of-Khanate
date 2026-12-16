@@ -115,7 +115,6 @@ try {
       const after=Number(new URL(url,"http://localhost").searchParams.get("after"));
       recoveryReads.push({after,status});
       if (dropHistory && status===200 && historyDropAfter-- <= 0) {
-        dropHistory=false;
         return true;
       }
     }
@@ -293,7 +292,7 @@ try {
   // The 521-week case needs more than 1000 combined publish/close requests.
   // Bootstrap a historical source feed in these new fixture databases. The
   // Worker still validates, computes and signs every campaign operation.
-  const seededSourceWeeks=span>=521 ? 64 : 0;
+  const seededSourceWeeks=span>=521 ? (process.env.ROK_ONLY_FINAL === "1" ? span-1 : 64) : 0;
   const milestones=[];
   let head=now.receipt.head;
   for (let week=1;week<span;week++) {
@@ -313,7 +312,7 @@ try {
       intent:{kind:"week_close"},source_revision:1
     },packet.event_id)),200,"synthetic week "+week);
     head=settled.receipt.head;
-    if ([157,261].includes(week+1) && week+1<span) {
+    if (process.env.ROK_ONLY_FINAL !== "1" && [157,261].includes(week+1) && week+1<span) {
       await pc("sync");
       await pairGame();
       const checkpoint=await pc("sync");
@@ -329,7 +328,9 @@ try {
       historyDropAfter=2;
       dropHistory=true;
       recoveryReads=[];
-      assert.match((await pc("sync")).message,/нет связи/i);
+      const broken=await pc("sync");
+      dropHistory=false;
+      assert.match(broken.message,/нет связи/i,JSON.stringify(recoveryReads));
       const partial=await pc("recovery");
       const prefix=await readFile(checkpoint.slot);
       assert.deepEqual(prefix,originalBytes);
@@ -407,11 +408,14 @@ try {
   if (span >= 20 && process.env.ROK_CORRUPT_RECOVERY === "1") {
     offline=true;
     pc=await startGame(1920,1080);
+    assert.equal((await pc("state")).holdings,0);
     offline=false;
     recoveryReads=[];
     historyDropAfter=2;
     dropHistory=true;
-    assert.match((await pc("sync")).message,/нет связи/i);
+    const broken=await pc("sync");
+    dropHistory=false;
+    assert.match(broken.message,/нет связи/i,JSON.stringify(recoveryReads));
     const partial=await pc("recovery");
     assert.equal(partial.recovery_sequence,15);
     const child=children.at(-1);
@@ -443,7 +447,8 @@ try {
     // so each 429 arrives after verified history was received, not on the head.
     for (let pass=0;pass<2;pass++) {
       const remaining=60-Math.floor(Date.now()/1000)%60;
-      await delay(remaining*1000+200);
+      const persisted=await pc("recovery");
+      await delay(Math.max(remaining*1000, persisted.retry_at-Date.now())+250);
       offline=false;
       assert.equal((await pc("fill_read_quota",{requests:116})).http,200);
       recoveryReads=[];
@@ -472,9 +477,11 @@ try {
     await delay(Math.max(0,resume.retry_at-Date.now()+180));
     offline=false;
     recoveryReads=[];
+    historyDropAfter=0;
     dropHistory=true;
     const networkFailure=await pc("sync");
-    assert.match(networkFailure.message,/нет связи/i);
+    dropHistory=false;
+    assert.match(networkFailure.message,/нет связи/i,JSON.stringify(recoveryReads));
     assert.equal(recoveryReads[0].after,previous);
     assert.equal((await pc("recovery")).recovery_sequence,previous);
     recoveryReads=[];
@@ -490,6 +497,7 @@ try {
   }
   offline=true;
   pc=await startGame(1920,1080);
+  assert.equal((await pc("state")).holdings,0);
   offline=false;
   recoveryReads=[];
   const rebuiltAt=performance.now();
